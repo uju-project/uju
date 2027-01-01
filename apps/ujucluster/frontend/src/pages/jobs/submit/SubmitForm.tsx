@@ -1,13 +1,11 @@
 import { type ReactNode, useId, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { pick, useMessages } from "@uju/board-ui/i18n";
+import { Button, Card, Input, Notice, pick, useMessages } from "@uju/board-ui";
 import { api } from "@/api/client";
 import type { Job, Me } from "@/api/types";
-import { Notice } from "@/components/Page";
 import { useToast } from "@/components/Toast";
-import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Field, Input } from "@/components/ui/field";
+import { Field } from "@/components/ui/field";
 import { isEnded, isMine } from "@/lib/jobs";
 import { COMMON } from "@/lib/messages";
 import { defaultOutDir, folderKey } from "@/lib/paths";
@@ -159,21 +157,24 @@ export function SubmitForm({ me, source, recent, onClose }: SubmitFormProps) {
         send(form.force);
       }}
     >
-      <div className="flex max-w-2xl flex-1 flex-col gap-7 px-5 py-5">
+      <div className="flex max-w-2xl flex-1 flex-col gap-4 p-5">
         {restored && (
-          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg bg-secondary px-3 py-2 text-ui">
+          <Notice
+            actions={
+              <Button
+                variant="ghost"
+                className="-my-1.5"
+                onClick={() => {
+                  change(initial);
+                  setRestored(false);
+                }}
+              >
+                {t.reset}
+              </Button>
+            }
+          >
             {t.restored}
-            <button
-              type="button"
-              className="text-primary underline-offset-2 hover:underline"
-              onClick={() => {
-                change(initial);
-                setRestored(false);
-              }}
-            >
-              {t.reset}
-            </button>
-          </p>
+          </Notice>
         )}
 
         <Group title={t.what}>
@@ -251,13 +252,8 @@ export function SubmitForm({ me, source, recent, onClose }: SubmitFormProps) {
 
         <Group title={t.how}>
           <Field label={common.priority} hint={t.priorityHint}>
-            {(id) => (
-              <PrioritySelect
-                id={id}
-                className="w-48"
-                value={form.priority}
-                onChange={(priority) => change({ priority })}
-              />
+            {() => (
+              <PrioritySelect className="w-48" value={form.priority} onChange={(priority) => change({ priority })} />
             )}
           </Field>
           <Checkbox
@@ -277,29 +273,27 @@ export function SubmitForm({ me, source, recent, onClose }: SubmitFormProps) {
         </Group>
       </div>
 
-      <div className="sticky bottom-0 flex flex-col gap-2 border-t border-border bg-card px-5 py-3">
+      <div className="sticky bottom-0 flex flex-col gap-2 border-t bg-page/95 px-5 py-3 backdrop-blur">
         {submit.error && <Notice tone="danger">{t.failed(submit.error.message)}</Notice>}
         <div className="flex flex-wrap items-center gap-2">
           {/* 그대로 제출하면 실패하는 폼입니다. Enter 로 제출되지 않게 두 버튼 모두 `submit` 으로 만들지 않습니다. */}
           {mustChoose && (
             <>
-              <Button disabled={blocked} onClick={() => send(true)}>
+              <Button variant="primary" disabled={blocked} onClick={() => send(true)}>
                 {t.submitOver}
               </Button>
-              <Button variant="outline" disabled={blocked} onClick={() => send(false)}>
+              <Button disabled={blocked} onClick={() => send(false)}>
                 {t.submitKeep}
               </Button>
             </>
           )}
           {!mustChoose && (
-            <Button type="submit" disabled={blocked}>
+            <Button variant="primary" type="submit" disabled={blocked}>
               {form.force ? t.submitOver : t.submit}
             </Button>
           )}
-          <Button variant="outline" onClick={onClose}>
-            {common.close}
-          </Button>
-          <span className="min-w-0 truncate text-meta text-muted-foreground">{t.runsAs(me.account)}</span>
+          <Button onClick={onClose}>{common.close}</Button>
+          <span className="min-w-0 truncate text-xs text-ink-muted">{t.runsAs(me.account)}</span>
         </div>
       </div>
     </form>
@@ -340,10 +334,9 @@ function jobsAt(outDir: string, recent: Job[], source?: Job): { writing?: Job; u
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <fieldset className="flex flex-col gap-3">
-      <legend className="mb-3 text-meta font-semibold text-muted-foreground">{title}</legend>
+    <Card title={title} className="gap-3">
       {children}
-    </fieldset>
+    </Card>
   );
 }
 

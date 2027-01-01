@@ -3,7 +3,7 @@ name = "ujuboard"
 version = "0.9.0"
 description = "A dashboard for exploring the dependency graph and computed values of a uju model."
 readme = "README.md"
-license = "Apache-2.0 AND MIT AND ISC AND BSD-3-Clause AND 0BSD"
+license = "Apache-2.0 AND MIT AND ISC AND BSD-3-Clause AND 0BSD AND OFL-1.1"
 license-files = ["LICENSE", "src/ujuboard/static/THIRD-PARTY-LICENSES.txt"]
 requires-python = ">=3.12"
 keywords = ["actuarial", "insurance", "modeling", "dashboard", "uju"]

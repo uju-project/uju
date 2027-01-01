@@ -8,7 +8,7 @@ import {
   useState,
 } from "react";
 import { Check } from "lucide-react";
-import { cn } from "@uju/board-ui/cn";
+import { cx, MENU } from "@uju/board-ui";
 
 interface TriggerProps {
   onClick: () => void;
@@ -44,8 +44,9 @@ export function Popover({ trigger, children, align = "end", side = "bottom", cla
           ref={menu}
           role="menu"
           onKeyDown={moveFocus}
-          className={cn(
-            "absolute z-40 min-w-[11rem] rounded-xl bg-popover p-1 shadow-float",
+          className={cx(
+            MENU,
+            "absolute min-w-44",
             side === "bottom" ? "top-full mt-1.5" : "bottom-full mb-1.5",
             align === "end" ? "right-0" : "left-0",
             className,
@@ -96,7 +97,7 @@ export function ContextMenu({ at, onClose, children }: { at: Point; onClose: () 
       role="menu"
       onKeyDown={moveFocus}
       style={{ left: position.x, top: position.y }}
-      className="fixed z-50 min-w-[12rem] rounded-xl bg-popover p-1 shadow-float"
+      className={cx(MENU, "fixed z-50 min-w-48")}
     >
       {children}
     </div>
@@ -122,26 +123,26 @@ export function MenuItem({ children, onSelect, disabled, danger, checked, hint }
       aria-checked={checked}
       disabled={disabled}
       onClick={onSelect}
-      className={cn(
-        "flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-shell",
-        "hover:bg-accent focus-visible:bg-accent focus-visible:outline-none",
+      className={cx(
+        "flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-sm",
+        "hover:bg-tray focus-visible:bg-tray focus-visible:outline-none",
         "disabled:pointer-events-none disabled:opacity-40",
-        danger && "text-destructive",
+        danger && "text-danger",
       )}
     >
-      {checked !== undefined && <Check className={cn("h-3.5 w-3.5 shrink-0", !checked && "invisible")} />}
+      {checked !== undefined && <Check className={cx("size-3.5 shrink-0", !checked && "invisible")} />}
       <span className="min-w-0 flex-1 truncate">{children}</span>
-      {hint && <span className="shrink-0 text-shell-sm text-muted-foreground">{hint}</span>}
+      {hint && <span className="shrink-0 text-xs text-ink-muted">{hint}</span>}
     </button>
   );
 }
 
 export function MenuLabel({ children }: { children: ReactNode }) {
-  return <div className="truncate px-2.5 pb-1 pt-1.5 text-shell-sm font-medium text-muted-foreground">{children}</div>;
+  return <div className="truncate px-2.5 pb-1 pt-1.5 text-xs font-medium text-ink-muted">{children}</div>;
 }
 
 export function MenuSeparator() {
-  return <div className="-mx-1 my-1 h-px bg-border" role="separator" />;
+  return <div className="-mx-1 my-1 h-px bg-hairline" role="separator" />;
 }
 
 // =============================================================================

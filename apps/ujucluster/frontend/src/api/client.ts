@@ -1,4 +1,4 @@
-import { readText, writeText } from "@uju/board-ui/storage";
+import { readText, writeText } from "@uju/board-ui";
 import type { AdminState, AuditRow, ClusterNode, CredentialInfo, Job, JobDetail, Me, SubmitBody } from "./types";
 
 // =============================================================================

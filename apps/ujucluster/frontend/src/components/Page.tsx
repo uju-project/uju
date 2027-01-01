@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import { cn } from "@uju/board-ui/cn";
-import { useMessages } from "@uju/board-ui/i18n";
+import { cx, Notice, PageBody, PageHeader, useMessages } from "@uju/board-ui";
 import { COMMON } from "@/lib/messages";
 
 interface PageProps {
@@ -10,38 +9,18 @@ interface PageProps {
   children: ReactNode;
 }
 
-/** 통째로 스크롤하는 화면입니다. */
+/** 통째로 스크롤하는 화면입니다. 제목 줄은 스크롤해도 위에 남습니다. */
 export function Page({ title, actions, children }: PageProps) {
   return (
     <div className="h-full overflow-y-auto">
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 pb-8 sm:px-6">
-        <div className="flex min-h-14 flex-wrap items-center justify-between gap-3">
-          <h1 className="min-w-0 truncate text-xl font-semibold tracking-tight">{title}</h1>
-          {actions}
-        </div>
-        {children}
-      </div>
+      <PageHeader title={title} actions={actions} />
+      <PageBody className="flex flex-col gap-4">{children}</PageBody>
     </div>
   );
 }
 
 export function Muted({ children, className }: { children: ReactNode; className?: string }) {
-  return <p className={cn("text-ui text-muted-foreground", className)}>{children}</p>;
-}
-
-/** 경고나 오류를 알리는 문단입니다. */
-export function Notice({ tone, children }: { tone: "warning" | "danger"; children: ReactNode }) {
-  return (
-    <p
-      role={tone === "danger" ? "alert" : undefined}
-      className={cn(
-        "whitespace-pre-wrap break-words rounded-lg px-3 py-2.5 text-ui",
-        tone === "danger" ? "bg-destructive/10" : "bg-warning/10",
-      )}
-    >
-      {children}
-    </p>
-  );
+  return <p className={cx("text-sm text-ink-muted", className)}>{children}</p>;
 }
 
 interface LoadableProps<T> {

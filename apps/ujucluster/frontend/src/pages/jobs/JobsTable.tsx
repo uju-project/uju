@@ -1,7 +1,6 @@
 import { type KeyboardEvent, type MouseEvent, useEffect, useRef } from "react";
 import { ArrowDown, ArrowUp } from "lucide-react";
-import { cn } from "@uju/board-ui/cn";
-import { useMessages } from "@uju/board-ui/i18n";
+import { cx, useMessages } from "@uju/board-ui";
 import type { Job } from "@/api/types";
 import type { Point } from "@/components/Menu";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -74,15 +73,15 @@ export function JobsTable({ rows, columns, selection, openId, menuIds, onPick, o
   };
 
   return (
-    <table className="w-full border-collapse text-ui">
+    <table className="w-full border-collapse text-sm">
       <thead
-        className={cn(
-          "sticky top-0 z-10 bg-background text-left text-meta text-muted-foreground",
-          "shadow-[inset_0_-1px_0_hsl(var(--border))]",
+        className={cx(
+          "sticky top-0 z-10 bg-surface text-left text-xs text-ink-muted",
+          "shadow-[inset_0_-1px_0_var(--hairline)]",
         )}
       >
         <tr>
-          <th className="w-11 py-2.5 pl-4 pr-2 sm:pl-6">
+          <th className="w-11 py-2.5 pl-4 pr-2">
             <Checkbox
               aria-label={t.pickAll}
               className="align-middle"
@@ -106,11 +105,11 @@ export function JobsTable({ rows, columns, selection, openId, menuIds, onPick, o
               tabIndex={0}
               aria-selected={picked}
               aria-current={open || undefined}
-              className={cn(
+              className={cx(
                 // scroll-mt 만큼 띄워야 scrollIntoView 로 옮긴 줄이 머리글에 가려지지 않습니다.
-                "scroll-mt-10 cursor-pointer border-b border-border focus-inset",
-                open ? "bg-primary/[0.08]" : picked ? "bg-primary/5" : "hover:bg-accent/50",
-                menuIds.includes(job.id) && "shadow-[inset_0_0_0_1px_hsl(var(--ring))]",
+                "scroll-mt-10 cursor-pointer border-b border-hairline/70 focus-inset last:border-0",
+                open ? "bg-primary/10" : picked ? "bg-primary/5" : "hover:bg-pressed",
+                menuIds.includes(job.id) && "shadow-[inset_0_0_0_1px_var(--primary)]",
               )}
               onMouseDown={(event) => {
                 // Shift 를 누른 채 클릭하면 브라우저가 글자를 선택합니다.
@@ -123,7 +122,7 @@ export function JobsTable({ rows, columns, selection, openId, menuIds, onPick, o
                 onMenu(job, { x: event.clientX, y: event.clientY });
               }}
             >
-              <td className={cn("py-2.5 pl-4 pr-2 sm:pl-6", open && "shadow-[inset_3px_0_0_hsl(var(--primary))]")}>
+              <td className={cx("py-2.5 pl-4 pr-2", open && "shadow-[inset_3px_0_0_var(--primary)]")}>
                 <Checkbox
                   aria-label={t.pick(job.id)}
                   className="align-middle"
@@ -133,7 +132,7 @@ export function JobsTable({ rows, columns, selection, openId, menuIds, onPick, o
                 />
               </td>
               {columns.map((column) => (
-                <td key={column.key} className={cn("whitespace-nowrap px-2 py-2.5", column.className)}>
+                <td key={column.key} className={cx("whitespace-nowrap px-2 py-2.5", column.className)}>
                   {column.cell(job)}
                 </td>
               ))}
@@ -161,12 +160,12 @@ function HeaderCell({ column }: { column: JobColumn }) {
     >
       <button
         type="button"
-        className={cn("inline-flex items-center gap-1 rounded hover:text-foreground", active && "text-foreground")}
+        className={cx("inline-flex items-center gap-1 rounded hover:text-ink", active && "text-ink")}
         title={t.sortBy(label)}
         onClick={() => jobsView.set({ sort: next })}
       >
         {label}
-        {active && <Arrow className="h-3 w-3" />}
+        {active && <Arrow className="size-3" />}
       </button>
     </th>
   );

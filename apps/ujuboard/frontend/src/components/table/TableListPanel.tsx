@@ -1,9 +1,6 @@
 import { type ReactNode, useState } from "react";
-import { readJson, writeJson } from "@uju/board-ui/storage";
+import { cx, IconButton, INPUT, readJson, useMessages, writeJson } from "@uju/board-ui";
 import { ChevronRight, ChevronsDownUp, Folder, FolderOpen, RefreshCw, Search } from "lucide-react";
-import { cn } from "@uju/board-ui/cn";
-import { useMessages } from "@uju/board-ui/i18n";
-import { IconButton } from "@/components/ui/icon-button";
 import { useTables } from "@/hooks/queries";
 import { useListKeyboard } from "@/hooks/useListKeyboard";
 import { useBoardStore } from "@/store/useBoardStore";
@@ -32,36 +29,33 @@ export function TableListPanel() {
   const { listProps, selectedRef, focusList } = useListKeyboard({
     count: items.length,
     current: current ? items.indexOf(current) : -1,
-    itemHeight: 22,
+    itemHeight: 28,
     onSelect: (index) => open(items[index]),
   });
 
   return (
     <section className="flex h-full min-h-0 flex-col" aria-label={t.tableList}>
-      <div className="ide-panel-header gap-1 px-3">
+      <div className="panel-header gap-1 pl-3 pr-2">
         <div className="panel-title">{t.tables}</div>
-        <div className="ml-auto flex items-center gap-0.5">
-          <IconButton label={t.editsFolderHint} pressed={showEdits} onClick={() => setShowEdits(!showEdits)}>
+        <div className="ml-auto flex items-center">
+          <IconButton label={t.editsFolderHint} aria-pressed={showEdits} onClick={() => setShowEdits(!showEdits)}>
             <FolderOpen />
           </IconButton>
           <IconButton label={t.reload} onClick={() => refetch()}>
-            <RefreshCw className={cn(isFetching && "animate-spin")} />
+            <RefreshCw className={cx(isFetching && "animate-spin")} />
           </IconButton>
           <IconButton label={t.collapseAll} onClick={collapseAll}>
             <ChevronsDownUp />
           </IconButton>
         </div>
       </div>
-      <div className="relative mx-2 mb-1.5">
-        <Search className="pointer-events-none absolute left-1.5 top-[5px] size-3.5 text-muted-foreground" />
+      <div className="relative mx-2 mb-2">
+        <Search className="pointer-events-none absolute left-2.5 top-2 size-4 text-ink-muted" aria-hidden />
         <input
           value={query}
           placeholder={t.findTable}
           aria-label={t.findTable}
-          className={cn(
-            "h-6 w-full rounded-sm border border-input bg-background pl-6 pr-1.5 text-xs outline-none",
-            "placeholder:text-muted-foreground focus:border-ring",
-          )}
+          className={cx(INPUT, "w-full pl-8.5")}
           onChange={(event) => setQuery(event.target.value)}
           onKeyDown={(event) => {
             if (event.key === "Escape") setQuery("");
@@ -72,7 +66,7 @@ export function TableListPanel() {
         />
       </div>
       {showEdits && list && <EditedTablesBox list={list} onClose={() => setShowEdits(false)} />}
-      <div {...listProps} className="min-h-0 flex-1 overflow-y-auto pb-2 outline-none">
+      <div {...listProps} className="min-h-0 flex-1 overflow-y-auto px-2 pb-2 outline-none">
         {error && <Hint>{t.listFailed(error.message)}</Hint>}
         {list?.folders.length === 0 && (
           <Hint>
@@ -87,7 +81,7 @@ export function TableListPanel() {
           <div key={group.id} role="group" aria-label={group.title}>
             <GroupHeader group={group} collapsed={isCollapsed(group)} onToggle={() => toggle(group)} />
             {!isCollapsed(group) && group.items.length === 0 && (
-              <div className="py-0.5 pl-7 text-meta text-muted-foreground">
+              <div className="py-1.5 pl-7 text-xs text-ink-muted">
                 {group.kind === "variable" ? t.noVariableTables : t.noTables}
               </div>
             )}
@@ -154,21 +148,21 @@ function GroupHeader({
       tabIndex={-1}
       aria-expanded={!collapsed}
       title={hint}
-      className="flex h-[22px] w-full items-center gap-1 pl-1 pr-2 text-left hover:bg-accent/60"
+      className="flex h-7 w-full items-center gap-1 rounded-md pl-1 pr-2 text-left hover:bg-tray"
       onClick={onToggle}
     >
       <ChevronRight
-        className={cn("size-3.5 shrink-0 text-muted-foreground transition-transform", !collapsed && "rotate-90")}
+        className={cx("size-3.5 shrink-0 text-ink-muted transition-transform", !collapsed && "rotate-90")}
       />
-      {kind === "folder" && <Folder className="size-3.5 shrink-0 text-muted-foreground" />}
-      <span className={cn("min-w-0 truncate", kind === "folder" ? "text-xs text-foreground/90" : "panel-title")}>
+      {kind === "folder" && <Folder className="size-3.5 shrink-0 text-ink-muted" />}
+      <span className={cx("min-w-0 truncate text-xs text-ink-secondary", kind !== "folder" && "font-semibold")}>
         {title}
       </span>
-      <span className="ml-auto shrink-0 text-meta text-muted-foreground">{items.length}</span>
+      <span className="ml-auto shrink-0 text-xs tabular-nums text-ink-muted">{items.length}</span>
     </button>
   );
 }
 
 function Hint({ children }: { children: ReactNode }) {
-  return <div className="p-3 text-xs text-muted-foreground">{children}</div>;
+  return <div className="px-1.5 py-2 text-xs text-ink-muted">{children}</div>;
 }

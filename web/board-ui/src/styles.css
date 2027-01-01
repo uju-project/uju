@@ -1,0 +1,237 @@
+/* ujuboard 와 ujucluster 가 함께 쓰는 색·글자·모서리 값과 바탕 규칙입니다. 기준은 루트 DESIGN.md 입니다.
+   앱의 index.css 가 `@import "tailwindcss"` 다음에 이 파일을 불러옵니다. 앱에만 있는 색(의존 관계색, 코드 강조색)은
+   그 앱의 index.css 에 둡니다. */
+
+/* 이 폴더의 부품이 쓰는 클래스를 Tailwind 가 찾게 합니다. */
+@source "./";
+
+/* 다크 모드는 <html> 의 `dark` 클래스를 따릅니다(theme.ts). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 색의 원본입니다. `.light` 는 다크 화면 안에서 라이트 값으로 그리는 조각(설정 창의 테마 미리 보기, 라이트로 고정한
+   사본)에 붙입니다. */
+:root,
+.light {
+  --page: #f4f3ef;
+  --surface: #ffffff;
+  --pressed: #f5f4f1;
+  --hover: #eceae4;
+  --hairline: #e6e4de;
+  --input: #ceccc5;
+  --ink: #1f1f29;
+  --ink-secondary: #504e49;
+  --ink-muted: #6d6a64;
+  --primary: #473db8;
+  --on-primary: #ffffff;
+  --success: #25744f;
+  --warning: #964a08;
+  --danger: #c33228;
+  --info: #23527c;
+  /* 어느 면 위에서나 같은 만큼 어두워지는 채움입니다(고른 사이드바 항목, 세그먼트의 바닥). */
+  --tray: rgb(31 31 41 / 0.06);
+  --elevation-card: 0 0 0 1px rgb(31 31 41 / 0.06);
+  --elevation-control: 0 0 0 1px rgb(31 31 41 / 0.13);
+  --elevation-chip: 0 0 0 1px rgb(31 31 41 / 0.06), 0 1px 2px rgb(31 31 41 / 0.08);
+  --elevation-float: 0 0 0 1px rgb(31 31 41 / 0.08), 0 8px 24px -4px rgb(31 31 41 / 0.16);
+}
+
+.dark {
+  --page: #121217;
+  --surface: #1d1e25;
+  --pressed: #24252e;
+  --hover: #2c2d3a;
+  --hairline: #2a2b35;
+  --input: #434451;
+  --ink: #e4e2dd;
+  --ink-secondary: #b7b8c2;
+  --ink-muted: #999aa8;
+  --primary: #9590f9;
+  --on-primary: #17172c;
+  --success: #51c28a;
+  --warning: #f3b73f;
+  --danger: #ef706c;
+  --info: #9cc7ee;
+  --tray: rgb(255 255 255 / 0.07);
+  --elevation-card: 0 0 0 1px rgb(255 255 255 / 0.06);
+  --elevation-control: 0 0 0 1px rgb(255 255 255 / 0.12);
+  --elevation-chip: 0 0 0 1px rgb(255 255 255 / 0.1), 0 1px 2px rgb(0 0 0 / 0.4);
+  --elevation-float: 0 0 0 1px rgb(255 255 255 / 0.1), 0 12px 32px -4px rgb(0 0 0 / 0.6);
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-pressed: var(--pressed);
+  --color-hover: var(--hover);
+  --color-tray: var(--tray);
+  --color-hairline: var(--hairline);
+  --color-input: var(--input);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+
+  /* 카드와 컨트롤은 면의 밝기와 옅은 윤곽선 하나로 바탕에서 떨어집니다. 그림자는 떠 있는 창과 메뉴(`float`), 세그먼트에서
+     고른 칸(`chip`)에만 있습니다. */
+  --shadow-card: var(--elevation-card);
+  --shadow-control: var(--elevation-control);
+  --shadow-chip: var(--elevation-chip);
+  --shadow-float: var(--elevation-float);
+
+  --font-sans:
+    "Pretendard Variable", Pretendard, "Segoe UI Variable Text", "Segoe UI", "Malgun Gothic", system-ui, -apple-system,
+    sans-serif;
+  --font-mono: "Cascadia Mono", "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
+
+  /* 글자 크기는 일곱 단입니다. 본문이 14px(base)이고 표와 컨트롤이 13px(sm), 보조 글자가 12px(xs)입니다. */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.125rem;
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.25rem;
+  --text-lg: 1rem;
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl: 1.75rem;
+  --text-3xl--line-height: 2.25rem;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 테두리 색을 적지 않은 테두리는 경계선 색입니다. */
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    border-color: var(--hairline);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  /* 키보드 포커스 고리입니다. 어느 화면의 어느 컨트롤이든 강조색 2px 이고, 마우스로 누를 때는 보이지 않습니다.
+     유틸리티 클래스가 우선 적용되도록 base 층에 둡니다. 고리를 그리지 않을 면만 `outline-none` 으로 끕니다. */
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 22%, transparent);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--input) transparent;
+  }
+}
+
+/* 넘치는 것을 잘라 내는 상자(가로 스크롤 표, 스크롤 목록) 안에서도 포커스 고리(테두리 바깥 4px)가 잘리지 않게 사방에
+   4px 여백을 둡니다. 같은 만큼 음수 바깥 여백을 주므로 위치와 글자 줄은 그대로입니다. */
+@utility focus-room {
+  margin: -4px;
+  padding: 4px;
+}
+
+/* 포커스 고리를 안쪽에 그립니다. 스크롤 목록의 줄처럼 바깥 고리가 잘리는 곳에 씁니다. */
+@utility focus-inset {
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+/* 패널 경계를 끌어 크기를 바꾸는 막대입니다. 평소에는 1px 경계선이고, 마우스를 올리면 ::after 가 그 위에 강조색 선을
+   그립니다. ::before 는 마우스가 잡는 넓은 영역입니다. */
+@layer components {
+  .resizer-x,
+  .resizer-y {
+    position: relative;
+    z-index: 10;
+    flex-shrink: 0;
+    background: var(--hairline);
+  }
+
+  .resizer-x {
+    width: 1px;
+    cursor: col-resize;
+  }
+
+  .resizer-y {
+    height: 1px;
+    cursor: row-resize;
+  }
+
+  .resizer-x::before,
+  .resizer-y::before,
+  .resizer-x::after,
+  .resizer-y::after {
+    position: absolute;
+    content: "";
+  }
+
+  .resizer-x::before {
+    inset: 0 -4px;
+  }
+
+  .resizer-y::before {
+    inset: -4px 0;
+  }
+
+  .resizer-x::after,
+  .resizer-y::after {
+    background: var(--primary);
+    opacity: 0;
+    transition: opacity 0.08s ease;
+  }
+
+  .resizer-x::after {
+    inset: 0 -0.5px;
+  }
+
+  .resizer-y::after {
+    inset: -0.5px 0;
+  }
+
+  .resizer-x:hover::after,
+  .resizer-y:hover::after {
+    opacity: 1;
+  }
+}

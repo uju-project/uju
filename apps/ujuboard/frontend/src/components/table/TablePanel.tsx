@@ -1,5 +1,5 @@
 import { type ReactNode, useEffect, useMemo, useRef } from "react";
-import { useMessages } from "@uju/board-ui/i18n";
+import { useMessages } from "@uju/board-ui";
 import type { TablePage } from "@/api/types";
 import {
   useLastTableChange,
@@ -48,9 +48,7 @@ export function TablePanel() {
 }
 
 function Hint({ children }: { children: ReactNode }) {
-  return (
-    <div className="flex h-full items-center justify-center p-6 text-center text-muted-foreground">{children}</div>
-  );
+  return <div className="flex h-full items-center justify-center p-6 text-center text-ink-muted">{children}</div>;
 }
 
 function OpenedTable({ name }: { name: string }) {

@@ -11,7 +11,7 @@ import {
 } from "echarts/components";
 import { type ComposeOption, type ECharts, init, use } from "echarts/core";
 import { CanvasRenderer } from "echarts/renderers";
-import { type ResolvedTheme, useResolvedTheme } from "@uju/board-ui/theme";
+import { type ResolvedTheme, useResolvedTheme } from "@uju/board-ui";
 import type { ChartSeries } from "@/api/types";
 
 use([LineChart, GridComponent, LegendComponent, MarkLineComponent, TooltipComponent, CanvasRenderer]);

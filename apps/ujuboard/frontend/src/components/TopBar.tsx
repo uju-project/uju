@@ -1,10 +1,8 @@
 import { PanelBottom, PanelLeft, PanelRight } from "lucide-react";
-import { cn } from "@uju/board-ui/cn";
-import { useMessages } from "@uju/board-ui/i18n";
+import { cx, IconButton, useMessages } from "@uju/board-ui";
 import { APP } from "@/lib/messages";
 import { type Dock, isShown, useLayoutStore } from "@/store/useLayoutStore";
 import { HistoryButtons } from "./HistoryButtons";
-import { IconButton } from "./ui/icon-button";
 import { VariableSearch } from "./VariableSearch";
 
 /**
@@ -17,18 +15,18 @@ export function TopBar({ sideOpen }: { sideOpen: boolean }) {
   const layout = useLayoutStore();
   return (
     <header
-      className={cn(
-        "grid h-12 shrink-0 grid-cols-[1fr_auto] items-center gap-2 border-b border-border bg-background px-3",
+      className={cx(
+        "grid h-14 shrink-0 grid-cols-[1fr_auto] items-center gap-2 border-b bg-page px-4 max-sm:px-2",
         "sm:grid-cols-[1fr_minmax(0,34rem)_1fr] sm:gap-3",
       )}
     >
       <div className="flex min-w-0 items-center gap-1 sm:col-start-2">
         <nav className="flex" aria-label={t.history}>
-          <HistoryButtons size="lg" />
+          <HistoryButtons />
         </nav>
         <VariableSearch />
       </div>
-      <div className="flex justify-end">
+      <div className="flex justify-end gap-0.5">
         <PanelToggle panel="side" open={sideOpen} onClick={() => layout.setSideOpen(!sideOpen)} />
         <PanelToggle panel="bottom" open={isShown(layout, "bottom")} onClick={() => layout.toggleDock("bottom")} />
         <PanelToggle panel="right" open={isShown(layout, "right")} onClick={() => layout.toggleDock("right")} />
@@ -48,7 +46,7 @@ function PanelToggle({ panel, open, onClick }: { panel: "side" | Dock; open: boo
   const t = useMessages(APP);
   const { icon: Icon, area } = PANELS[panel];
   return (
-    <IconButton size="lg" label={t.togglePanel[panel]} aria-expanded={open} onClick={onClick}>
+    <IconButton label={t.togglePanel[panel]} aria-expanded={open} onClick={onClick}>
       <Icon>{open && <rect {...area} fill="currentColor" stroke="none" />}</Icon>
     </IconButton>
   );

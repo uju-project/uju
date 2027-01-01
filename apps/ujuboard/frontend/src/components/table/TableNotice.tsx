@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { AlertTriangle, Info, Loader2 } from "lucide-react";
-import { cn } from "@uju/board-ui/cn";
-import { useMessages } from "@uju/board-ui/i18n";
+import { cx, useMessages } from "@uju/board-ui";
 import type { TablePage } from "@/api/types";
 import type { useLastTableChange } from "@/hooks/queries";
 import { formatCount } from "@/lib/format";
@@ -38,8 +37,8 @@ export function TableNotice({
   const failure = change?.error ?? error;
   const applied = change?.data && "backup" in change.data ? change.data : null;
   return (
-    <div className="flex shrink-0 flex-col gap-0.5 border-b border-border px-3 py-1 text-meta">
-      <div className="flex items-center gap-2 text-muted-foreground">
+    <div className="flex shrink-0 flex-col gap-1 border-b px-4 pb-2 text-xs">
+      <div className="flex items-center gap-2 text-ink-muted">
         <span className="shrink-0">{facts.filter(Boolean).join(" · ")}</span>
         {change?.status === "pending" && <Loader2 className="size-3 shrink-0 animate-spin" />}
         <span className="ml-auto min-w-0 truncate">{t.editHelp}</span>
@@ -61,13 +60,13 @@ export function TableNotice({
   );
 }
 
-const LEVELS = { error: "text-destructive", warning: "text-warning", info: "text-primary" };
+const LEVELS = { error: "text-danger", warning: "text-warning", info: "text-info" };
 
 function Line({ level, children }: { level: keyof typeof LEVELS; children: ReactNode }) {
   const Icon = level === "info" ? Info : AlertTriangle;
   return (
-    <div role={level === "error" ? "alert" : undefined} className={cn("flex items-center gap-1", LEVELS[level])}>
-      <Icon className="size-3 shrink-0" />
+    <div role={level === "error" ? "alert" : undefined} className={cx("flex items-center gap-1.5", LEVELS[level])}>
+      <Icon className="size-3.5 shrink-0" />
       <span>{children}</span>
     </div>
   );

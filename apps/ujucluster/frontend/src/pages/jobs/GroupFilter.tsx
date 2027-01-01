@@ -1,5 +1,4 @@
-import { cn } from "@uju/board-ui/cn";
-import { useMessages } from "@uju/board-ui/i18n";
+import { cx, useMessages } from "@uju/board-ui";
 import type { Job } from "@/api/types";
 import { groupOf, STATE_GROUPS, type StateGroup } from "@/lib/jobs";
 import { COMMON } from "@/lib/messages";
@@ -22,7 +21,7 @@ export function GroupFilter({ jobs, chosen, onChoose }: GroupFilterProps) {
   const count = (group: StateGroup) => jobs.filter((job) => groupOf(job) === group).length;
   const shown = STATE_GROUPS.filter((group) => group === chosen || count(group) > 0);
   return (
-    <div className="flex flex-wrap items-center gap-1.5 px-4 pb-3 pt-1 sm:px-6" role="group" aria-label={t.filter}>
+    <div className="flex flex-wrap items-center gap-1.5 px-4 pb-3 md:px-6" role="group" aria-label={t.filter}>
       <Chip label={t.all} count={jobs.length} active={chosen === null} onClick={() => onChoose(null)} />
       {shown.map((group) => (
         <Chip
@@ -49,11 +48,11 @@ function Chip({ label, count, active, onClick }: ChipProps) {
     <button
       type="button"
       aria-pressed={active}
-      className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[13px] leading-5 transition-colors",
+      className={cx(
+        "inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-sm transition-colors",
         active
-          ? "border-primary/40 bg-primary/10 font-medium text-primary"
-          : "border-border text-muted-foreground hover:bg-accent hover:text-foreground",
+          ? "bg-primary/10 font-medium text-primary ring-1 ring-primary/40"
+          : "bg-surface text-ink-secondary shadow-control hover:bg-pressed",
       )}
       onClick={onClick}
     >

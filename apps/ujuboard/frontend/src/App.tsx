@@ -1,16 +1,15 @@
 import { type MouseEvent, useEffect, useRef } from "react";
-import { startResize } from "@uju/board-ui/resize";
+import { isNarrow, startResize, useNarrow } from "@uju/board-ui";
 import { BoardSidebar } from "@/components/BoardSidebar";
 import { CenterPanel } from "@/components/CenterPanel";
 import { DataPanel } from "@/components/data/DataPanel";
 import { DependencyPanel } from "@/components/DependencyPanel";
 import { StatusBar } from "@/components/StatusBar";
 import { TopBar } from "@/components/TopBar";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { ConfirmHost } from "@/components/ui/confirm";
 import { useModel, useVariables } from "@/hooks/queries";
 import { useShortcuts } from "@/hooks/useShortcuts";
 import { useViewFileDrop } from "@/hooks/useViewFileDrop";
-import { isNarrow, useNarrow } from "@/lib/narrow";
 import { READONLY } from "@/lib/readonly";
 import { useBoardStore, useVariable } from "@/store/useBoardStore";
 import { isShown, useLayoutStore } from "@/store/useLayoutStore";
@@ -29,17 +28,16 @@ export default function App() {
   const sideOpen = layout.open.side && (narrow || layout.maximized !== "right");
 
   return (
-    <TooltipProvider delayDuration={300}>
-      <div className="relative flex h-screen overflow-hidden">
-        <BoardSidebar open={sideOpen} />
-        {sideOpen && <SidebarResizer />}
-        <div className="flex min-w-0 flex-1 flex-col">
-          <TopBar sideOpen={sideOpen} />
-          <Panels />
-          <StatusBar />
-        </div>
+    <div className="relative flex h-screen overflow-hidden text-sm">
+      <BoardSidebar open={sideOpen} />
+      {sideOpen && <SidebarResizer />}
+      <div className="flex min-w-0 flex-1 flex-col">
+        <TopBar sideOpen={sideOpen} />
+        <Panels />
+        <StatusBar />
       </div>
-    </TooltipProvider>
+      <ConfirmHost />
+    </div>
   );
 }
 
@@ -75,7 +73,7 @@ function Panels() {
               <CenterPanel />
             </div>
           )}
-          {showBottom && maximized !== "bottom" && <div onMouseDown={resizeBottom} className="ide-resizer-y" />}
+          {showBottom && maximized !== "bottom" && <div onMouseDown={resizeBottom} className="resizer-y" />}
           {showBottom && (
             <div
               className={maximized === "bottom" ? fills : "shrink-0"}
@@ -86,7 +84,7 @@ function Panels() {
           )}
         </div>
       )}
-      {showRight && maximized !== "right" && <div onMouseDown={resizeCenter} className="ide-resizer-x" />}
+      {showRight && maximized !== "right" && <div onMouseDown={resizeCenter} className="resizer-x" />}
       {showRight && (
         <div className="min-w-0" style={{ flex: maximized === "right" ? "1 1 0" : `${100 - centerPercent} 1 0` }}>
           <DataPanel />
@@ -101,7 +99,7 @@ function SidebarResizer() {
   const resize = useLayoutStore((state) => state.resize);
   const onMouseDown = (event: MouseEvent) =>
     startResize(event, { axis: "x", from: width, min: 240, max: 600 }, (next) => resize({ sidebarWidth: next }));
-  return <div onMouseDown={onMouseDown} className="ide-resizer-x -ml-px max-md:hidden" />;
+  return <div onMouseDown={onMouseDown} className="resizer-x -ml-px max-md:hidden" />;
 }
 
 // =============================================================================

@@ -1,9 +1,7 @@
 import { ChevronUp, X } from "lucide-react";
-import { cn } from "@uju/board-ui/cn";
-import { useMessages } from "@uju/board-ui/i18n";
+import { Button, cx, IconButton, useMessages } from "@uju/board-ui";
 import type { Job, Me } from "@/api/types";
 import { Popover } from "@/components/Menu";
-import { Button, IconButton } from "@/components/ui/button";
 import { canCancel, canRequeue, canRetry, requeueLabel } from "@/lib/jobs";
 import { COMMON } from "@/lib/messages";
 import type { JobActions } from "./actions/useJobActions";
@@ -60,7 +58,6 @@ export function BulkBar({ jobs, me, actions, onClear }: BulkBarProps) {
   const total = jobs.length;
   const some = ({ length }: Job[]) => length > 0 && length < total;
   const button = (targets: Job[], condition: string, hint: string) => ({
-    size: "xs" as const,
     variant: "ghost" as const,
     disabled: targets.length === 0 || actions.busy,
     title: targets.length === 0 ? t.none(condition) : some(targets) ? `${t.some(targets.length, total)} ${hint}` : hint,
@@ -71,16 +68,16 @@ export function BulkBar({ jobs, me, actions, onClear }: BulkBarProps) {
       <div
         role="toolbar"
         aria-label={t.toolbar}
-        className={cn(
-          "pointer-events-auto flex max-w-full flex-wrap items-center gap-1 rounded-2xl bg-popover px-2.5 py-2",
-          "shadow-float",
+        className={cx(
+          "pointer-events-auto flex max-w-full flex-wrap items-center gap-1",
+          "rounded-xl bg-surface p-1.5 shadow-float",
         )}
       >
-        <span className="px-2 text-ui font-semibold tabular-nums">{t.selected(total)}</span>
+        <span className="px-2.5 text-sm font-semibold tabular-nums">{t.selected(total)}</span>
         <Divider />
         <Button
           {...button(cancelable, t.unfinished, t.cancelHint)}
-          className="text-destructive"
+          variant="danger"
           onClick={() => actions.cancel(jobs)}
         >
           {t.cancel}
@@ -106,7 +103,7 @@ export function BulkBar({ jobs, me, actions, onClear }: BulkBarProps) {
           {common.retry}
           {count(retryable)}
         </Button>
-        <Button size="xs" variant="ghost" disabled={actions.busy} onClick={() => actions.resubmit(jobs)}>
+        <Button variant="ghost" disabled={actions.busy} onClick={() => actions.resubmit(jobs)}>
           {common.resubmit}
         </Button>
         <Divider />
@@ -119,5 +116,5 @@ export function BulkBar({ jobs, me, actions, onClear }: BulkBarProps) {
 }
 
 function Divider() {
-  return <span className="mx-1 h-5 w-px bg-border" aria-hidden />;
+  return <span className="mx-1 h-5 w-px bg-hairline" aria-hidden />;
 }

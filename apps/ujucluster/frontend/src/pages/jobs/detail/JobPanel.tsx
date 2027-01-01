@@ -1,11 +1,9 @@
 import { useRef, useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
-import { cn } from "@uju/board-ui/cn";
-import { useMessages } from "@uju/board-ui/i18n";
+import { cx, IconButton, useMessages } from "@uju/board-ui";
 import type { JobDetail, Me } from "@/api/types";
 import { Loadable } from "@/components/Page";
 import { type PanelFrame, PanelTitle, SidePanel } from "@/components/SidePanel";
-import { IconButton } from "@/components/ui/button";
 import { useJob } from "@/hooks/queries";
 import { COMMON } from "@/lib/messages";
 import type { JobActions } from "../actions/useJobActions";
@@ -56,7 +54,7 @@ export function JobPanel({ id, me, actions, frame, onUp, onDown }: JobPanelProps
       closeHint={common.closeEsc}
       title={
         <div className="flex min-w-0 items-center gap-2">
-          <span className="shrink-0 text-ui tabular-nums text-muted-foreground">{common.job(id)}</span>
+          <span className="shrink-0 text-sm tabular-nums text-ink-muted">{common.job(id)}</span>
           <PanelTitle title={name}>{name}</PanelTitle>
         </div>
       }
@@ -73,7 +71,7 @@ export function JobPanel({ id, me, actions, frame, onUp, onDown }: JobPanelProps
     >
       <Loadable query={job}>
         {(data) => (
-          <div className={cn("transition-opacity", !arrived && "pointer-events-none opacity-50")}>
+          <div className={cx("transition-opacity", !arrived && "pointer-events-none opacity-50")}>
             <JobView key={data.id} job={data} me={me} actions={actions} />
           </div>
         )}
@@ -98,12 +96,12 @@ function JobView({ job, me, actions }: { job: JobDetail; me: Me; actions: JobAct
     row?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   };
   return (
-    <div className="flex flex-col gap-6 px-5 py-5">
+    <div className="flex flex-col gap-4 p-5">
       <JobSummary job={job} tasks={tasks} me={me} actions={actions} onReveal={reveal} />
       <JobFacts job={job} me={me} actions={actions} />
       <section aria-label={t.tasks} className="flex flex-col gap-2">
-        <h2 className="text-meta font-semibold text-muted-foreground">{t.tasksTitle(tasks.length)}</h2>
-        <ul ref={list} className="overflow-hidden rounded-xl border border-border">
+        <h2 className="px-1 text-xs font-medium text-ink-muted">{t.tasksTitle(tasks.length)}</h2>
+        <ul ref={list} className="overflow-hidden rounded-xl bg-surface shadow-card">
           {tasks.map((task) => (
             <TaskRow key={task.id} task={task} open={opened.includes(task.id)} onToggle={() => toggle(task.id)} />
           ))}

@@ -1,9 +1,6 @@
 import { type CSSProperties, type MouseEvent, type ReactNode, useRef } from "react";
 import { Maximize2, Minimize2, X } from "lucide-react";
-import { cn } from "@uju/board-ui/cn";
-import { useMessages } from "@uju/board-ui/i18n";
-import { startResize } from "@uju/board-ui/resize";
-import { IconButton } from "@/components/ui/button";
+import { cx, IconButton, startResize, useMessages } from "@uju/board-ui";
 
 const ko = {
   panel: "상세 패널",
@@ -60,21 +57,21 @@ export function SidePanel({ frame, title, actions, closeHint, children }: SidePa
       ref={panel}
       aria-label={t.panel}
       style={{ "--width": `${width}px` } as CSSProperties}
-      className={cn(
-        "absolute inset-0 z-20 flex min-w-0 flex-col bg-card",
+      className={cx(
+        "absolute inset-0 z-20 flex min-w-0 flex-col bg-page",
         !wide && "lg:relative lg:inset-auto lg:z-auto lg:w-[var(--width)] lg:max-w-[calc(100%-20rem)] lg:shrink-0",
       )}
     >
       {!wide && (
         <div
-          className="ide-resizer-x absolute inset-y-0 left-0 hidden lg:block"
+          className="resizer-x absolute inset-y-0 left-0 hidden lg:block"
           onMouseDown={resize}
           role="separator"
           aria-orientation="vertical"
           aria-label={t.resize}
         />
       )}
-      <header className="flex h-14 shrink-0 items-center gap-1 border-b border-border pl-5 pr-3">
+      <header className="flex h-14 shrink-0 items-center gap-1 border-b pl-5 pr-3">
         <div className="min-w-0 flex-1">{title}</div>
         {actions}
         <IconButton label={wide ? t.sideBySide : t.wide} className="max-lg:hidden" onClick={() => onWide(!wide)}>
@@ -95,7 +92,7 @@ export function SidePanel({ frame, title, actions, closeHint, children }: SidePa
 /** 패널의 제목입니다. */
 export function PanelTitle({ children, title }: { children: ReactNode; title?: string }) {
   return (
-    <span className="min-w-0 truncate text-base font-semibold tracking-tight" title={title}>
+    <span className="min-w-0 truncate text-lg font-semibold tracking-tight" title={title}>
       {children}
     </span>
   );

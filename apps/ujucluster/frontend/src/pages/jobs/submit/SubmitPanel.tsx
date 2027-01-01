@@ -1,4 +1,4 @@
-import { useMessages } from "@uju/board-ui/i18n";
+import { useMessages } from "@uju/board-ui";
 import type { Job, Me } from "@/api/types";
 import { Loadable } from "@/components/Page";
 import { type PanelFrame, PanelTitle, SidePanel } from "@/components/SidePanel";

@@ -1,8 +1,7 @@
 import { AlertTriangle, Check, Copy, Loader2 } from "lucide-react";
-import { useMessages } from "@uju/board-ui/i18n";
+import { IconButton, useMessages } from "@uju/board-ui";
 import { api } from "@/api/client";
 import type { Cell, VariableValue } from "@/api/types";
-import { IconButton } from "@/components/ui/icon-button";
 import { useModel, useValue } from "@/hooks/queries";
 import { useCopy } from "@/hooks/useCopy";
 import { tsv } from "@/lib/clipboard";
@@ -37,7 +36,7 @@ function CopyButton({ value }: { value: TableValue }) {
     <IconButton
       label={status === "success" ? t.copied : status === "error" ? t.copyFailed : t.copyTable}
       disabled={status === "pending"}
-      className={status === "error" ? "text-destructive" : undefined}
+      className={status === "error" ? "text-danger" : undefined}
       onClick={copy}
     >
       <Icon className={status === "pending" ? "animate-spin" : undefined} />

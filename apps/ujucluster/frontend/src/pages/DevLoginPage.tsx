@@ -1,11 +1,10 @@
 import { type FormEvent, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useMessages } from "@uju/board-ui/i18n";
+import { Button, Input, useMessages } from "@uju/board-ui";
 import { devUser, setDevUser } from "@/api/client";
 import { BrandMark } from "@/components/BrandMark";
 import { Muted } from "@/components/Page";
-import { Button } from "@/components/ui/button";
-import { Field, Input } from "@/components/ui/field";
+import { Field } from "@/components/ui/field";
 
 const ko = {
   title: "개발용 계정으로 들어가기",
@@ -36,9 +35,9 @@ export function DevLoginPage() {
     void client.resetQueries();
   };
   return (
-    <div className="flex min-h-[100dvh] items-center justify-center px-4 py-10">
-      <form className="flex w-full max-w-sm flex-col gap-4" onSubmit={submit}>
-        <BrandMark className="h-10 w-10" />
+    <div className="flex min-h-full items-center justify-center px-4 py-10">
+      <form className="flex w-full max-w-sm flex-col gap-4 rounded-xl bg-surface p-6 shadow-card" onSubmit={submit}>
+        <BrandMark className="size-10" />
         <h1 className="text-xl font-semibold tracking-tight">{t.title}</h1>
         <Muted>{t.body}</Muted>
         <Field label={t.account}>
@@ -53,7 +52,7 @@ export function DevLoginPage() {
             />
           )}
         </Field>
-        <Button type="submit" disabled={!account.trim()}>
+        <Button variant="primary" type="submit" disabled={!account.trim()}>
           {t.enter}
         </Button>
       </form>

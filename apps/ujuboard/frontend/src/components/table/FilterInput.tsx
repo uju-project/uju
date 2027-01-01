@@ -1,5 +1,4 @@
-import { cn } from "@uju/board-ui/cn";
-import { useMessages } from "@uju/board-ui/i18n";
+import { cx, useMessages } from "@uju/board-ui";
 import { type Column, isNumeric } from "./cells";
 import { TABLE } from "./messages";
 
@@ -20,9 +19,9 @@ export function FilterInput({
         value={value}
         placeholder={isNumeric(column) ? "1..5, >=3" : t.contains}
         aria-label={t.filterOf(column.name)}
-        className={cn(
-          "size-full rounded-sm border border-input bg-background px-1 text-meta outline-none",
-          "placeholder:text-muted-foreground/70 focus:border-ring",
+        className={cx(
+          "size-full rounded-sm border border-input bg-surface px-1 text-xs outline-none",
+          "placeholder:text-ink-muted/70 focus:border-primary",
           value.trim() && "border-primary/60",
           isNumeric(column) && "text-right",
         )}

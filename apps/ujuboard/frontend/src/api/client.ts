@@ -1,6 +1,6 @@
 // 서버의 `/api/*` 를 부르는 함수입니다.
 
-import { pick } from "@uju/board-ui/i18n";
+import { pick } from "@uju/board-ui";
 import { APP } from "@/lib/messages";
 import type {
   AppliedTable,

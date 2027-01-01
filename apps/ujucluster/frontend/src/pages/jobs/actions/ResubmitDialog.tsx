@@ -1,8 +1,6 @@
-import { pick, useMessages } from "@uju/board-ui/i18n";
+import { Button, Dialog, Notice, pick, useMessages } from "@uju/board-ui";
 import type { Job, Me } from "@/api/types";
-import { Dialog } from "@/components/Dialog";
-import { Muted, Notice } from "@/components/Page";
-import { Button } from "@/components/ui/button";
+import { Muted } from "@/components/Page";
 import { isEnded, isMine } from "@/lib/jobs";
 import { COMMON } from "@/lib/messages";
 import { folderKey } from "@/lib/paths";
@@ -69,18 +67,19 @@ export function ResubmitDialog({ jobs, me, onClose, onConfirm }: ResubmitDialogP
     <Dialog
       title={count > 0 ? t.title(count) : t.nothing}
       onClose={onClose}
+      wide
       footer={
         <>
-          <Button variant="outline" onClick={onClose}>
+          <Button onClick={onClose}>
             {common.close}
           </Button>
           {leftovers > 0 && (
-            <Button variant="outline" onClick={() => onConfirm(targets, false)}>
+            <Button onClick={() => onConfirm(targets, false)}>
               {t.keep}
             </Button>
           )}
           {count > 0 && (
-            <Button onClick={() => onConfirm(targets, leftovers > 0)} data-autofocus>
+            <Button variant="primary" onClick={() => onConfirm(targets, leftovers > 0)} data-autofocus>
               {leftovers > 0 ? t.overwrite(count) : t.submit(count)}
             </Button>
           )}

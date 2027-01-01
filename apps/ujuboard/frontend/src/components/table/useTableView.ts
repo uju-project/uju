@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { readJson, writeJson } from "@uju/board-ui/storage";
+import { readJson, writeJson } from "@uju/board-ui";
 import { useTableRows } from "@/hooks/queries";
 import { useDebounced } from "@/hooks/useDebounced";
 import { cellText, type Column } from "./cells";

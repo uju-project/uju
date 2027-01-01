@@ -26,7 +26,7 @@ export function GridLine({
   return (
     <div className="flex h-6 bg-inherit">
       <div className="sticky left-0 z-10 flex bg-inherit" style={{ width: frozenWidth }}>
-        <div className="shrink-0 border-r border-border" style={{ width: NUMBER_WIDTH }}>
+        <div className="shrink-0 border-r" style={{ width: NUMBER_WIDTH }}>
           {number}
         </div>
         {keys.map(({ column, width }) => (

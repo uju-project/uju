@@ -1,5 +1,5 @@
 import { type RefObject, useState } from "react";
-import { readJson, writeJson } from "@uju/board-ui/storage";
+import { readJson, writeJson } from "@uju/board-ui";
 import type { Column } from "./cells";
 
 /** 처음 폭(px)입니다. */

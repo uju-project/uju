@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import { cn } from "@uju/board-ui/cn";
-import { useMessages } from "@uju/board-ui/i18n";
+import { cx, useMessages } from "@uju/board-ui";
 import type { Neighbors } from "@/api/types";
 import { useDependencies, useVariableMap } from "@/hooks/queries";
 import { APP } from "@/lib/messages";
@@ -16,10 +15,10 @@ export function DependencyPanel() {
   return (
     <section
       aria-label={t.dependencies}
-      className="grid h-full grid-cols-2 bg-card max-md:grid-cols-1 max-md:grid-rows-2"
+      className="grid h-full grid-cols-2 bg-surface max-md:grid-cols-1 max-md:grid-rows-2"
     >
-      <Column title={t.uses} names={data?.uses} color="text-uses" />
-      <Column title={t.usedBy} names={data?.used_by} color="text-usedby">
+      <Column title={t.uses} names={data?.uses} dot="bg-uses" />
+      <Column title={t.usedBy} names={data?.used_by} dot="bg-usedby">
         <HistoryButtons />
         <PanelActions panel="bottom" />
       </Column>
@@ -27,46 +26,47 @@ export function DependencyPanel() {
   );
 }
 
-/** 한 방향의 변수 목록입니다. `children` 은 머리의 오른쪽에 두는 버튼입니다. */
+/** 한 방향의 변수 목록입니다. 제목 앞의 점(`dot`)은 그래프에서 그 방향의 선을 칠하는 색입니다. `children` 은 머리의 오른쪽에 두는 버튼입니다. */
 function Column({
   title,
   names,
-  color,
+  dot,
   children,
 }: {
   title: string;
   names: Neighbors | undefined;
-  color: string;
+  dot: string;
   children?: ReactNode;
 }) {
   const t = useMessages(APP);
   const selected = useVariable() !== null;
   const count = names && names.strong.length + names.weak.length;
   return (
-    <div className="flex min-h-0 min-w-0 flex-col [&+&]:border-border/60 max-md:[&+&]:border-t md:[&+&]:border-l">
-      <div className="ide-panel-header gap-2 pl-3 pr-1">
+    <div className="flex min-h-0 min-w-0 flex-col max-md:[&+&]:border-t md:[&+&]:border-l">
+      <div className="panel-header gap-2 pl-4 pr-2">
+        <span className={cx("size-2 shrink-0 rounded-full", dot)} aria-hidden />
         <span className="panel-title">{title}</span>
-        <span className="text-meta tabular-nums text-muted-foreground">{count}</span>
+        <span className="text-xs tabular-nums text-ink-muted">{count}</span>
         <div className="ml-auto flex">{children}</div>
       </div>
-      <div className="min-h-0 flex-1 space-y-2.5 overflow-y-auto px-2.5 py-2">
-        {!selected && <p className="px-1 text-muted-foreground">{t.pickVariableForDependencies}</p>}
-        {count === 0 && <p className="px-1 text-muted-foreground">{t.none}</p>}
-        <Chips label={t.strong} names={names?.strong} className={color} />
-        <Chips label={t.weak} names={names?.weak} className={cn(color, "opacity-65")} />
+      <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 pb-3">
+        {!selected && <p className="py-1 text-ink-muted">{t.pickVariableForDependencies}</p>}
+        {count === 0 && <p className="py-1 text-ink-muted">{t.none}</p>}
+        <Chips label={t.strong} names={names?.strong} />
+        <Chips label={t.weak} names={names?.weak} className="text-ink-muted" />
       </div>
     </div>
   );
 }
 
-function Chips({ label, names = [], className }: { label: string; names?: string[]; className: string }) {
+function Chips({ label, names = [], className }: { label: string; names?: string[]; className?: string }) {
   const variables = useVariableMap();
   const selectVariable = useBoardStore((state) => state.selectVariable);
   if (names.length === 0) return null;
   return (
     <div>
-      <div className="mb-1.5 text-meta text-muted-foreground">
-        {label} ({names.length})
+      <div className="mb-1.5 text-xs text-ink-muted">
+        {label} <span className="tabular-nums">{names.length}</span>
       </div>
       <div className="flex flex-wrap gap-1.5">
         {names.map((name) => (
@@ -74,9 +74,9 @@ function Chips({ label, names = [], className }: { label: string; names?: string
             key={name}
             type="button"
             title={name}
-            className={cn(
-              "inline-flex max-w-full items-center gap-1.5 rounded-sm border border-border bg-secondary py-0.5 pl-1.5",
-              "pr-2 text-[12px] hover:bg-accent",
+            className={cx(
+              "inline-flex h-7 max-w-full items-center gap-1.5 rounded-md bg-pressed pl-1 pr-2.5 transition-colors",
+              "hover:bg-hover",
               className,
             )}
             onClick={() => selectVariable(name)}

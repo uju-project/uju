@@ -1,10 +1,7 @@
-/* @import 는 @tailwind 지시문보다 앞에 둡니다. */
-@import "@uju/board-ui/tokens.css";
-@import "@uju/board-ui/shell.css";
+@import "tailwindcss";
+@import "@uju/board-ui/styles.css";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* 색·글자·모서리 값은 `@uju/board-ui` 의 값입니다(루트 DESIGN.md). 이 파일에는 ujucluster 에만 있는 것을 둡니다. */
 
 /* 숫자 입력칸의 위아래 버튼을 숨깁니다. */
 input[type="number"] {
@@ -18,15 +15,11 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 /* 사이드바에서 계산 중인 노드의 점이 천천히 깜박입니다. */
-@layer utilities {
-  .twinkle {
-    animation: twinkle 2.6s ease-in-out infinite;
-  }
+@utility twinkle {
+  animation: twinkle 2.6s ease-in-out infinite;
 
   @media (prefers-reduced-motion: reduce) {
-    .twinkle {
-      animation: none;
-    }
+    animation: none;
   }
 }
 

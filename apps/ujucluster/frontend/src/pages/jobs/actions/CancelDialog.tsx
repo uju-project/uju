@@ -1,8 +1,6 @@
-import { useMessages } from "@uju/board-ui/i18n";
+import { Button, Dialog, useMessages } from "@uju/board-ui";
 import type { Job } from "@/api/types";
-import { Dialog } from "@/components/Dialog";
 import { Muted } from "@/components/Page";
-import { Button } from "@/components/ui/button";
 import { stateLabel } from "@/lib/messages";
 import { JobList } from "./JobList";
 
@@ -41,12 +39,11 @@ export function CancelDialog({ jobs, onClose, onConfirm }: CancelDialogProps) {
     <Dialog
       title={only ? t.titleOne(jobs[0].id) : t.titleMany(jobs.length)}
       onClose={onClose}
+      wide
       footer={
         <>
-          <Button variant="outline" onClick={onClose}>
-            {t.keep}
-          </Button>
-          <Button variant="destructive" onClick={onConfirm} data-autofocus>
+          <Button onClick={onClose}>{t.keep}</Button>
+          <Button variant="danger" onClick={onConfirm} data-autofocus>
             {only ? t.confirmOne : t.confirmMany(jobs.length)}
           </Button>
         </>

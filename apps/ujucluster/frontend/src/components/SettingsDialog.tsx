@@ -1,13 +1,18 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { Info, KeyRound, SlidersHorizontal } from "lucide-react";
-import { useMessages } from "@uju/board-ui/i18n";
-import { Facts, LanguageSetting, Setting, Switch, ThemeSetting } from "@uju/board-ui/settings";
-import { SettingsDialog as Frame } from "@uju/board-ui/SettingsDialog";
-import type { ThemeMode } from "@uju/board-ui/theme";
+import {
+  Button,
+  Facts,
+  LanguageSetting,
+  Setting,
+  SettingsDialog as Frame,
+  Switch,
+  ThemeSetting,
+  useMessages,
+} from "@uju/board-ui";
 import { devUser, setDevUser } from "@/api/client";
 import type { Me } from "@/api/types";
 import { CredentialSettings } from "@/components/CredentialSettings";
-import { Button } from "@/components/ui/button";
 import type { SettingsSection } from "@/hooks/useSettings";
 import { COMMON } from "@/lib/messages";
 import { prefs } from "@/lib/prefs";
@@ -18,7 +23,7 @@ const ko = {
   about: "정보",
   finishNotices: "끝난 작업 알림",
   finishNoticesHint:
-    "작업 화면을 열어 둔 동안 내 작업이 완료되거나 실패하면 화면 위쪽에 알립니다. 메일 알림은 작업을 제출할 때 " +
+    "작업 화면을 열어 둔 동안 내 작업이 완료되거나 실패하면 화면 오른쪽 아래에 알립니다. 메일 알림은 작업을 제출할 때 " +
     "작업마다 고릅니다.",
   account: "계정",
   role: "권한",
@@ -39,8 +44,8 @@ const en: typeof ko = {
   about: "About",
   finishNotices: "Notice when a job ends",
   finishNoticesHint:
-    "While the jobs screen is open, shows a notice at the top when a job of yours finishes or fails. Mail notices " +
-    "are chosen per job when you submit.",
+    "While the jobs screen is open, shows a notice at the bottom right when a job of yours finishes or fails. Mail " +
+    "notices are chosen per job when you submit.",
   account: "Account",
   role: "Role",
   version: "ujucluster version",
@@ -63,21 +68,18 @@ interface SettingsDialogProps {
   section: SettingsSection;
   onSection: (section: SettingsSection) => void;
   onClose: () => void;
-  theme: ThemeMode;
-  onTheme: (theme: ThemeMode) => void;
 }
 
 /** 설정 창입니다. 테마, 언어, 알림은 이 브라우저에 저장하고 자격 증명은 조정자에 등록합니다. */
-export function SettingsDialog({ me, section, onSection, onClose, theme, onTheme }: SettingsDialogProps) {
+export function SettingsDialog({ me, section, onSection, onClose }: SettingsDialogProps) {
   const t = useMessages(MESSAGES);
-  const general = <General theme={theme} onTheme={onTheme} />;
   return (
     <Frame
       section={section}
       onSection={onSection}
       onClose={onClose}
       sections={[
-        { key: "general", label: t.general, icon: <SlidersHorizontal />, content: general },
+        { key: "general", label: t.general, icon: <SlidersHorizontal />, content: <General /> },
         { key: "credential", label: t.credential, icon: <KeyRound />, content: <CredentialSettings /> },
         { key: "about", label: t.about, icon: <Info />, content: <About me={me} onClose={onClose} /> },
       ]}
@@ -85,13 +87,14 @@ export function SettingsDialog({ me, section, onSection, onClose, theme, onTheme
   );
 }
 
-function General({ theme, onTheme }: Pick<SettingsDialogProps, "theme" | "onTheme">) {
+function General() {
   const t = useMessages(MESSAGES);
   const { finishNotices } = prefs.use();
   return (
     <>
-      <ThemeSetting mode={theme} onMode={onTheme} />
-      <LanguageSetting />
+      <ThemeSetting />
+      {/* 조정자가 만든 오류와 설명 문장은 영어입니다. */}
+      <LanguageSetting serverLang="en" />
       <Setting label={t.finishNotices} hint={t.finishNoticesHint}>
         <Switch
           label={t.finishNotices}
@@ -125,14 +128,14 @@ function About({ me, onClose }: Pick<SettingsDialogProps, "me" | "onClose">) {
       />
       {devUser() && (
         <Setting label={t.devAccount} hint={t.devAccountHint}>
-          <Button variant="outline" onClick={switchAccount}>
+          <Button onClick={switchAccount}>
             {t.switchAccount}
           </Button>
         </Setting>
       )}
-      <p className="border-t border-border pt-4 text-meta text-muted-foreground">
+      <p className="border-t pt-4 text-xs text-ink-muted">
         {t.cliBefore}
-        <code className="rounded bg-secondary px-1 py-0.5 font-mono">ujucluster --help</code>
+        <code className="rounded bg-tray px-1 py-0.5 font-mono">ujucluster --help</code>
         {t.cliAfter}
       </p>
     </>

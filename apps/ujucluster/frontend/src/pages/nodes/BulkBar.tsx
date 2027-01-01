@@ -1,8 +1,6 @@
-import { cn } from "@uju/board-ui/cn";
-import { pick, useMessages } from "@uju/board-ui/i18n";
+import { Button, cx, pick, useMessages } from "@uju/board-ui";
 import { api } from "@/api/client";
 import type { AdminState, ClusterNode } from "@/api/types";
-import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useAction } from "@/hooks/queries";
 import type { Selection } from "@/hooks/useSelection";
@@ -45,9 +43,10 @@ export function BulkBar({ nodes, selection }: { nodes: ClusterNode[]; selection:
   const clearAfter = { onSuccess: selection.clear };
   return (
     <div
-      className={cn(
-        "sticky top-2 z-10 flex min-h-12 flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-border",
-        "bg-card px-4 py-2 shadow-sm",
+      className={cx(
+        // 화면 머리 아래에 붙습니다.
+        "sticky top-[calc(var(--page-header-height,0px)+0.5rem)] z-10 flex min-h-12 flex-wrap items-center gap-x-3",
+        "gap-y-2 rounded-xl bg-surface px-4 py-2 shadow-float",
       )}
     >
       <Checkbox
@@ -56,26 +55,20 @@ export function BulkBar({ nodes, selection }: { nodes: ClusterNode[]; selection:
         partial={count > 0 && count < nodes.length}
         onChange={(all) => selection.pick(all ? nodes.map((node) => node.name) : [])}
       />
-      <span className="text-meta text-muted-foreground">{count > 0 ? t.selected(count) : t.selectHint}</span>
+      <span className="text-xs text-ink-muted">{count > 0 ? t.selected(count) : t.selectHint}</span>
       {count > 0 && (
         <div className="flex flex-wrap gap-1">
           {pending.length > 0 && (
-            <Button size="xs" onClick={() => approve.mutate(undefined, clearAfter)} disabled={busy}>
+            <Button variant="primary" onClick={() => approve.mutate(undefined, clearAfter)} disabled={busy}>
               {t.approve(pending.length)}
             </Button>
           )}
           {states.map(({ value, label }) => (
-            <Button
-              key={value}
-              size="xs"
-              variant="outline"
-              onClick={() => change.mutate(value, clearAfter)}
-              disabled={busy}
-            >
+            <Button key={value} onClick={() => change.mutate(value, clearAfter)} disabled={busy}>
               {label}
             </Button>
           ))}
-          <Button size="xs" variant="ghost" onClick={selection.clear} disabled={busy}>
+          <Button variant="ghost" onClick={selection.clear} disabled={busy}>
             {t.clear}
           </Button>
         </div>

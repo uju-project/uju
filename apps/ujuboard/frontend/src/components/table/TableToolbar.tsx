@@ -1,7 +1,7 @@
 import { Filter, Loader2, RotateCcw, Save, Table2, UnfoldHorizontal, Upload, X } from "lucide-react";
-import { useMessages } from "@uju/board-ui/i18n";
+import { Button, IconButton, useMessages } from "@uju/board-ui";
 import type { TablePage } from "@/api/types";
-import { IconButton } from "@/components/ui/icon-button";
+import { confirm } from "@/components/ui/confirm";
 import { useDiscardTable, useRevertTable } from "@/hooks/queries";
 import { TABLE } from "./messages";
 import { useApplyRefusal, useApplyToOriginal } from "./useApplyToOriginal";
@@ -28,51 +28,61 @@ export function TableToolbar({
   const { apply, isPending: applying } = useApplyToOriginal();
   const refusal = useApplyRefusal(table);
   const { name, source, unsaved, edited } = table;
+  const askDiscard = async () => {
+    const question = { title: t.discard, text: t.confirmDiscard(name, table.unsaved_total), danger: true };
+    if (await confirm(question)) discard.mutate({ name });
+  };
+  const askRevert = async () => {
+    if (await confirm({ title: t.revert, text: t.confirmRevert(name), danger: true })) revert.mutate({ name });
+  };
   return (
-    <div className="ide-panel-header gap-2 px-3">
-      <Table2 className="size-4 shrink-0 text-muted-foreground" />
-      <span className="shrink-0 font-mono font-semibold">
+    <div className="flex h-9 shrink-0 items-center gap-2 pl-4 pr-2">
+      <Table2 className="size-4 shrink-0 text-ink-muted" />
+      <span className="shrink-0 font-semibold">
         {name} {unsaved && <span aria-label={t.unsaved}>●</span>}
       </span>
-      <span className="min-w-0 truncate text-meta text-muted-foreground" title={source ?? undefined}>
+      <span className="min-w-0 truncate text-xs text-ink-muted" title={source ?? undefined}>
         {source}
       </span>
       <div className="ml-auto flex shrink-0 items-center gap-0.5">
-        <IconButton label={t.saveHint} text={t.save} disabled={!unsaved || saving} onClick={onSave}>
-          {saving ? <Loader2 className="animate-spin" /> : <Save />}
-        </IconButton>
+        <Button
+          variant="ghost"
+          icon={saving ? <Loader2 className="animate-spin" /> : <Save />}
+          title={t.saveHint}
+          disabled={!unsaved || saving}
+          onClick={onSave}
+        >
+          {t.save}
+        </Button>
         {unsaved && (
-          <IconButton
-            label={t.discardHint}
-            text={t.discard}
-            disabled={discard.isPending}
-            onClick={() => window.confirm(t.confirmDiscard(name, table.unsaved_total)) && discard.mutate({ name })}
-          >
-            <X />
-          </IconButton>
+          <Button variant="ghost" icon={<X />} title={t.discardHint} disabled={discard.isPending} onClick={askDiscard}>
+            {t.discard}
+          </Button>
         )}
         {edited && (
           <>
-            <IconButton
-              label={refusal ?? t.applyHint}
-              text={t.apply}
+            <Button
+              variant="ghost"
+              icon={applying ? <Loader2 className="animate-spin" /> : <Upload />}
+              title={refusal ?? t.applyHint}
               disabled={refusal !== null || applying}
               onClick={() => apply(table)}
             >
-              {applying ? <Loader2 className="animate-spin" /> : <Upload />}
-            </IconButton>
-            <IconButton
-              label={t.revertHint}
-              text={t.revert}
+              {t.apply}
+            </Button>
+            <Button
+              variant="ghost"
+              icon={<RotateCcw />}
+              title={t.revertHint}
               disabled={revert.isPending}
-              onClick={() => window.confirm(t.confirmRevert(name)) && revert.mutate({ name })}
+              onClick={askRevert}
             >
-              <RotateCcw />
-            </IconButton>
+              {t.revert}
+            </Button>
           </>
         )}
-        <span className="mx-1 h-4 w-px bg-border" />
-        <IconButton label={t.filters} pressed={filtersShown} onClick={onToggleFilters}>
+        <span className="mx-1.5 h-4 w-px bg-hairline" aria-hidden />
+        <IconButton label={t.filters} aria-pressed={filtersShown} onClick={onToggleFilters}>
           <Filter />
         </IconButton>
         <IconButton label={t.fitColumns} onClick={onFit}>

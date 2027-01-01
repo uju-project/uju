@@ -1,5 +1,5 @@
 import type { MouseEvent } from "react";
-import { useMessages } from "@uju/board-ui/i18n";
+import { useMessages } from "@uju/board-ui";
 import type { ClusterNode, Me } from "@/api/types";
 import { Loadable, Muted, Page } from "@/components/Page";
 import { useNodes } from "@/hooks/queries";

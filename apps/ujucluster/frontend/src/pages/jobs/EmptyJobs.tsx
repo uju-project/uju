@@ -1,7 +1,6 @@
 import { Plus, X } from "lucide-react";
-import { useMessages } from "@uju/board-ui/i18n";
+import { Button, useMessages } from "@uju/board-ui";
 import { Muted } from "@/components/Page";
-import { Button } from "@/components/ui/button";
 import { COMMON } from "@/lib/messages";
 import { go, NEW_JOB } from "@/lib/route";
 
@@ -31,14 +30,14 @@ export function EmptyJobs({ filtered, mine, onShowAll }: EmptyJobsProps) {
   const t = useMessages(MESSAGES);
   const common = useMessages(COMMON);
   return (
-    <div className="flex flex-col items-start gap-3 px-4 py-10 sm:px-6">
+    <div className="flex flex-col items-start gap-3 px-5 py-10">
       <Muted>{filtered ? t.noMatch : mine ? t.noneMine : t.none}</Muted>
       {filtered ? (
-        <Button variant="outline" onClick={onShowAll}>
+        <Button onClick={onShowAll}>
           <X /> {t.showAll}
         </Button>
       ) : (
-        <Button onClick={() => go(NEW_JOB)}>
+        <Button variant="primary" onClick={() => go(NEW_JOB)}>
           <Plus /> {common.newJob}
         </Button>
       )}

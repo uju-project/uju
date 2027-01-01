@@ -1,8 +1,7 @@
 import { Maximize, X } from "lucide-react";
-import { useMessages } from "@uju/board-ui/i18n";
+import { IconButton, useMessages } from "@uju/board-ui";
 import { APP } from "@/lib/messages";
 import { type Dock, useLayoutStore } from "@/store/useLayoutStore";
-import { IconButton } from "./ui/icon-button";
 
 /** 패널 머리의 오른쪽 끝에 두는 버튼입니다. 패널을 넓히거나 닫습니다. 가운데 패널은 닫지 않습니다. */
 export function PanelActions({ panel }: { panel: "center" | Dock }) {
@@ -13,7 +12,7 @@ export function PanelActions({ panel }: { panel: "center" | Dock }) {
     <>
       <IconButton
         label={wide ? t.restorePanel[panel] : t.widenPanel[panel]}
-        pressed={wide}
+        aria-pressed={wide}
         onClick={() => toggleMaximized(panel)}
       >
         <Maximize />

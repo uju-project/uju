@@ -1,7 +1,6 @@
 import { useDeferredValue, useMemo, useState } from "react";
 import { Search } from "lucide-react";
-import { cn } from "@uju/board-ui/cn";
-import { useMessages } from "@uju/board-ui/i18n";
+import { cx, INPUT, MENU, useMessages } from "@uju/board-ui";
 import { useVariableMap, useVariables } from "@/hooks/queries";
 import { SEARCH_INPUT_ID } from "@/hooks/useShortcuts";
 import { APP } from "@/lib/messages";
@@ -37,16 +36,13 @@ export function VariableSearch() {
 
   return (
     <div className="relative min-w-0 flex-1">
-      <Search className="pointer-events-none absolute left-2.5 top-2 size-4 text-muted-foreground" />
+      <Search className="pointer-events-none absolute left-2.5 top-2 size-4 text-ink-muted" aria-hidden />
       <input
         id={SEARCH_INPUT_ID}
         value={query}
         placeholder={t.searchHint}
         aria-label={t.searchVariables}
-        className={cn(
-          "h-8 w-full rounded-lg border border-input bg-card pl-8 pr-2 text-ui outline-none",
-          "placeholder:text-muted-foreground focus-visible:border-ring",
-        )}
+        className={cx(INPUT, "w-full pl-8.5")}
         onChange={(event) => {
           setQuery(event.target.value);
           show();
@@ -64,31 +60,31 @@ export function VariableSearch() {
         <div
           role="listbox"
           aria-label={t.results}
-          className={cn(
-            "absolute inset-x-0 top-full z-30 mt-1 max-h-[min(42rem,calc(100vh-3rem))] divide-y divide-border/50",
-            "overflow-y-auto rounded-lg bg-popover shadow-float",
-          )}
+          className={cx(MENU, "absolute inset-x-0 top-full mt-1.5 max-h-[min(42rem,calc(100vh-4rem))] overflow-y-auto")}
           // 목록을 눌러도 검색창이 포커스를 잃지 않게 합니다. 포커스를 잃으면 고르기 전에 목록이 닫힙니다.
           onMouseDown={(event) => event.preventDefault()}
         >
-          {hits.length === 0 && <div className="px-3 py-2 text-muted-foreground">{t.noResults}</div>}
+          {hits.length === 0 && <div className="px-2.5 py-1.5 text-ink-muted">{t.noResults}</div>}
           {hits.map(({ item, name, description }, index) => (
             <div
               key={item.name}
               ref={index === active ? activeRef : undefined}
               role="option"
               aria-selected={index === active}
-              className={cn("flex cursor-pointer items-start gap-2 px-2.5 py-1", index === active && "bg-accent")}
+              className={cx(
+                "flex cursor-pointer items-start gap-2 rounded-md px-2 py-1.5",
+                index === active && "bg-tray",
+              )}
               onMouseEnter={() => setActive(index)}
               onClick={() => choose(item.name)}
             >
               <VariableKindIcon variable={item} />
               <div className="min-w-0 flex-1">
-                <div className="truncate text-[12px]">
+                <div className="truncate">
                   <Highlighted text={item.name} positions={name} />
                 </div>
                 {item.description && (
-                  <div className="truncate text-meta text-muted-foreground">
+                  <div className="truncate text-xs text-ink-muted">
                     <Highlighted text={item.description} positions={description} />
                   </div>
                 )}

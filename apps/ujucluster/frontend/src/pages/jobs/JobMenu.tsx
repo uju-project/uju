@@ -1,4 +1,4 @@
-import { useMessages } from "@uju/board-ui/i18n";
+import { useMessages } from "@uju/board-ui";
 import type { Job, Me } from "@/api/types";
 import { MenuItem, MenuLabel, MenuSeparator } from "@/components/Menu";
 import { canCancel, canRequeue, canRetry, jobTitle, PRIORITIES, priorityLabel, requeueLabel } from "@/lib/jobs";

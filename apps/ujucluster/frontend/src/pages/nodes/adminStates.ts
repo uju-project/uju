@@ -1,4 +1,4 @@
-import type { Messages } from "@uju/board-ui/i18n";
+import { type Messages } from "@uju/board-ui";
 import type { AdminState } from "@/api/types";
 
 /** 관리자가 노드에 정하는 상태입니다. */

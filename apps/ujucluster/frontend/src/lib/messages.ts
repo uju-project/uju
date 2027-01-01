@@ -1,5 +1,5 @@
 // 여러 화면이 함께 쓰는 문구입니다. 한 화면만 쓰는 문구는 그 화면의 파일에 있습니다.
-import { type Messages, pick } from "@uju/board-ui/i18n";
+import { type Messages, pick } from "@uju/board-ui";
 import type { State } from "@/api/types";
 
 const ko = {

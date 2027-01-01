@@ -1,33 +1,40 @@
-/* @import 는 @tailwind 지시문보다 앞에 둡니다. */
-@import "@uju/board-ui/tokens.css";
-@import "@uju/board-ui/shell.css";
+@import "tailwindcss";
+@import "@uju/board-ui/styles.css";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* 면, 글자, 강조색과 글자 크기는 두 앱이 함께 쓰는 `@uju/board-ui` 의 값입니다(루트 DESIGN.md). 이 파일에는 ujuboard 에만
+   있는 의존 관계의 색과 패널 머리를 둡니다. 코드 탭의 색은 components/source/source.css 에 있습니다. */
 
-/* 목록과 코드가 많은 화면이라 본문의 글자를 공유 기본값(14px)보다 작게 합니다. */
-@layer base {
-  body {
-    font-size: 13px;
-    line-height: 1.35;
-  }
+/* 의존 관계의 방향입니다: 이 변수가 쓰는 변수, 이 변수를 쓰는 변수. 그래프의 강조한 선(graph/paint.ts)과 같은 색입니다. */
+:root,
+.light {
+  --uses: #0e8c76;
+  --usedby: #c47618;
 }
 
-/* 패널의 머리와 제목입니다. 머리의 배경은 그 패널의 배경입니다. */
+.dark {
+  --uses: #4ec9b0;
+  --usedby: #e0a458;
+}
+
+@theme inline {
+  --color-uses: var(--uses);
+  --color-usedby: var(--usedby);
+}
+
 @layer components {
-  .ide-panel-header {
+  /* 패널의 머리 한 줄입니다. 배경을 두지 않고 그 패널의 면을 그대로 씁니다. */
+  .panel-header {
     display: flex;
-    height: 36px;
+    height: 40px;
     flex-shrink: 0;
     align-items: center;
   }
 
+  /* 패널의 제목입니다. 모든 패널의 머리에서 글자 크기와 색이 같습니다. */
   .panel-title {
-    font-size: 12px;
-    line-height: 16px;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
     font-weight: 600;
-    letter-spacing: 0.03em;
-    color: hsl(var(--foreground) / 0.72);
+    color: var(--ink);
   }
 }

@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { Loader2, Play } from "lucide-react";
-import { useMessages } from "@uju/board-ui/i18n";
+import { Button, useMessages } from "@uju/board-ui";
 import type { Inputs, Model } from "@/api/types";
-import { Button } from "@/components/ui/button";
 import { useCompute, useComputing, useSaveTables } from "@/hooks/queries";
 import { useBoardStore } from "@/store/useBoardStore";
 import { RUN } from "./messages";
@@ -39,14 +38,15 @@ export function ComputeButton({
   };
   return (
     <>
-      {advice && !model.problem && !empty && <p className="text-[12px] text-muted-foreground">{advice}</p>}
+      {advice && !model.problem && !empty && <p className="text-xs text-ink-muted">{advice}</p>}
       <Button
-        className="h-9 w-full"
+        variant="primary"
+        className="w-full"
         disabled={computing || empty}
         title={empty ? t.pickComputeVars : undefined}
         onClick={() => (unsaved.length > 0 ? setAsking(true) : compute())}
       >
-        {computing ? <Loader2 className="size-4 animate-spin" /> : <Play className="size-4 fill-current" />}
+        {computing ? <Loader2 className="animate-spin" /> : <Play className="fill-current" />}
         {computing ? t.computing : t.compute}
       </Button>
       {asking && unsaved.length > 0 && (
@@ -92,21 +92,21 @@ function UnsavedPrompt({
 }) {
   const t = useMessages(RUN);
   return (
-    <div role="alertdialog" className="space-y-2 rounded-md border border-warning/40 bg-warning/10 p-2 text-[12px]">
+    <div role="alertdialog" className="space-y-2 rounded-lg bg-warning/10 p-3">
       <p>
         {t.unsavedTables(names.length)}: <span className="font-mono">{names.join(", ")}</span>
       </p>
-      <p className="text-meta text-muted-foreground">{t.computeReadsSaved}</p>
-      {error && <p className="text-meta text-destructive">{error}</p>}
-      <div className="flex flex-wrap gap-1.5">
-        <Button size="xs" autoFocus disabled={saving} onClick={onSave}>
-          {saving && <Loader2 className="size-3 animate-spin" />}
+      <p className="text-xs text-ink-muted">{t.computeReadsSaved}</p>
+      {error && <p className="text-xs text-danger">{error}</p>}
+      <div className="flex flex-wrap gap-2">
+        <Button variant="primary" autoFocus disabled={saving} onClick={onSave}>
+          {saving && <Loader2 className="animate-spin" />}
           {t.saveAndCompute}
         </Button>
-        <Button size="xs" variant="outline" disabled={saving} onClick={onCompute}>
+        <Button disabled={saving} onClick={onCompute}>
           {t.computeSaved}
         </Button>
-        <Button size="xs" variant="ghost" disabled={saving} onClick={onCancel}>
+        <Button variant="ghost" disabled={saving} onClick={onCancel}>
           {t.cancel}
         </Button>
       </div>
