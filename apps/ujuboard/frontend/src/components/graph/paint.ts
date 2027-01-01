@@ -111,6 +111,8 @@ const LABEL_PX = 12;
 const LABEL_FONT = '"Pretendard Variable", Pretendard, "Segoe UI", "Malgun Gothic", system-ui, sans-serif';
 /** 간선이 `LABEL_DEGREE / zoom²` 개 이상인 변수의 이름을 적습니다. 전체가 보일 때는 간선이 많은 변수만, 확대하면 모두 적습니다. */
 const LABEL_DEGREE = 12;
+/** 변수가 이만큼 이하인 작은 모델은 이름을 모두 적습니다. */
+const LABEL_ALL_BELOW = 60;
 /** 작은 점도 화면에서 이 반지름(px) 안을 누르면 고릅니다. */
 const POINTER_PX = 6;
 
@@ -213,7 +215,7 @@ export function paintOverlay(context: Context, zoom: number, { focus, hovering, 
   if (focus) paintFocus(context, zoom, focus, byDegree, palette, labels);
   // 마우스를 변수에 올린 동안에는 나머지 변수의 이름을 적지 않습니다.
   if (hovering) return;
-  const minDegree = LABEL_DEGREE / (zoom * zoom);
+  const minDegree = byDegree.length <= LABEL_ALL_BELOW ? 0 : LABEL_DEGREE / (zoom * zoom);
   for (const node of byDegree) {
     if (node.degree < minDegree) break;
     if (node === focus?.node || focus?.uses.has(node) || focus?.usedBy.has(node)) continue;
