@@ -68,7 +68,7 @@ makes the browser send is refused, and so is any direct request addressed to a n
 board's own address.
 
 ```console
-uv run ujuboard serve --port 8050
+uv run ujuboard --port 8050
 ```
 
 The board keeps its state in one process, so it runs with a single worker.

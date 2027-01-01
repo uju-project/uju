@@ -84,7 +84,7 @@ def _exists(path: str) -> bool:
 def render(view: ViewFile) -> str:
     """보기 파일의 내용입니다."""
     lines = [
-        "# ujuboard view file. Open it with `ujuboard serve <this file>` or drop it on a running board to",
+        "# ujuboard view file. Open it with `ujuboard <this file>` or drop it on a running board to",
         "# compute again with these run inputs and show the variables below. Computed results are not included.",
         f"format = {FORMAT}",
     ]

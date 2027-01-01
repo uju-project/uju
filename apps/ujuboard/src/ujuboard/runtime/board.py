@@ -388,12 +388,12 @@ class BoardRuntime:
         """열려 있는 보드에 보기 파일을 적용하고 계산합니다.
 
         다른 모델의 파일이거나, 모델을 import 하기 전에 정하는 값이 다르면 `BoardError` 입니다. 그 파일은
-        `ujuboard serve <파일>` 로 새 보드에서 엽니다.
+        `ujuboard <파일>` 로 새 보드에서 엽니다.
         """
         if (view.package, view.digest) != (self.model.package, self.model.digest):
             raise BoardError(
                 f"This view file was saved from another model: {view.model} ({view.version or 'no version'})\n"
-                f"  → This board is {self.model.model_dir}. Start a new one with `ujuboard serve <view file>`."
+                f"  → This board is {self.model.model_dir}. Start a new one with `ujuboard <view file>`."
             )
         inputs = view_inputs(view).values
         if changed := [
@@ -402,7 +402,7 @@ class BoardRuntime:
             raise BoardError(
                 f"{', '.join(changed)} in the view file differs from this board. These values need the model to be "
                 "imported again.\n"
-                "  → Start a new board with `ujuboard serve <view file>`."
+                "  → Start a new board with `ujuboard <view file>`."
             )
         self._select_product(view.product)
         self.run_tab.stop_remembering()

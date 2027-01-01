@@ -44,7 +44,7 @@ index and coordinates in that copy, and writes nothing to the original folder. O
 uses that copy.
 
 ```powershell
-uv run ujuboard                          # opens the model in this folder (serve when the subcommand is omitted)
+uv run ujuboard                          # opens the model in this folder
 uv run ujuboard --model \\nas\models\0.1  # opens a published folder (run inputs still come from uju.toml here)
 uv run ujuboard p12345-PV.ujuview        # a view file from someone else: computes again with its model and run inputs
 ```

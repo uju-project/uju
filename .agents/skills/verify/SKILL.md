@@ -41,7 +41,7 @@ cp -r examples/term-life "$W/term"
 
 | 앱 | 띄우기 | 스크립트 인자 |
 | :--- | :--- | :--- |
-| ujuboard | `$W/term` 에서 `$R ujuboard serve --port 8310` | `--desktop` (편집기 모양이라 폰 폭을 보지 않습니다) |
+| ujuboard | `$W/term` 에서 `$R ujuboard --port 8310` | `--desktop` (편집기 모양이라 폰 폭을 보지 않습니다) |
 | ujucluster | `$W/uc` 에 아래 설정을 두고 `$R ujucluster serve` (8640) | `--user 'DEV\alice'` |
 
 ```bash

@@ -811,7 +811,7 @@
     "status": 200,
     "body": {
       "filename": "boardmodel-p0-s0-reserve.ujuview",
-      "content": "# ujuboard view file. Open it with `ujuboard serve <this file>` or drop it on a running board to\n# compute again with these run inputs and show the variables below. Computed results are not included.\nformat = 1\n\n[model]\nfolder = \"<ROOT>/model\"\npackage = \"boardmodel\"\nversion = \"1.0\"\ndigest = \"e2df765224663a6f\"\n\n[run]\nvaluation_year = 2027\nvaluation_month = 1\nprojection_months = 2\ntable_dirs = [\"<ROOT>/tables\"]\npolicy_id = 0\nscenario_id = 0\ncompute_vars = [\"per_fund\"]\n\n[view]\nproduct = \"tl\"\nvariable = \"reserve\"\n",
+      "content": "# ujuboard view file. Open it with `ujuboard <this file>` or drop it on a running board to\n# compute again with these run inputs and show the variables below. Computed results are not included.\nformat = 1\n\n[model]\nfolder = \"<ROOT>/model\"\npackage = \"boardmodel\"\nversion = \"1.0\"\ndigest = \"e2df765224663a6f\"\n\n[run]\nvaluation_year = 2027\nvaluation_month = 1\nprojection_months = 2\ntable_dirs = [\"<ROOT>/tables\"]\npolicy_id = 0\nscenario_id = 0\ncompute_vars = [\"per_fund\"]\n\n[view]\nproduct = \"tl\"\nvariable = \"reserve\"\n",
       "note": "1 edited table not included in the view file: tbl. The recipient computes with the original tables."
     }
   },

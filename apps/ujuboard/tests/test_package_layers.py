@@ -25,8 +25,8 @@ LAYERS = (
 
 #: 함수 안에서 import 하는 자기 모듈입니다. FastAPI, numpy, 분석기를 import 하므로 명령을 실행할 때 import 합니다.
 IMPORTED_ON_USE = {
-    ("ujuboard.cli.serve_cmd", "ujuboard.server.app"),
-    ("ujuboard.cli.serve_cmd", "ujuboard.server.sockets"),
+    ("ujuboard.cli.serve", "ujuboard.server.app"),
+    ("ujuboard.cli.serve", "ujuboard.server.sockets"),
     ("ujuboard.cli.export_cmd", "ujuboard.graph.export"),
     ("ujuboard.cli.export_cmd", "ujuboard.runtime.board"),
     ("ujuboard.runtime.snapshot", "ujuboard.graph.placement"),
