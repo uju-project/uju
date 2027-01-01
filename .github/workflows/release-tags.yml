@@ -1,0 +1,37 @@
+# Tags the release commits on `main` as `<package>/v<version>`. Only this workflow makes tags.
+#
+# tools/repo/tag_releases.py decides what to tag. It reads the whole history every time, so a
+# missed run is repaired by running the workflow by hand. A release commit changes the version in
+# `apps/*/pyproject.toml`, so only a push that touches one of those files starts it. The tool uses
+# the standard library only, so nothing is installed.
+name: Release tags
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/*/pyproject.toml"
+  workflow_dispatch:
+
+concurrency:
+  group: release-tags
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - name: Tag release commits
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 tools/repo/tag_releases.py --push

@@ -1,0 +1,66 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Build outputs
+build/
+# `uju.build` is a source subpackage, not a build output.
+!/apps/uju/src/uju/build/
+dist/
+*.egg-info/
+
+# Virtual environments
+.venv/
+
+# Tool caches and test results
+.pytest_cache/
+.tmp/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Jupyter
+*.ipynb
+.ipynb_checkpoints/
+
+# Operating systems
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Machine-specific settings, created by `uju config init`
+uju.toml
+# The settings of an example are part of the example.
+!/examples/*/uju.toml
+# Inputs, results and the lock file that appear when an example is run in place.
+/examples/*/data/
+/examples/*/out/
+/examples/*/uv.lock
+ujucluster.toml
+
+# Frontend
+node_modules/
+apps/*/src/*/static/
+*.tsbuildinfo
+
+# Backups left by `config init` / `config migrate`
+uju-*.toml
+
+# Model inputs and outputs
+*.parquet
+*.csv
+
+# Screenshots taken while checking a screen
+.playwright-mcp/
+*.png
+*.zip
+
+# Local settings of coding agents, and the engine binary one skill downloads on first use
+.claude/settings.local.json
+.agents/skills/impeccable/scripts/bin/

@@ -1,0 +1,97 @@
+uju.Array class (*args, **kwargs)
+uju.ModelSpec class (*, calc_origin: 'str' = '', calc_end: 'str' = '', calc_end_max: 'int | None' = None, products: 'Iterable[Any]' = (), product_files: 'Mapping[str, Any]' = <factory>, optional_policy_fields: 'Iterable[str]' = (), carry_across_policies: 'Iterable[str]' = (), outputs: 'Iterable[str]' = (), run_column: 'str' = 'run_{id}') -> None
+uju.Record class ()
+uju.Shape class (*dims: 'int')
+uju.Uju class (*args, **kwargs)
+uju.Uju.compute method (self, variables: str | list[str] | None = None, *, profile: bool = False, profile_path: str | pathlib.Path | None = None) -> numpy.rec.recarray
+uju.Uju.global_table_name property
+uju.Uju.global_value method (self, name: 'str', *, default=<object object>)
+uju.Uju.grid_cell method (self, ref, scenario_id, month, *, default=<object object>) -> 'float'
+uju.Uju.grid_ref method (self, out, table_name: 'str', *keys)
+uju.Uju.policy property
+uju.Uju.policy_field method (self, name: str, *, default: Any = <object object>) -> Any
+uju.Uju.policy_file_stem property
+uju.Uju.policy_id property
+uju.Uju.product property
+uju.Uju.projection_months property
+uju.Uju.run_id property
+uju.Uju.run_param method (self, name: str, default: int | float | str) -> int | float | str
+uju.Uju.run_params property
+uju.Uju.scenario_column method (self, table_name: 'str', *keys)
+uju.Uju.scenario_column_date method (self, table_name: 'str', *keys)
+uju.Uju.scenario_id property
+uju.Uju.table_cell method (self, table_name: 'str', row, column, *, default=<object object>)
+uju.Uju.table_cell_text method (self, table_name: 'str', row, column, *, default=<object object>) -> 'str'
+uju.Uju.table_column_count method (self, table_name: 'str') -> 'int'
+uju.Uju.table_dirs property
+uju.Uju.table_lookup method (self, table_name: 'str', *keys, default=<object object>)
+uju.Uju.table_lookup_text method (self, table_name: 'str', *keys, default=<object object>) -> 'str'
+uju.Uju.table_row_count method (self, table_name: 'str') -> 'int'
+uju.Uju.uju_spec attribute ModelSpec
+uju.Uju.valuation_month property
+uju.Uju.valuation_year property
+uju.__version__ attribute str
+uju.at function (array, *idx)
+uju.carry_into function (dst, src) -> None
+uju.case callable (*products)
+uju.case.default staticmethod (obj)
+uju.dates.add_days function (date: 'int', count: 'int') -> 'int'
+uju.dates.add_months function (month: 'int', count: 'int') -> 'int'
+uju.dates.date_of_day function (day: 'int') -> 'int'
+uju.dates.day_number function (date: 'int') -> 'int'
+uju.dates.days_between function (first: 'int', last: 'int') -> 'int'
+uju.dates.days_in_month function (month: 'int') -> 'int'
+uju.dates.full_years_between function (first: 'int', last: 'int') -> 'int'
+uju.dates.months_between function (first: 'int', last: 'int') -> 'int'
+uju.exact_int function (value)
+uju.finance.annuity_value function (rate: 'float', periods: 'float', due: 'bool' = False) -> 'float'
+uju.finance.call_delta function (spot: 'float', strike: 'float', years: 'float', rate: 'float', volatility: 'float', dividend: 'float' = 0.0) -> 'float'
+uju.finance.call_price function (spot: 'float', strike: 'float', years: 'float', rate: 'float', volatility: 'float', dividend: 'float' = 0.0) -> 'float'
+uju.finance.convexity function (cash_flows: 'Array', rate: 'float', first: 'float' = 0.0) -> 'float'
+uju.finance.discount_factor function (rate: 'float', periods: 'float') -> 'float'
+uju.finance.discount_factors function (spot_rates: 'Array') -> 'Array'
+uju.finance.duration function (cash_flows: 'Array', rate: 'float', first: 'float' = 0.0) -> 'float'
+uju.finance.forward_rates function (spot_rates: 'Array') -> 'Array'
+uju.finance.internal_rate function (cash_flows: 'Array', low: 'float' = -0.5, high: 'float' = 1.0) -> 'float'
+uju.finance.level_payment function (amount: 'float', rate: 'float', periods: 'float', due: 'bool' = False) -> 'float'
+uju.finance.modified_duration function (cash_flows: 'Array', rate: 'float', first: 'float' = 0.0) -> 'float'
+uju.finance.option_gamma function (spot: 'float', strike: 'float', years: 'float', rate: 'float', volatility: 'float', dividend: 'float' = 0.0) -> 'float'
+uju.finance.option_vega function (spot: 'float', strike: 'float', years: 'float', rate: 'float', volatility: 'float', dividend: 'float' = 0.0) -> 'float'
+uju.finance.present_value function (cash_flows: 'Array', rate: 'float', first: 'float' = 0.0) -> 'float'
+uju.finance.put_delta function (spot: 'float', strike: 'float', years: 'float', rate: 'float', volatility: 'float', dividend: 'float' = 0.0) -> 'float'
+uju.finance.put_price function (spot: 'float', strike: 'float', years: 'float', rate: 'float', volatility: 'float', dividend: 'float' = 0.0) -> 'float'
+uju.finance.rate_over function (rate: 'float', periods: 'float') -> 'float'
+uju.finance.spot_rates function (par_rates: 'Array') -> 'Array'
+uju.lane_at function (array, *idx)
+uju.lane_axis function () -> 'LaneWidth'
+uju.lane_put function (array, *args)
+uju.life.combined_probability function (first: 'float', second: 'float') -> 'float'
+uju.life.dependent_probability function (probability: 'float', other: 'float') -> 'float'
+uju.life.life_annuity_value function (mortality_rates: 'Array', rate: 'float') -> 'float'
+uju.life.life_expectancy function (mortality_rates: 'Array') -> 'float'
+uju.life.life_insurance_value function (mortality_rates: 'Array', rate: 'float') -> 'float'
+uju.life.probability_over function (probability: 'float', years: 'float') -> 'float'
+uju.life.survival_curve function (mortality_rates: 'Array') -> 'Array'
+uju.linalg.cholesky function (matrix: 'Array') -> 'Array'
+uju.linalg.inverse function (matrix: 'Array') -> 'Array'
+uju.linalg.solve function (matrix: 'Array', values: 'Array') -> 'Array'
+uju.num_to_text function (value, decimals) -> str
+uju.policy_field function (kind: 'type', *, column: 'str | None' = None, default: 'Any' = <object object>, doc: 'str' = '') -> 'PolicyField'
+uju.put function (array, *args)
+uju.return_value function (cls: 'type[Record] | None' = None) -> 'Any'
+uju.round_away function (value, decimals)
+uju.round_half_away function (value, decimals)
+uju.round_toward_zero function (value, decimals)
+uju.run_axis function (name: 'str', default: 'int') -> 'AxisWidth'
+uju.stats.normal_cdf function (x: 'float') -> 'float'
+uju.stats.normal_inverse function (probability: 'float') -> 'float'
+uju.stats.normal_pdf function (x: 'float') -> 'float'
+uju.stats.random_normal function (seed: 'int', i: 'int', j: 'int' = 0, k: 'int' = 0) -> 'float'
+uju.stats.random_uniform function (seed: 'int', i: 'int', j: 'int' = 0, k: 'int' = 0) -> 'float'
+uju.text_array function (*shape)
+uju.text_at function (array, *idx)
+uju.text_left function (text: str, n) -> str
+uju.text_length function (text: str) -> int
+uju.text_mid function (text: str, offset, length) -> str
+uju.text_right function (text: str, n) -> str
+uju.text_to_num function (text) -> float

@@ -1,0 +1,31 @@
+# Settings for this work folder. `uju config show` prints the values uju will use.
+
+[build]
+dir = 'build/default'
+
+[run]
+# Valuation date and how many months to project from it.
+valuation_year = 2026
+valuation_month = 12
+projection_months = 37
+
+# Every scenario is one path of the asset prices.
+num_scenarios = 20000
+
+# Where to find tables and policies, and where to write results.
+table_dirs = ['data/tables']
+policy_dir = 'data/policies'
+out_dir = 'out'
+
+# What to save. `time = 0` is the valuation date.
+[[run.vars]]
+name = "note_value"
+time = 0
+
+[[run.vars]]
+name = "call_payment"
+time = 36
+
+[[run.vars]]
+name = "call_formula"
+time = 36

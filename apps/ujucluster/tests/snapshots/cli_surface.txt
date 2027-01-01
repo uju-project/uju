@@ -1,0 +1,133 @@
+ujucluster --version action=version
+ujucluster -C/--directory action=append metavar=APP_DIR
+ujucluster -q/--quiet action=store_true
+ujucluster -v/--verbose action=count default=0
+ujucluster [1] {subcommand} choices=agent,audit,cancel,config,creds,jobs,modify,node,nodes,requeue,resubmit,retry,serve,show,submit required
+ujucluster agent -C/--directory action=append metavar=APP_DIR
+ujucluster agent -q/--quiet action=store_true
+ujucluster agent -v/--verbose action=count
+ujucluster audit --alerts action=store_true
+ujucluster audit --json action=store_true
+ujucluster audit --limit action=store metavar=N default=100
+ujucluster audit -C/--directory action=append metavar=APP_DIR
+ujucluster audit -q/--quiet action=store_true
+ujucluster audit -v/--verbose action=count
+ujucluster cancel -C/--directory action=append metavar=APP_DIR
+ujucluster cancel -q/--quiet action=store_true
+ujucluster cancel -v/--verbose action=count
+ujucluster cancel [1] JOB_ID action=store
+ujucluster config -C/--directory action=append metavar=APP_DIR
+ujucluster config -q/--quiet action=store_true
+ujucluster config -v/--verbose action=count
+ujucluster config [1] {subcommand} choices=check,init,migrate,show required
+ujucluster config check -C/--directory action=append metavar=APP_DIR
+ujucluster config check -q/--quiet action=store_true
+ujucluster config check -v/--verbose action=count
+ujucluster config init --force action=store_true
+ujucluster config init -C/--directory action=append metavar=APP_DIR
+ujucluster config init -q/--quiet action=store_true
+ujucluster config init -v/--verbose action=count
+ujucluster config migrate -C/--directory action=append metavar=APP_DIR
+ujucluster config migrate -q/--quiet action=store_true
+ujucluster config migrate -v/--verbose action=count
+ujucluster config show --json action=store_true
+ujucluster config show --raw action=store_true
+ujucluster config show -C/--directory action=append metavar=APP_DIR
+ujucluster config show -q/--quiet action=store_true
+ujucluster config show -v/--verbose action=count
+ujucluster creds -C/--directory action=append metavar=APP_DIR
+ujucluster creds -q/--quiet action=store_true
+ujucluster creds -v/--verbose action=count
+ujucluster creds [1] {subcommand} choices=delete,set,show required
+ujucluster creds delete --owner action=store metavar=NAME default=''
+ujucluster creds delete -C/--directory action=append metavar=APP_DIR
+ujucluster creds delete -q/--quiet action=store_true
+ujucluster creds delete -v/--verbose action=count
+ujucluster creds set --password-stdin action=store_true
+ujucluster creds set -C/--directory action=append metavar=APP_DIR
+ujucluster creds set -q/--quiet action=store_true
+ujucluster creds set -v/--verbose action=count
+ujucluster creds show --json action=store_true
+ujucluster creds show -C/--directory action=append metavar=APP_DIR
+ujucluster creds show -q/--quiet action=store_true
+ujucluster creds show -v/--verbose action=count
+ujucluster jobs --all action=store_true
+ujucluster jobs --json action=store_true
+ujucluster jobs --state action=store metavar=STATE[,STATE] default=''
+ujucluster jobs -C/--directory action=append metavar=APP_DIR
+ujucluster jobs -q/--quiet action=store_true
+ujucluster jobs -v/--verbose action=count
+ujucluster modify --priority action=store metavar=NAME required
+ujucluster modify -C/--directory action=append metavar=APP_DIR
+ujucluster modify -q/--quiet action=store_true
+ujucluster modify -v/--verbose action=count
+ujucluster modify [1] JOB_ID action=store
+ujucluster node -C/--directory action=append metavar=APP_DIR
+ujucluster node -q/--quiet action=store_true
+ujucluster node -v/--verbose action=count
+ujucluster node [1] {subcommand} choices=approve,drain,offline,online,remove required
+ujucluster node approve -C/--directory action=append metavar=APP_DIR
+ujucluster node approve -q/--quiet action=store_true
+ujucluster node approve -v/--verbose action=count
+ujucluster node approve [1] NAME[,NAME] action=store
+ujucluster node drain --wait action=store_true
+ujucluster node drain -C/--directory action=append metavar=APP_DIR
+ujucluster node drain -q/--quiet action=store_true
+ujucluster node drain -v/--verbose action=count
+ujucluster node drain [1] NAME[,NAME] action=store
+ujucluster node offline -C/--directory action=append metavar=APP_DIR
+ujucluster node offline -q/--quiet action=store_true
+ujucluster node offline -v/--verbose action=count
+ujucluster node offline [1] NAME[,NAME] action=store
+ujucluster node online -C/--directory action=append metavar=APP_DIR
+ujucluster node online -q/--quiet action=store_true
+ujucluster node online -v/--verbose action=count
+ujucluster node online [1] NAME[,NAME] action=store
+ujucluster node remove -C/--directory action=append metavar=APP_DIR
+ujucluster node remove -q/--quiet action=store_true
+ujucluster node remove -v/--verbose action=count
+ujucluster node remove [1] NAME[,NAME] action=store
+ujucluster nodes --json action=store_true
+ujucluster nodes -C/--directory action=append metavar=APP_DIR
+ujucluster nodes -q/--quiet action=store_true
+ujucluster nodes -v/--verbose action=count
+ujucluster requeue -C/--directory action=append metavar=APP_DIR
+ujucluster requeue -q/--quiet action=store_true
+ujucluster requeue -v/--verbose action=count
+ujucluster requeue [1] JOB_ID action=store
+ujucluster resubmit --force action=store_true
+ujucluster resubmit --out action=store metavar=OUT_DIR default=''
+ujucluster resubmit -C/--directory action=append metavar=APP_DIR
+ujucluster resubmit -q/--quiet action=store_true
+ujucluster resubmit -v/--verbose action=count
+ujucluster resubmit [1] JOB_ID action=store
+ujucluster retry -C/--directory action=append metavar=APP_DIR
+ujucluster retry -q/--quiet action=store_true
+ujucluster retry -v/--verbose action=count
+ujucluster retry [1] JOB_ID action=store
+ujucluster serve --port action=store metavar=PORT
+ujucluster serve -C/--directory action=append metavar=APP_DIR
+ujucluster serve -q/--quiet action=store_true
+ujucluster serve -v/--verbose action=count
+ujucluster show --json action=store_true
+ujucluster show --log action=store_true
+ujucluster show -C/--directory action=append metavar=APP_DIR
+ujucluster show -q/--quiet action=store_true
+ujucluster show -v/--verbose action=count
+ujucluster show [1] JOB_ID action=store
+ujucluster submit --force action=store_true
+ujucluster submit --json action=store_true
+ujucluster submit --name action=store metavar=NAME default=''
+ujucluster submit --no-merge action=store_true
+ujucluster submit --node-count action=store metavar=N default=0
+ujucluster submit --nodes action=store metavar=NAME[,NAME] default=''
+ujucluster submit --notify action=store_true
+ujucluster submit --out action=store metavar=OUT_DIR default=''
+ujucluster submit --pieces action=store metavar=N default=0
+ujucluster submit --priority action=store metavar=NAME default='Normal'
+ujucluster submit --wait action=store_true
+ujucluster submit -C/--directory action=append metavar=APP_DIR
+ujucluster submit -j/--jobs action=store nargs=? metavar=N const=0
+ujucluster submit -q/--quiet action=store_true
+ujucluster submit -v/--verbose action=count
+ujucluster submit [1] WORK_DIR action=store

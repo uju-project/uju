@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="ujucluster">
+  <!-- 노드 세 대가 이어진 별자리입니다. 남색 타일은 화면의 강조색과 같고, 노란 점은 지금 계산 중인 노드입니다.
+       사이드바의 BrandMark.tsx 와 같은 그림이므로 두 곳을 함께 고칩니다. -->
+  <rect x="1" y="1" width="30" height="30" rx="8" fill="#453db8"/>
+  <path d="M9.5 21.5 15.5 9.5 23 18.5Z" fill="none" stroke="#fff" stroke-opacity="0.5" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="9.5" cy="21.5" r="3" fill="#fff"/>
+  <circle cx="15.5" cy="9.5" r="3" fill="#fff"/>
+  <circle cx="23" cy="18.5" r="3" fill="#ffd166"/>
+</svg>

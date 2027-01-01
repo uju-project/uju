@@ -1,0 +1,877 @@
+{
+  "me": {
+    "status": 200,
+    "body": {
+      "account": null,
+      "version": "1.0"
+    }
+  },
+  "model": {
+    "status": 200,
+    "body": {
+      "package": "boardmodel",
+      "folder": "<ROOT>/model",
+      "version": "1.0",
+      "digest": "e2df765224663a6f",
+      "products": [
+        "tl",
+        "ul"
+      ],
+      "product": "tl",
+      "variable_count": 5,
+      "initial_variable": null,
+      "inputs": {
+        "valuation_year": 2026,
+        "valuation_month": 1,
+        "projection_months": 3,
+        "global_table_name": null,
+        "run_id": null,
+        "table_dirs": [
+          "<ROOT>/tables"
+        ],
+        "policy_filepath": null,
+        "policy_id": 0,
+        "scenario_id": 0,
+        "compute_vars": [
+          "per_fund"
+        ],
+        "policy_dir": null
+      },
+      "defaults": {
+        "valuation_year": 2026,
+        "valuation_month": 1,
+        "projection_months": 3,
+        "global_table_name": null,
+        "run_id": null,
+        "table_dirs": [
+          "<ROOT>/tables"
+        ],
+        "policy_filepath": null,
+        "policy_id": 0,
+        "scenario_id": 0,
+        "compute_vars": [
+          "per_fund"
+        ],
+        "policy_dir": null
+      },
+      "defaults_from": "uju.toml",
+      "status": null,
+      "problem": null,
+      "computed": null,
+      "computed_id": 1,
+      "edited_tables": [],
+      "unsaved_tables": []
+    }
+  },
+  "graph": {
+    "status": 200,
+    "body": {
+      "nodes": [
+        {
+          "id": "bonus",
+          "degree": 1,
+          "x": -14.376,
+          "y": 21.099
+        },
+        {
+          "id": "cash_flow",
+          "degree": 1,
+          "x": 14.588,
+          "y": -21.667
+        },
+        {
+          "id": "per_fund",
+          "degree": 1,
+          "x": 21.374,
+          "y": 15.008
+        },
+        {
+          "id": "rate",
+          "degree": 1,
+          "x": -20.977,
+          "y": -14.553
+        },
+        {
+          "id": "reserve",
+          "degree": 6,
+          "x": -0.609,
+          "y": 0.112
+        }
+      ],
+      "edges": [
+        {
+          "source": "per_fund",
+          "target": "reserve",
+          "kind": "strong"
+        },
+        {
+          "source": "reserve",
+          "target": "bonus",
+          "kind": "strong"
+        },
+        {
+          "source": "reserve",
+          "target": "cash_flow",
+          "kind": "strong"
+        },
+        {
+          "source": "reserve",
+          "target": "rate",
+          "kind": "strong"
+        },
+        {
+          "source": "reserve",
+          "target": "reserve",
+          "kind": "weak"
+        }
+      ]
+    }
+  },
+  "variables": {
+    "status": 200,
+    "body": [
+      {
+        "name": "bonus",
+        "time_dependent": true,
+        "data_kind": "scalar",
+        "dtype": "float",
+        "shape": null,
+        "scalar_fields": 0,
+        "array_fields": 0,
+        "description": null
+      },
+      {
+        "name": "cash_flow",
+        "time_dependent": true,
+        "data_kind": "record",
+        "dtype": null,
+        "shape": null,
+        "scalar_fields": 2,
+        "array_fields": 0,
+        "description": null
+      },
+      {
+        "name": "per_fund",
+        "time_dependent": true,
+        "data_kind": "array",
+        "dtype": "float",
+        "shape": [
+          2
+        ],
+        "scalar_fields": 0,
+        "array_fields": 0,
+        "description": null
+      },
+      {
+        "name": "rate",
+        "time_dependent": false,
+        "data_kind": "scalar",
+        "dtype": "float",
+        "shape": null,
+        "scalar_fields": 0,
+        "array_fields": 0,
+        "description": "연 이율입니다."
+      },
+      {
+        "name": "reserve",
+        "time_dependent": true,
+        "data_kind": "scalar",
+        "dtype": "float",
+        "shape": null,
+        "scalar_fields": 0,
+        "array_fields": 0,
+        "description": "책임준비금입니다."
+      }
+    ]
+  },
+  "dependencies": {
+    "status": 200,
+    "body": {
+      "uses": {
+        "strong": [
+          "bonus",
+          "cash_flow",
+          "rate"
+        ],
+        "weak": [
+          "reserve"
+        ]
+      },
+      "used_by": {
+        "strong": [
+          "per_fund"
+        ],
+        "weak": [
+          "reserve"
+        ]
+      }
+    }
+  },
+  "source": {
+    "status": 200,
+    "body": {
+      "name": "cash_flow",
+      "module": "boardmodel",
+      "class_name": "Model",
+      "start_line": 26,
+      "source": "def cash_flow(self, t: int) -> CashFlow:\n    flow = return_value(CashFlow)\n    flow.premium = 100.0\n    flow.claims = 10.0 * t\n    return flow",
+      "marks": [
+        {
+          "line": 0,
+          "start": 31,
+          "end": 39,
+          "kind": "type"
+        },
+        {
+          "line": 0,
+          "start": 20,
+          "end": 21,
+          "kind": "variable"
+        },
+        {
+          "line": 1,
+          "start": 4,
+          "end": 8,
+          "kind": "variable"
+        },
+        {
+          "line": 2,
+          "start": 9,
+          "end": 16,
+          "kind": "variable"
+        },
+        {
+          "line": 3,
+          "start": 9,
+          "end": 15,
+          "kind": "variable"
+        },
+        {
+          "line": 4,
+          "start": 11,
+          "end": 15,
+          "kind": "variable"
+        },
+        {
+          "line": 0,
+          "start": 23,
+          "end": 26,
+          "kind": "variable"
+        },
+        {
+          "line": 1,
+          "start": 24,
+          "end": 32,
+          "kind": "type"
+        },
+        {
+          "line": 2,
+          "start": 4,
+          "end": 8,
+          "kind": "variable"
+        },
+        {
+          "line": 3,
+          "start": 4,
+          "end": 8,
+          "kind": "variable"
+        },
+        {
+          "line": 3,
+          "start": 25,
+          "end": 26,
+          "kind": "variable"
+        },
+        {
+          "line": 0,
+          "start": 13,
+          "end": 14,
+          "kind": "bracket0"
+        },
+        {
+          "line": 0,
+          "start": 26,
+          "end": 27,
+          "kind": "bracket0"
+        },
+        {
+          "line": 1,
+          "start": 23,
+          "end": 24,
+          "kind": "bracket0"
+        },
+        {
+          "line": 1,
+          "start": 32,
+          "end": 33,
+          "kind": "bracket0"
+        }
+      ]
+    }
+  },
+  "variable_tables": {
+    "status": 200,
+    "body": [
+      {
+        "name": "tbl",
+        "in_code": true,
+        "read": false
+      }
+    ]
+  },
+  "missing_variable": {
+    "status": 404,
+    "body": {
+      "detail": "Variable not found: none"
+    }
+  },
+  "value_before_compute": {
+    "status": 409,
+    "body": {
+      "detail": {
+        "level": "info",
+        "title": "Nothing has been computed yet.",
+        "detail": "Check the inputs on the Run tab and press Compute."
+      }
+    }
+  },
+  "compute": {
+    "status": 200,
+    "body": {
+      "package": "boardmodel",
+      "folder": "<ROOT>/model",
+      "version": "1.0",
+      "digest": "e2df765224663a6f",
+      "products": [
+        "tl",
+        "ul"
+      ],
+      "product": "tl",
+      "variable_count": 5,
+      "initial_variable": null,
+      "inputs": {
+        "valuation_year": 2026,
+        "valuation_month": 1,
+        "projection_months": 3,
+        "global_table_name": null,
+        "run_id": null,
+        "table_dirs": [
+          "<ROOT>/tables"
+        ],
+        "policy_filepath": null,
+        "policy_id": 0,
+        "scenario_id": 0,
+        "compute_vars": [
+          "per_fund"
+        ],
+        "policy_dir": null
+      },
+      "defaults": {
+        "valuation_year": 2026,
+        "valuation_month": 1,
+        "projection_months": 3,
+        "global_table_name": null,
+        "run_id": null,
+        "table_dirs": [
+          "<ROOT>/tables"
+        ],
+        "policy_filepath": null,
+        "policy_id": 0,
+        "scenario_id": 0,
+        "compute_vars": [
+          "per_fund"
+        ],
+        "policy_dir": null
+      },
+      "defaults_from": "uju.toml",
+      "status": {
+        "level": "success",
+        "title": "Computed.",
+        "detail": ""
+      },
+      "problem": null,
+      "computed": {
+        "valuation_year": 2026,
+        "valuation_month": 1,
+        "projection_months": 3,
+        "global_table_name": null,
+        "run_id": null,
+        "table_dirs": [
+          "<ROOT>/tables"
+        ],
+        "policy_filepath": null,
+        "policy_id": 0,
+        "scenario_id": 0,
+        "compute_vars": [
+          "per_fund"
+        ],
+        "policy_dir": null
+      },
+      "computed_id": 1,
+      "edited_tables": [],
+      "unsaved_tables": []
+    }
+  },
+  "fields": {
+    "status": 200,
+    "body": [
+      {
+        "name": "premium",
+        "data_kind": "scalar",
+        "dtype": "float",
+        "shape": null
+      },
+      {
+        "name": "claims",
+        "data_kind": "scalar",
+        "dtype": "float",
+        "shape": null
+      }
+    ]
+  },
+  "value_scalar": {
+    "status": 200,
+    "body": {
+      "name": "rate",
+      "kind": "scalar",
+      "dtype": "float",
+      "value": 0.04,
+      "integer": false
+    }
+  },
+  "value_series": {
+    "status": 200,
+    "body": {
+      "name": "reserve",
+      "kind": "timeseries",
+      "x": [
+        0,
+        1,
+        2
+      ],
+      "series": [
+        {
+          "name": "reserve",
+          "values": [
+            -177.4778106508876,
+            -85.57692307692308,
+            0.0
+          ],
+          "integer": false
+        }
+      ],
+      "table": {
+        "columns": [
+          {
+            "name": "t",
+            "integer": true
+          },
+          {
+            "name": "reserve",
+            "integer": false
+          },
+          {
+            "name": "bonus",
+            "integer": false
+          }
+        ],
+        "rows": [
+          [
+            0,
+            -177.4778106508876,
+            1.0
+          ],
+          [
+            1,
+            -85.57692307692308,
+            1.0
+          ],
+          [
+            2,
+            0.0,
+            1.0
+          ]
+        ],
+        "total": 3
+      }
+    }
+  },
+  "value_record": {
+    "status": 200,
+    "body": {
+      "name": "cash_flow.claims",
+      "kind": "timeseries",
+      "x": [
+        0,
+        1,
+        2
+      ],
+      "series": [
+        {
+          "name": "cash_flow.claims",
+          "values": [
+            0.0,
+            10.0,
+            20.0
+          ],
+          "integer": false
+        }
+      ],
+      "table": {
+        "columns": [
+          {
+            "name": "t",
+            "integer": true
+          },
+          {
+            "name": "cash_flow.claims",
+            "integer": false
+          }
+        ],
+        "rows": [
+          [
+            0,
+            0.0
+          ],
+          [
+            1,
+            10.0
+          ],
+          [
+            2,
+            20.0
+          ]
+        ],
+        "total": 3
+      }
+    }
+  },
+  "value_array": {
+    "status": 200,
+    "body": {
+      "name": "per_fund",
+      "kind": "timeseries",
+      "x": [
+        0,
+        1,
+        2
+      ],
+      "series": [
+        {
+          "name": "0",
+          "values": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "integer": false
+        },
+        {
+          "name": "1",
+          "values": [
+            -177.4778106508876,
+            -85.57692307692308,
+            0.0
+          ],
+          "integer": false
+        }
+      ],
+      "table": {
+        "columns": [
+          {
+            "name": "t",
+            "integer": true
+          },
+          {
+            "name": "0",
+            "integer": false
+          },
+          {
+            "name": "1",
+            "integer": false
+          }
+        ],
+        "rows": [
+          [
+            0,
+            0.0,
+            -177.4778106508876
+          ],
+          [
+            1,
+            1.0,
+            -85.57692307692308
+          ],
+          [
+            2,
+            2.0,
+            0.0
+          ]
+        ],
+        "total": 3
+      },
+      "axes": [
+        {
+          "size": 2,
+          "index": null
+        }
+      ]
+    }
+  },
+  "table_cells": {
+    "status": 200,
+    "body": {
+      "edited_tables": [],
+      "unsaved_tables": [
+        "tbl"
+      ]
+    }
+  },
+  "table_save": {
+    "status": 200,
+    "body": {
+      "edited_tables": [
+        "tbl"
+      ],
+      "unsaved_tables": []
+    }
+  },
+  "tables": {
+    "status": 200,
+    "body": {
+      "folders": [
+        "<ROOT>/tables"
+      ],
+      "edits_folder": "<ROOT>/.state/tables/<MODEL>",
+      "backups": "<ROOT>/.state/tables/<MODEL>/backups",
+      "tables": [
+        {
+          "name": "tbl",
+          "source": "<ROOT>/tables/tbl.parquet",
+          "edited": true,
+          "unsaved": false,
+          "stale": false,
+          "apply_blocked": null
+        }
+      ],
+      "can_open_folder": false
+    }
+  },
+  "table": {
+    "status": 200,
+    "body": {
+      "name": "tbl",
+      "source": "<ROOT>/tables/tbl.parquet",
+      "edited": true,
+      "unsaved": false,
+      "stale": false,
+      "apply_blocked": null,
+      "keys": [
+        "KEY"
+      ],
+      "columns": [
+        {
+          "name": "VAL",
+          "kind": "number"
+        },
+        {
+          "name": "COUNT",
+          "kind": "integer"
+        },
+        {
+          "name": "NAME",
+          "kind": "text"
+        }
+      ],
+      "rows": [
+        {
+          "row": 0,
+          "keys": [
+            1
+          ],
+          "values": [
+            1.5,
+            10,
+            "a"
+          ]
+        },
+        {
+          "row": 1,
+          "keys": [
+            2
+          ],
+          "values": [
+            2.0,
+            20,
+            "b"
+          ]
+        },
+        {
+          "row": 2,
+          "keys": [
+            3
+          ],
+          "values": [
+            3.0,
+            30,
+            "c"
+          ]
+        }
+      ],
+      "offset": 0,
+      "total": 3,
+      "total_all": 3,
+      "edited_cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "edited_total": 1,
+      "unsaved_cells": [],
+      "unsaved_total": 0,
+      "can_undo": true,
+      "can_redo": false
+    }
+  },
+  "wrong_input": {
+    "status": 400,
+    "body": {
+      "detail": {
+        "level": "error",
+        "title": "Could not apply the Run tab values.",
+        "detail": "policy_id is out of range: -1. Choose a policy number of 0 or more."
+      }
+    }
+  },
+  "inputs": {
+    "status": 200,
+    "body": {
+      "package": "boardmodel",
+      "folder": "<ROOT>/model",
+      "version": "1.0",
+      "digest": "e2df765224663a6f",
+      "products": [
+        "tl",
+        "ul"
+      ],
+      "product": "tl",
+      "variable_count": 5,
+      "initial_variable": null,
+      "inputs": {
+        "valuation_year": 2027,
+        "valuation_month": 1,
+        "projection_months": 2,
+        "global_table_name": null,
+        "run_id": null,
+        "table_dirs": [
+          "<ROOT>/tables"
+        ],
+        "policy_filepath": null,
+        "policy_id": 0,
+        "scenario_id": 0,
+        "compute_vars": [
+          "per_fund"
+        ],
+        "policy_dir": null
+      },
+      "defaults": {
+        "valuation_year": 2026,
+        "valuation_month": 1,
+        "projection_months": 3,
+        "global_table_name": null,
+        "run_id": null,
+        "table_dirs": [
+          "<ROOT>/tables"
+        ],
+        "policy_filepath": null,
+        "policy_id": 0,
+        "scenario_id": 0,
+        "compute_vars": [
+          "per_fund"
+        ],
+        "policy_dir": null
+      },
+      "defaults_from": "uju.toml",
+      "status": {
+        "level": "error",
+        "title": "Could not apply the Run tab values.",
+        "detail": "policy_id is out of range: -1. Choose a policy number of 0 or more."
+      },
+      "problem": null,
+      "computed": null,
+      "computed_id": 1,
+      "edited_tables": [
+        "tbl"
+      ],
+      "unsaved_tables": []
+    }
+  },
+  "view_file": {
+    "status": 200,
+    "body": {
+      "filename": "boardmodel-p0-s0-reserve.ujuview",
+      "content": "# ujuboard view file. Open it with `ujuboard serve <this file>` or drop it on a running board to\n# compute again with these run inputs and show the variables below. Computed results are not included.\nformat = 1\n\n[model]\nfolder = \"<ROOT>/model\"\npackage = \"boardmodel\"\nversion = \"1.0\"\ndigest = \"e2df765224663a6f\"\n\n[run]\nvaluation_year = 2027\nvaluation_month = 1\nprojection_months = 2\ntable_dirs = [\"<ROOT>/tables\"]\npolicy_id = 0\nscenario_id = 0\ncompute_vars = [\"per_fund\"]\n\n[view]\nproduct = \"tl\"\nvariable = \"reserve\"\n",
+      "note": "1 edited table not included in the view file: tbl. The recipient computes with the original tables."
+    }
+  },
+  "inputs_reset": {
+    "status": 200,
+    "body": {
+      "package": "boardmodel",
+      "folder": "<ROOT>/model",
+      "version": "1.0",
+      "digest": "e2df765224663a6f",
+      "products": [
+        "tl",
+        "ul"
+      ],
+      "product": "tl",
+      "variable_count": 5,
+      "initial_variable": null,
+      "inputs": {
+        "valuation_year": 2026,
+        "valuation_month": 1,
+        "projection_months": 3,
+        "global_table_name": null,
+        "run_id": null,
+        "table_dirs": [
+          "<ROOT>/tables"
+        ],
+        "policy_filepath": null,
+        "policy_id": 0,
+        "scenario_id": 0,
+        "compute_vars": [
+          "per_fund"
+        ],
+        "policy_dir": null
+      },
+      "defaults": {
+        "valuation_year": 2026,
+        "valuation_month": 1,
+        "projection_months": 3,
+        "global_table_name": null,
+        "run_id": null,
+        "table_dirs": [
+          "<ROOT>/tables"
+        ],
+        "policy_filepath": null,
+        "policy_id": 0,
+        "scenario_id": 0,
+        "compute_vars": [
+          "per_fund"
+        ],
+        "policy_dir": null
+      },
+      "defaults_from": "uju.toml",
+      "status": null,
+      "problem": null,
+      "computed": null,
+      "computed_id": 1,
+      "edited_tables": [
+        "tbl"
+      ],
+      "unsaved_tables": []
+    }
+  }
+}

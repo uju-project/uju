@@ -1,0 +1,143 @@
+# =============================================================================
+# uju settings (uju.toml)
+# =============================================================================
+# `uv run uju init` writes this file. Every entry is optional. A commented `key = value`
+# is the code default or an example; uncomment only the values you change. Where there is
+# no default, or the value is decided automatically, a `# Default:` line says so.
+#
+# Precedence: CLI argument > this file > code default. The only environment variable read is
+# the cache root (`UJU_CACHE_DIR`); `.env` is not read.
+# The work folder is the folder that holds this file. It is searched for from the current
+# folder upward, or given directly with `uju -C <dir>`. A relative path written here is
+# relative to the work folder, a relative path in a CLI positional argument is relative to
+# the current folder, and `~` is expanded in both.
+# Write path values in single quotes (`'...'`). Double quotes read `\` as an escape, which
+# breaks Windows and UNC paths.
+# When the structure of uju.toml changes, `uv run uju config migrate` rewrites the file and
+# keeps the values.
+
+# =============================================================================
+# Target model (uv run uju run)
+# =============================================================================
+[model]
+# The model folder to run. A package that exposes `Model` must be directly under it (a model
+# project, or a <version> folder made by `uju publish`). When set, run, retry, build, check
+# and inspect open that model. The settings are still this file. `--model DIR` on the CLI
+# takes precedence over this value.
+# `uju publish` and `uju format` do not read this value (they work on a model project only).
+# Default: none (the model package directly under the folder of this file, which is where
+# `uju init` puts it).
+# path = '\\server\models\1.2.0'
+
+# =============================================================================
+# Model build (uv run uju build [DIR])
+# =============================================================================
+[build]
+# The build folder of `uju build` and `uju index`. To run a built folder with `uju run`, pass
+# it as `--build-dir`.
+# Default: none (without it, pass the folder path directly).
+# dir = 'data/model'
+
+# For a model whose definitions differ by product (`@case`), the products to build for. With
+# two or more, one folder holds a program per product and each policy selects its own.
+# `--products` takes precedence.
+# A model that declares products (products in uju_spec) must set this. If it is empty, build
+# and run stop before the analysis, and check reports an error.
+# Default: none (a model without products).
+# products = ["term"]
+
+# The computation range (calc_origin, calc_end, calc_end_max) is not set here; it is written
+# in uju_spec of the model class.
+
+# =============================================================================
+# Run inputs (uv run uju run / dashboard)
+# =============================================================================
+# A batch run computes with these values, and the dashboard starts from them. Values changed
+# on the Run tab of the dashboard stay in the dashboard and are not written here.
+[run]
+# The valuation year and month, and the projection horizon (the number of months to compute
+# from the valuation date). To compute every policy to maturity, set it to at least
+# uju_spec.calc_end_max of the model. A save time `time = k` must satisfy
+# k < projection_months.
+# Default: none (a run cannot start without them).
+# valuation_year = 2026
+# valuation_month = 2
+# projection_months = 1200
+
+# The name of the global table, and the folders to search for table parquet files (one entry
+# per line is fine). The global table is the one global_value reads: one row per setting and
+# one column per run, named by uju_spec.run_column of the model (`run_{id}` by default).
+# global_table_name = "run_settings"
+# table_dirs = ['./tables']
+
+# The run_ids a batch run computes, and the number of scenarios. A scenario table must have
+# at least this many trials.
+# The engine fixes the number of scenarios at build time, so each value has its own build
+# (like a run axis). To run only some scenarios, keep this value and give a range with
+# `scenarios` below; a range does not build again.
+# run_ids = [1]
+# num_scenarios = 1
+
+# The folder to read policy parquet files from, and the root folder to write results to.
+# When a cache entry is run (without `--build-dir`), `out_dir` is required: if it is empty,
+# `uju run` says what to set and stops. An entry is immutable, and `uju cache prune` deletes
+# it as a whole.
+# Default: both are the build folder (the folder given with `--build-dir`).
+# policy_dir = 'data/policies'
+# out_dir = 'data/runs'
+
+# Aggregation groups: a list of column names of the policy parquet. by_scenario and by_month
+# become sums over the policies that share those values, and the values are put in front of
+# the index of the three parquet files (by_policy: (columns…, policy_id); the others:
+# (columns…, scenario_id/month)). With several columns, one combination of values is one
+# group. If the number of groups times the array size exceeds the available memory, the run
+# stops before it starts.
+# Default: none (one group per policy file).
+# group_by = ['plan_code']
+
+# The policy and scenario ranges this run takes, [start, stop): 0-based and half-open. A
+# policy number is the global number over the parquet files of policy_dir joined in file
+# name order. Usually give it per run, as in `uju run --policies 0:10000`; write it here
+# only in a work folder that each node points to with its own `-C`. Outputs computed in
+# parts are joined with `uju merge`.
+# Default: everything, for both.
+# policies = [0, 10000]
+# scenarios = [0, 100]
+
+# Named run axes: the array widths the model declares with `run_axis("name", default)`, set
+# for this run. The engine fixes axis values at build time, so each value has its own build
+# (the build cache keeps one entry per value). A name the model does not declare stops the
+# run.
+# Default: the value the model declares (per axis).
+# [run.axes]
+# NUM_FUNDS = 1
+
+# Run parameters: the scalars (integer, float, text) the model reads with
+# `self.run_param("name", default)`, set for this run. Changing a value does not build
+# again. A name the model does not declare, or a value whose type differs from the default,
+# stops the run.
+# Default: the value the model declares (per name).
+# [run.params]
+# year_end_month = 12
+
+# =============================================================================
+# Recorded variables (what uv run uju run saves)
+# =============================================================================
+# Repeat as many as you need. Write `name` (a time method) and the save times as exactly one
+# of `time`, `times` and `range`. If the model declares an output list (`ModelSpec.outputs`),
+# choosing within it does not compile again; a variable outside the list is built once and
+# then read from the cache.
+# Without any entry, `uju run` stops. `uju run --vars NAME[,NAME]` overrides these entries
+# for one run (`NAME` | `NAME(N)` | `NAME(start:end:step)`; a range includes both ends).
+#
+# [[run.vars]]
+# name = "reserve"
+# time = 0
+#
+# [[run.vars]]
+# name = "premiums"
+# times = [0, 3, 6, 9, 12]
+#
+# [[run.vars]]
+# name = "claims"
+# range = { start = 0, end = 120, step = 12 }

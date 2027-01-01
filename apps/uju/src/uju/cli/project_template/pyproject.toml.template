@@ -1,0 +1,36 @@
+# =============================================================================
+# ${package}: a uju model project
+# =============================================================================
+# **This folder is not a distribution package.** It has no wheel and no version
+# (`[tool.uv] package = false`); the framework finds the model code by treating the
+# work folder as an import path. This file still exists because `uv` builds the
+# environment from it: without declared dependencies neither `uv sync` nor `uv run` works.
+[project]
+name = "${package}"
+# A placeholder that nobody reads. The project is never uploaded, but
+# PEP 621 requires a version in `[project]`, so it cannot be left out.
+version = "0"
+requires-python = ">=3.12"
+dependencies = [
+    # The uju version that created this project is the lower bound: older versions lack names the model calls
+    # and stop at import.
+    "${uju}",
+    # The dashboard is part of a modeler's everyday work, so it is listed too. It is a separate
+    # executable next to `uju` (they do not import each other) and reads the same `uju.toml` in this folder.
+    # On batch and worker machines that only compute, delete this line and install `uju` alone.
+    "${ujuboard}",
+]
+
+[tool.uv]
+package = false
+${sources}
+# =============================================================================
+# Lint: one rule where the model dialect differs from Python convention
+# =============================================================================
+# Without a linter (such as ruff) this section does nothing.
+[tool.ruff.lint.per-file-ignores]
+# `@case` puts **several definitions per product under one name**. Python sees a
+# redefinition, but it is a framework feature, so F811 (redefined-while-unused) is a false alarm.
+# `uju check` looks at real duplicates more strictly: when one public name is defined
+# twice without `@case`, the analyzer stops with an exception.
+"${package}/*.py" = ["F811"]

@@ -1,0 +1,15 @@
+# Received: tables, scenarios and policy data (large and different per machine)
+data/
+# Built: output of uju build
+build/
+# Computed: output of uju run
+out/
+
+# Settings of this machine and this run. uju config init writes a new one
+uju.toml
+# Backups left by uju config init --force / config migrate
+uju-*.toml
+
+__pycache__/
+*.py[cod]
+.venv/

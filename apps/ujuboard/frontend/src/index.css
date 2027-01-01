@@ -1,0 +1,33 @@
+/* @import 는 @tailwind 지시문보다 앞에 둡니다. */
+@import "@uju/board-ui/tokens.css";
+@import "@uju/board-ui/shell.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 목록과 코드가 많은 화면이라 본문의 글자를 공유 기본값(14px)보다 작게 합니다. */
+@layer base {
+  body {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+}
+
+/* 패널의 머리와 제목입니다. 머리의 배경은 그 패널의 배경입니다. */
+@layer components {
+  .ide-panel-header {
+    display: flex;
+    height: 36px;
+    flex-shrink: 0;
+    align-items: center;
+  }
+
+  .panel-title {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: hsl(var(--foreground) / 0.72);
+  }
+}

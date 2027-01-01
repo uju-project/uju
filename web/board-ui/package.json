@@ -1,0 +1,29 @@
+{
+  "name": "@uju/board-ui",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    "./AccountButton": "./src/components/AccountButton.tsx",
+    "./AppSidebar": "./src/components/AppSidebar.tsx",
+    "./SettingsDialog": "./src/components/SettingsDialog.tsx",
+    "./settings": "./src/components/settings.tsx",
+    "./cn": "./src/lib/cn.ts",
+    "./i18n": "./src/lib/i18n.ts",
+    "./resize": "./src/lib/resize.ts",
+    "./storage": "./src/lib/storage.ts",
+    "./theme": "./src/lib/theme.ts",
+    "./tokens.css": "./src/tokens.css",
+    "./shell.css": "./src/shell.css",
+    "./tailwind-preset": "./tailwind-preset.js",
+    "./license-notice": "./license-notice.js"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.454.0",
+    "tailwind-merge": "^2.5.4"
+  },
+  "peerDependencies": {
+    "react": "^19.2.7"
+  }
+}

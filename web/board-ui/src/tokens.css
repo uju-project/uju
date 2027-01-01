@@ -1,0 +1,112 @@
+/* 두 앱이 함께 쓰는 색과 반경, 바탕 스타일입니다. tailwind-preset.js 의 색 이름이 이 변수를 읽습니다. 앱의 CSS 가
+   @tailwind 지시문보다 앞에서 @import 하고, 앱은 값을 바꾸지 않습니다. 값을 쓰는 기준은 루트의 DESIGN.md 에 있습니다.
+
+   사이드바(--sidebar), 본문(--background), 카드와 창(--card, --popover) 순서로 밝아집니다. */
+
+@layer base {
+  /* .light 는 다크 테마 안에서 라이트 색으로 그릴 부분(설정 창의 테마 미리보기)에 붙입니다. */
+  :root,
+  .light {
+    --background: 48 30% 98.4%;
+    --foreground: 240 14% 14%;
+    --sidebar: 45 22% 95.2%;
+    --card: 0 0% 100%;
+    --popover: 0 0% 100%;
+
+    --secondary: 45 20% 95.5%; /* 고르는 버튼의 바탕, 안내문, 코드 */
+    --muted: 45 20% 96%; /* 표의 줄무늬와 옅은 채움 */
+    --muted-foreground: 40 4% 41%;
+    --accent: 45 16% 91.5%; /* 마우스를 올리거나 고른 항목 */
+    --border: 45 13% 88%;
+    --input: 45 9% 79%;
+
+    --primary: 245 50% 48%;
+    --primary-foreground: 0 0% 100%;
+    --ring: 245 50% 48%;
+
+    --success: 152 52% 30%;
+    --warning: 28 90% 31%;
+    --destructive: 4 66% 46%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* 의존 관계의 방향입니다: 이 변수가 쓰는 변수, 이 변수를 쓰는 변수. */
+    --uses: 168 60% 38%;
+    --usedby: 33 80% 42%;
+
+    --radius: 10px;
+  }
+
+  /* theme.ts 가 다크 테마에서 <html> 에 붙입니다. */
+  .dark {
+    --background: 235 13% 10.5%;
+    --foreground: 40 12% 88%;
+    --sidebar: 235 14% 8%;
+    --card: 235 12% 13%;
+    --popover: 235 12% 15.5%;
+
+    --secondary: 235 12% 16%;
+    --muted: 235 11% 15.5%;
+    --muted-foreground: 235 8% 63%;
+    --accent: 235 13% 20%;
+    --border: 235 11% 20.5%;
+    --input: 235 10% 29%;
+
+    --primary: 243 90% 77%;
+    --primary-foreground: 240 32% 13%;
+    --ring: 243 90% 77%;
+
+    --success: 150 48% 54%;
+    --warning: 40 88% 60%;
+    --destructive: 2 80% 68%;
+    --destructive-foreground: 0 40% 10%;
+
+    --uses: 168 53% 55%;
+    --usedby: 33 69% 61%;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+  }
+
+  /* 글자는 14px 입니다. 목록과 코드가 많은 ujuboard 는 index.css 에서 13px 로 줄입니다. */
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: theme("fontFamily.sans");
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* 브라우저는 dialog 의 글자색을 따로 정합니다. */
+  dialog {
+    color: inherit;
+  }
+
+  ::selection {
+    background-color: hsl(var(--primary) / 0.22);
+  }
+
+  /* 키보드 포커스 고리입니다. 마우스로 누를 때는 보이지 않습니다. 컴포넌트마다 따로 그리거나 outline-none 으로 끄지
+     않습니다. 스크롤 영역처럼 고리가 필요 없는 요소와, 테두리 색으로 포커스를 보이는 입력칸에서만 끕니다. */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* 스크롤 목록과 표의 줄처럼 바깥 고리가 잘리는 요소에서는 고리를 안쪽에 그립니다. */
+  .focus-inset:focus-visible {
+    outline-offset: -2px;
+  }
+}

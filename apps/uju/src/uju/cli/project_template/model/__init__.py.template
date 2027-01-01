@@ -1,0 +1,79 @@
+"""The ${package} model.
+
+`Model` must be at the top level of this package: the framework looks for this name in the work folder to
+detect the model package. As the model grows, split it into mixin classes and combine them here.
+
+Tables are read with methods of `Uju`: `self.table_lookup(table, keys…, column)`, `table_cell`,
+`table_row_count`, `global_value` and the monthly grid (`grid_ref`/`grid_cell`).
+`default=` decides what happens on a failed read; without it the read stops.
+
+Common idioms in formulas are plain functions, no mixin needed: `at`/`put` (a read outside the range gives an
+empty value, a write is dropped), `round_half_away`/`round_away`/`round_toward_zero`, `return_value` (the return
+slot of a definition: `return_value()` for an array, `return_value(records.X)` for a Record), the text helpers
+`num_to_text`, `text_to_num`, `text_left`, `text_right`, `text_length`, `text_mid`, and
+`carry_into(rec, self.X(t - 1))`, which carries the Record of the previous time into the record of this time.
+Policy fields are read with `self.policy_field("name", default=value)`. Without `default=`, or with
+`float("nan")`, a policy that reads a missing field stops.
+Time methods listed as recorded variables (`[[run.vars]]`) do not read policy fields and tables directly. Put
+the reads in properties and read those properties from the time method. With a direct read the engine cannot
+aggregate the variable and the build stops.
+"""
+from uju import Uju, ModelSpec
+
+#: Version label. `uju publish --out MODEL_ROOT` uses it to create the version folder
+#: `MODEL_ROOT/<version>/${package}/`. The form is free, but it must be usable in a path, and publishing stops
+#: when the same version folder already exists: raise it for every release and publish **after committing**
+#: (publishing does not stamp this value). It can stay as it is while nothing is released. Write the changes
+#: in the `## <version>` section of CHANGELOG.md at the project root; publishing stops without that section.
+__version__ = "0.1"
+
+
+class Model(Uju):
+    """Model entry point.
+
+    Two things apply automatically in subclasses.
+
+    - A `@property` becomes a `cached_property` and is computed once per instance.
+    - A method with the signature `(self, t)` is cached per `t`.
+
+    Do not define the same public name again in the inheritance or mixin hierarchy; `uju check`
+    reports it as a duplicate.
+    """
+
+    def discount_factor(self, t: int) -> float:
+        """A value that depends on time; cached per `t`."""
+        if t <= 0:
+            return 1.0
+        return self.discount_factor(t - 1) / (1.0 + self.interest_rate / 12.0)
+
+    @property
+    def interest_rate(self) -> float:
+        """A scalar that does not depend on time."""
+        return 0.03
+
+    #: Model contract. This object is the only thing the framework reads from this class. An entry that is
+    #: not written means the model has no such contract (see `help(ModelSpec)` for the rest, such as products
+    #: and carried names).
+    uju_spec = ModelSpec(
+        # **Where the valuation date is on this model's time axis** = the computation start.
+        # uju results are always relative to the valuation date (time = 0 in `[[run.vars]]` is
+        # the valuation date), so a model whose axis starts elsewhere must say where it starts.
+        # An axis that starts at policy issue is one (the valuation date is later by the elapsed months).
+        #
+        # The start differs per policy, so it is written as the **name of a model attribute**, not a value.
+        # Syntax: `<name>` | `<name> + <integer>` | `<name> - <integer>` | `<integer>`
+        # The name must be a @property: the value is needed before the time loop starts.
+        # Empty means 0 (a model whose axis starts at the valuation date).
+        # When written, also write the upper bound of the time array length, `calc_end_max=<integer>`. Without
+        # it the arrays have projection_months cells, so for a policy with a later start, save times after the
+        # valuation date fall outside the array and read as 0 (the run counts them as [warning]).
+        calc_origin="",
+        # The time the computation ends (half-open). It avoids computing past the end of a policy.
+        # The syntax and rules are those of calc_origin; empty means projection_months.
+        calc_end="",
+        # Model point fields that the policy parquet **does not have by design**. When a field not listed here
+        # is missing from a file, `uju check` and `uju run` report it as [warning] before starting; fields
+        # listed here are reported as [info] only. A missing field is read as its `default=` value; without a
+        # default, or with `float("nan")`, the policy stops.
+        optional_policy_fields=(),
+    )

@@ -1,0 +1,8 @@
+"""Record definitions.
+
+`records.py`, `enums.py` and `sizes.py` are the **standard module files** of a model package: the Record and
+IntEnum sections of `uju check` and `uju format` look at these names. They are optional; deleting one does not
+stop a command, and only its section becomes `[skip]`. If the real definitions live in another module,
+re-export them here so that the section sees them.
+"""
+from uju import Array, Record, Shape  # noqa: F401

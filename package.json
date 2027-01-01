@@ -1,0 +1,9 @@
+{
+  "name": "uju-web",
+  "private": true,
+  "workspaces": [
+    "apps/ujuboard/frontend",
+    "apps/ujucluster/frontend",
+    "web/board-ui"
+  ]
+}

@@ -1,0 +1,14 @@
+"""Array axis lengths.
+
+Together with `records.py` and `enums.py` this is a **standard module file** of a model package. Collecting
+the number of cells per axis here makes `Shape(...)` in a `Record` and `np.zeros(...)` use the same
+names, so sizes do not drift apart between modules.
+
+    NUM_FUNDS = 8
+    FUND_SLOTS = NUM_FUNDS + 1
+
+Name a constant after what the value **means**. The file name already says "size", so
+do not add a prefix such as `SIZE_`.
+
+It is optional; as with `records.py`, only the file path is fixed.
+"""

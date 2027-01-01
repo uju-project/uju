@@ -1,0 +1,20 @@
+ujuboard --model action=append metavar=MODEL_DIR
+ujuboard --version action=version
+ujuboard -C/--directory action=append metavar=WORK_DIR
+ujuboard -q/--quiet action=store_true
+ujuboard -v/--verbose action=count default=0
+ujuboard [1] {subcommand} choices=export,serve required
+ujuboard export --model action=append metavar=MODEL_DIR
+ujuboard export --out action=store metavar=FILE required
+ujuboard export --vars action=store metavar=NAME[,NAME]
+ujuboard export -C/--directory action=append metavar=WORK_DIR
+ujuboard export -q/--quiet action=store_true
+ujuboard export -v/--verbose action=count
+ujuboard export [1] FILE action=store nargs=?
+ujuboard serve --host action=store metavar=HOST default='127.0.0.1'
+ujuboard serve --model action=append metavar=MODEL_DIR
+ujuboard serve --port action=store metavar=PORT
+ujuboard serve -C/--directory action=append metavar=WORK_DIR
+ujuboard serve -q/--quiet action=store_true
+ujuboard serve -v/--verbose action=count
+ujuboard serve [1] FILE action=store nargs=?

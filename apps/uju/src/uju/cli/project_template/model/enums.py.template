@@ -1,0 +1,5 @@
+"""IntEnum definitions (product types, policy states and so on).
+
+It is optional; as with `records.py`, only the file path is fixed.
+"""
+from enum import IntEnum  # noqa: F401

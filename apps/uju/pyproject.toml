@@ -1,0 +1,63 @@
+[project]
+name = "uju"
+version = "0.40.0"
+description = "A framework for writing actuarial models in Python and running them as a compiled engine."
+readme = "README.md"
+license = "Apache-2.0 AND MIT AND SunPro"
+license-files = ["LICENSE", "THIRD-PARTY-LICENSES.txt"]
+requires-python = ">=3.12"
+keywords = ["actuarial", "insurance", "modeling", "cash flow", "projection"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = [
+    "numpy>=2.4",
+    "openpyxl>=3.1.5",     # pandas Excel engine (dataio.py read_excel / ExcelWriter)
+    "pandas>=2.3.3",
+    "pyarrow>=22.0.0",     # pandas parquet engine (tables.files)
+    # 엔진을 컴파일하는 C 컴파일러(zig 의 clang)입니다. `uju run` 도 처음 쓰는 조합을 컴파일하므로 선택 의존성이
+    # 아닙니다. 버전은 고정합니다. 컴파일러가 바뀌면 아티팩트의 내용이 달라지고, 0.17.0 에는 Windows 용 wheel 이 없습니다.
+    "ziglang==0.16.0",
+]
+
+[project.urls]
+Homepage = "https://uju-project.github.io/uju/"
+Documentation = "https://uju-project.github.io/uju/"
+Repository = "https://github.com/uju-project/uju"
+Issues = "https://github.com/uju-project/uju/issues"
+
+[project.scripts]
+uju = "uju.cli.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+package = true
+
+[tool.hatch.build.targets.wheel]
+exclude = ["**/AGENTS.md"]
+packages = ["src/uju"]
+# hatchling 은 `.gitignore` 의 `build/` 때문에 소스 폴더 `uju/build/` 도 뺍니다. `artifacts` 에 적은 경로는 다시 넣습니다.
+# `artifacts` 는 `exclude` 보다 우선하므로 뺄 파일을 여기에 다시 적습니다.
+artifacts = ["/src/uju/build/", "!/src/uju/build/**/AGENTS.md"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["**/AGENTS.md"]
+include = [
+    "/src/uju",
+    "/tests",
+    "/README.md",
+    "/pyproject.toml",
+]
+artifacts = ["/src/uju/build/", "!/src/uju/build/**/AGENTS.md"]

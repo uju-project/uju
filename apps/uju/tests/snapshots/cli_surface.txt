@@ -1,0 +1,179 @@
+uju --model action=append metavar=MODEL_DIR
+uju --version action=version
+uju -C/--directory action=append metavar=WORK_DIR
+uju -q/--quiet action=store_true
+uju -v/--verbose action=count default=0
+uju [1] {subcommand} choices=build,cache,check,compare,config,data,doctor,export,format,index,init,inspect,merge,publish,retry,run required
+uju build --model action=append metavar=MODEL_DIR
+uju build --products action=store metavar=NAME[,NAME]
+uju build --vars action=store metavar=NAME[,NAME]
+uju build -C/--directory action=append metavar=WORK_DIR
+uju build -q/--quiet action=store_true
+uju build -v/--verbose action=count
+uju build [1] BUILD_DIR action=store nargs=?
+uju cache --model action=append metavar=MODEL_DIR
+uju cache -C/--directory action=append metavar=WORK_DIR
+uju cache -q/--quiet action=store_true
+uju cache -v/--verbose action=count
+uju cache [1] {subcommand} choices=clean,dir,prune,show
+uju cache clean --cache-dir action=store metavar=CACHE_DIR
+uju cache clean --force action=store_true
+uju cache clean --model action=append metavar=MODEL_DIR
+uju cache clean -C/--directory action=append metavar=WORK_DIR
+uju cache clean -q/--quiet action=store_true
+uju cache clean -v/--verbose action=count
+uju cache dir --cache-dir action=store metavar=CACHE_DIR
+uju cache dir --model action=append metavar=MODEL_DIR
+uju cache dir -C/--directory action=append metavar=WORK_DIR
+uju cache dir -q/--quiet action=store_true
+uju cache dir -v/--verbose action=count
+uju cache prune --cache-dir action=store metavar=CACHE_DIR
+uju cache prune --check action=store_true
+uju cache prune --days action=store metavar=N default=30
+uju cache prune --model action=append metavar=MODEL_DIR
+uju cache prune -C/--directory action=append metavar=WORK_DIR
+uju cache prune -q/--quiet action=store_true
+uju cache prune -v/--verbose action=count
+uju cache show --cache-dir action=store metavar=CACHE_DIR
+uju cache show --json action=store_true
+uju cache show --model action=append metavar=MODEL_DIR
+uju cache show -C/--directory action=append metavar=WORK_DIR
+uju cache show -q/--quiet action=store_true
+uju cache show -v/--verbose action=count
+uju check --json action=store_true
+uju check --model action=append metavar=MODEL_DIR
+uju check -C/--directory action=append metavar=WORK_DIR
+uju check -q/--quiet action=store_true
+uju check -v/--verbose action=count
+uju compare --atol action=store metavar=A
+uju compare --json action=store_true
+uju compare --model action=append metavar=MODEL_DIR
+uju compare --rtol action=store metavar=R
+uju compare -C/--directory action=append metavar=WORK_DIR
+uju compare -q/--quiet action=store_true
+uju compare -v/--verbose action=count
+uju compare [1] OUT_DIR action=store
+uju compare [2] OUT_DIR action=store
+uju config --model action=append metavar=MODEL_DIR
+uju config -C/--directory action=append metavar=WORK_DIR
+uju config -q/--quiet action=store_true
+uju config -v/--verbose action=count
+uju config [1] {subcommand} choices=check,init,migrate,show required
+uju config check --model action=append metavar=MODEL_DIR
+uju config check -C/--directory action=append metavar=WORK_DIR
+uju config check -q/--quiet action=store_true
+uju config check -v/--verbose action=count
+uju config init --force action=store_true
+uju config init --model action=append metavar=MODEL_DIR
+uju config init -C/--directory action=append metavar=WORK_DIR
+uju config init -q/--quiet action=store_true
+uju config init -v/--verbose action=count
+uju config migrate --model action=append metavar=MODEL_DIR
+uju config migrate -C/--directory action=append metavar=WORK_DIR
+uju config migrate -q/--quiet action=store_true
+uju config migrate -v/--verbose action=count
+uju config show --json action=store_true
+uju config show --model action=append metavar=MODEL_DIR
+uju config show --raw action=store_true
+uju config show -C/--directory action=append metavar=WORK_DIR
+uju config show -q/--quiet action=store_true
+uju config show -v/--verbose action=count
+uju data --model action=append metavar=MODEL_DIR
+uju data -C/--directory action=append metavar=WORK_DIR
+uju data -q/--quiet action=store_true
+uju data -v/--verbose action=count
+uju data [1] {subcommand} choices=convert,show required
+uju data convert --encoding action=store metavar=NAME default='utf-8-sig'
+uju data convert --force action=store_true
+uju data convert --keys action=store metavar=NAME[,NAME]
+uju data convert --model action=append metavar=MODEL_DIR
+uju data convert --out action=store metavar=TABLE_DIR required
+uju data convert --sheet action=store metavar=NAME
+uju data convert -C/--directory action=append metavar=WORK_DIR
+uju data convert -q/--quiet action=store_true
+uju data convert -v/--verbose action=count
+uju data convert [1] FILE[,FILE] action=store
+uju data show --json action=store_true
+uju data show --model action=append metavar=MODEL_DIR
+uju data show -C/--directory action=append metavar=WORK_DIR
+uju data show -q/--quiet action=store_true
+uju data show -v/--verbose action=count
+uju data show [1] PATH action=store
+uju doctor --cache-dir action=store metavar=CACHE_DIR
+uju doctor --json action=store_true
+uju doctor --model action=append metavar=MODEL_DIR
+uju doctor -C/--directory action=append metavar=WORK_DIR
+uju doctor -q/--quiet action=store_true
+uju doctor -v/--verbose action=count
+uju export --force action=store_true
+uju export --model action=append metavar=MODEL_DIR
+uju export --out action=store metavar=FILE required
+uju export -C/--directory action=append metavar=WORK_DIR
+uju export -q/--quiet action=store_true
+uju export -v/--verbose action=count
+uju export [1] OUT_DIR action=store
+uju format --check action=store_true
+uju format --model action=append metavar=MODEL_DIR
+uju format -C/--directory action=append metavar=WORK_DIR
+uju format -q/--quiet action=store_true
+uju format -v/--verbose action=count
+uju index --model action=append metavar=MODEL_DIR
+uju index --products action=store metavar=NAME[,NAME]
+uju index -C/--directory action=append metavar=WORK_DIR
+uju index -q/--quiet action=store_true
+uju index -v/--verbose action=count
+uju index [1] BUILD_DIR action=store nargs=?
+uju init --model action=append metavar=MODEL_DIR
+uju init -C/--directory action=append metavar=WORK_DIR
+uju init -q/--quiet action=store_true
+uju init -v/--verbose action=count
+uju init [1] APP_DIR action=store nargs=? default='.'
+uju inspect --json action=store_true
+uju inspect --model action=append metavar=MODEL_DIR
+uju inspect --product action=store metavar=NAME
+uju inspect --run-id action=store metavar=N
+uju inspect --scenario action=store metavar=N
+uju inspect --times action=store metavar=START:STOP[:STEP]
+uju inspect --vars action=store metavar=NAME[,NAME]
+uju inspect -C/--directory action=append metavar=WORK_DIR
+uju inspect -q/--quiet action=store_true
+uju inspect -v/--verbose action=count
+uju inspect [1] TARGET action=store choices=policy,var
+uju inspect [2] NAME|POLICY[,POLICY] action=store nargs=?
+uju merge --json action=store_true
+uju merge --model action=append metavar=MODEL_DIR
+uju merge --out action=store metavar=OUT_DIR required
+uju merge --policies action=store metavar=START:STOP
+uju merge --scenarios action=store metavar=START:STOP
+uju merge -C/--directory action=append metavar=WORK_DIR
+uju merge -q/--quiet action=store_true
+uju merge -v/--verbose action=count
+uju merge [1] OUT_DIR action=store nargs=+
+uju publish --check action=store_true
+uju publish --model action=append metavar=MODEL_DIR
+uju publish --out action=store metavar=MODEL_ROOT required
+uju publish -C/--directory action=append metavar=WORK_DIR
+uju publish -q/--quiet action=store_true
+uju publish -v/--verbose action=count
+uju retry --cache-dir action=store metavar=CACHE_DIR
+uju retry --model action=append metavar=MODEL_DIR
+uju retry --no-build action=store_true
+uju retry --out action=store metavar=OUT_DIR
+uju retry -C/--directory action=append metavar=WORK_DIR
+uju retry -q/--quiet action=store_true
+uju retry -v/--verbose action=count
+uju retry [1] OUT_DIR action=store
+uju run --build-dir action=store metavar=BUILD_DIR
+uju run --cache-dir action=store metavar=CACHE_DIR
+uju run --chunk-size action=store metavar=N
+uju run --keep-parts action=store_true
+uju run --model action=append metavar=MODEL_DIR
+uju run --no-build action=store_true
+uju run --out action=store metavar=OUT_DIR
+uju run --policies action=store metavar=START:STOP
+uju run --scenarios action=store metavar=START:STOP
+uju run --vars action=store metavar=NAME[,NAME]
+uju run -C/--directory action=append metavar=WORK_DIR
+uju run -j/--jobs action=store nargs=? metavar=N const=0
+uju run -q/--quiet action=store_true
+uju run -v/--verbose action=count

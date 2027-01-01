@@ -1,0 +1,83 @@
+/* 패널의 경계와 스크롤바입니다. 앱의 CSS 가 tokens.css 다음에, @tailwind 지시문보다 앞에서 @import 합니다. */
+
+@layer components {
+  /* 끌어서 패널의 크기를 바꾸는 경계입니다(resize.ts). x 는 가로, y 는 세로로 끕니다.
+     보이는 것은 1px 선이고, ::before 는 마우스로 잡는 넓은 영역, ::after 는 마우스를 올렸을 때의 굵은 선입니다. */
+  .ide-resizer-x,
+  .ide-resizer-y {
+    position: relative;
+    z-index: 10;
+    flex-shrink: 0;
+    background: hsl(var(--border));
+  }
+
+  .ide-resizer-x {
+    width: 1px;
+    cursor: col-resize;
+  }
+
+  .ide-resizer-y {
+    height: 1px;
+    cursor: row-resize;
+  }
+
+  .ide-resizer-x::before,
+  .ide-resizer-x::after,
+  .ide-resizer-y::before,
+  .ide-resizer-y::after {
+    position: absolute;
+    content: "";
+  }
+
+  .ide-resizer-x::before {
+    inset: 0 -4px;
+  }
+
+  .ide-resizer-y::before {
+    inset: -4px 0;
+  }
+
+  .ide-resizer-x::after,
+  .ide-resizer-y::after {
+    background: hsl(var(--primary));
+    opacity: 0;
+    transition: opacity 0.08s ease;
+  }
+
+  .ide-resizer-x::after {
+    inset: 0 -0.5px;
+  }
+
+  .ide-resizer-y::after {
+    inset: -0.5px 0;
+  }
+
+  .ide-resizer-x:hover::after,
+  .ide-resizer-y:hover::after {
+    opacity: 1;
+  }
+}
+
+/* 얇은 스크롤바입니다. */
+@layer base {
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--foreground) / 0.16);
+    border: 2px solid transparent;
+    border-radius: 5px;
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--foreground) / 0.3);
+  }
+
+  ::-webkit-scrollbar-corner,
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}

@@ -1,0 +1,69 @@
+[project]
+name = "ujucluster"
+version = "0.2.0"
+description = "A job scheduler that spreads uju model runs across Windows compute nodes."
+readme = "README.md"
+license = "Apache-2.0 AND MIT AND ISC"
+license-files = ["LICENSE", "src/ujucluster/static/THIRD-PARTY-LICENSES.txt"]
+requires-python = ">=3.12"
+keywords = ["actuarial", "insurance", "scheduler", "cluster", "uju"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = [
+    "uju>=0.40.0",
+    "fastapi>=0.133",
+    "uvicorn>=0.32",
+    "cryptography>=43",
+    "ldap3>=2.9",
+    "pyspnego>=0.11",
+    "pywin32>=308; sys_platform == 'win32'",
+]
+
+[project.urls]
+Homepage = "https://uju-project.github.io/uju/"
+Documentation = "https://uju-project.github.io/uju/ujucluster/"
+Repository = "https://github.com/uju-project/uju"
+Issues = "https://github.com/uju-project/uju/issues"
+
+[project.scripts]
+ujucluster = "ujucluster.cli.main:main"
+
+[tool.uv.sources]
+uju = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+package = true
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4.2",
+]
+
+[tool.hatch.build.targets.wheel]
+exclude = ["**/AGENTS.md"]
+packages = ["src/ujucluster"]
+# 빌드한 화면은 git 에 올리지 않지만 wheel 에는 들어갑니다.
+artifacts = ["src/ujucluster/static/**"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["**/AGENTS.md"]
+include = [
+    "/src/ujucluster",
+    "/tests",
+    "/README.md",
+    "/pyproject.toml",
+]

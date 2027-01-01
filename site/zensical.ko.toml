@@ -1,0 +1,79 @@
+# Korean site. Built to site/build/ko/. The English site is zensical.toml.
+[project]
+site_name = "uju"
+site_description = "계리 모델을 Python 으로 쓰고 컴파일한 엔진으로 실행하는 프레임워크"
+site_url = "https://uju-project.github.io/uju/ko/"
+# Keeps the current page when the language is changed in the header.
+extra_javascript = ["javascripts/language.js"]
+docs_dir = "ko"
+site_dir = "build/ko"
+nav = [
+  { "홈" = "index.md" },
+  { "시작하기" = [
+    { "설치" = "install.md" },
+    { "빠른 시작" = "quickstart.md" },
+  ] },
+  { "안내" = [
+    { "모델 작성" = "guide/model.md" },
+    { "수식, 배열, 시뮬레이션" = "guide/math.md" },
+    { "표와 입력" = "guide/inputs.md" },
+    { "실행과 결과" = "guide/running.md" },
+    { "점검과 디버깅" = "guide/checking.md" },
+  ] },
+  { "작동 원리" = [
+    { "uju 의 작동 방식" = "how-it-works.md" },
+    { "빠른 이유" = "performance.md" },
+  ] },
+  { "참조" = [
+    { "함수" = "reference/functions.md" },
+    { "모델 문법" = "reference/grammar.md" },
+    { "모델 계약" = "reference/modelspec.md" },
+    { "명령" = "reference/cli.md" },
+    { "설정(uju.toml)" = "reference/config.md" },
+  ] },
+  { "도구" = [
+    { "ujuboard" = "ujuboard.md" },
+    { "ujucluster" = "ujucluster.md" },
+  ] },
+]
+
+[project.theme]
+# Use the system fonts. The default loads Google Fonts, which a network without internet access cannot reach.
+font = false
+language = "ko"
+features = [
+  "content.code.copy",
+  "navigation.footer",
+  "navigation.sections",
+  "navigation.instant",
+  "navigation.top",
+  "search.highlight",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "어두운 화면으로"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "밝은 화면으로"
+
+[project.extra]
+# Relative to this site's root (ko/), so the site works under any path.
+alternate = [
+  { name = "English", link = "../", lang = "en" },
+  { name = "한국어", link = "./", lang = "ko" },
+]
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+tables = {}
+toc.permalink = true
+pymdownx.highlight.anchor_linenums = true
+pymdownx.inlinehilite = {}
+pymdownx.superfences = {}

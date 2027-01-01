@@ -1,0 +1,39 @@
+# Workspace root. There is no [project] table here: the root is a workspace manifest,
+# not a package. Run package commands with `--package`, for example
+# `uv build --package uju --wheel`.
+
+[tool.uv.workspace]
+members = ["apps/*"]
+
+[dependency-groups]
+dev = [
+    "httpx2>=0.28",
+    "pytest>=8.4.2",
+    "pytest-xdist>=3.8.0",
+    # Pinned: a new ruff changes the rule set, so moving it is a deliberate step.
+    "ruff==0.16.5",
+]
+
+[tool.ruff]
+line-length = 120
+src = ["apps/*/src"]
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+extend-select = ["F403", "F405", "N"]
+ignore = ["BLE001", "S110", "S112", "TRY004", "DTZ005"]
+
+[tool.ruff.lint.pep8-naming]
+extend-ignore-names = ["UJU_VERSION", "visit_*"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["B018", "F811", "RUF012", "S102", "N"]
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib -n auto"
+testpaths = ["apps", "tools"]
+# Folders of the modules that tests share: the importlib mode does not put test folders on sys.path.
+pythonpath = ["apps/uju/tests", "apps/ujuboard/tests", "apps/ujucluster/tests", "tools/diag", "tools/repo"]
+markers = [
+    "slow: tests that run a real build in a subprocess",
+]

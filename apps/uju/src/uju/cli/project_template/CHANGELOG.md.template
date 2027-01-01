@@ -1,0 +1,10 @@
+# Changelog
+
+Write the changes of each version in one `## <version>` section. `uju publish` takes the section that matches
+`__version__` of the model package and puts it in the version folder as `RELEASE.md`;
+it does not publish when that section is missing or empty.
+This file lives outside the package, so editing it does not change the model fingerprint.
+
+## 0.1
+
+- First version of the model

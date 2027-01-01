@@ -1,0 +1,37 @@
+/* @import 는 @tailwind 지시문보다 앞에 둡니다. */
+@import "@uju/board-ui/tokens.css";
+@import "@uju/board-ui/shell.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 숫자 입력칸의 위아래 버튼을 숨깁니다. */
+input[type="number"] {
+  appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+/* 사이드바에서 계산 중인 노드의 점이 천천히 깜박입니다. */
+@layer utilities {
+  .twinkle {
+    animation: twinkle 2.6s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .twinkle {
+      animation: none;
+    }
+  }
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.4;
+  }
+}

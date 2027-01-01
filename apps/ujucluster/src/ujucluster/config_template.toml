@@ -1,0 +1,69 @@
+# ujucluster settings. Fill in only the sections this machine takes.
+format_version = 1
+
+[client]
+# Required (user PC): coordinator address. It goes through nginx on the server.
+# Write the server name, not an IP, for Kerberos to work.
+url = "http://HEAD01/ujucluster"
+# Optional: negotiate (Windows integrated authentication, default) or
+# header (development, connecting directly to the coordinator without nginx)
+# auth = "negotiate"
+
+[coordinator]
+# Required (coordinator): state DB. Keep it on a local disk (SQLite on an SMB share has no locking guarantee).
+db = 'C:\ujucluster\coordinator.db'
+# Required (coordinator): admin accounts
+admins = ['CORP\admin']
+# nginx and its authentication service on the same server handle sign-in and HTTPS. The coordinator listens only on 127.0.0.1.
+# Required (coordinator): file of the secret shared with nginx. Create it next to nginx.conf.
+proxy_key_file = 'C:\nginx\conf\proxy.key'
+# Optional: the header in which nginx sends that secret (default X-Proxy-Key). It must match nginx.conf.
+# proxy_key_header = "X-Proxy-Key"
+# Optional: development and testing, connecting directly without nginx (the secret is not checked).
+# Do not use in production. To turn it on, delete proxy_key_file above.
+# dev = true
+# Optional: LDAP for checking passwords. When set, the password is checked first when a credential is registered.
+# ldap_url = "ldaps://dc01.corp.example"
+# ldap_upn_suffix = "corp.example"
+# Optional: port (default 8640). It must match the ujucluster upstream of nginx.
+# port = 8640
+# Optional: no heartbeat → shown as disconnected (seconds), tasks cleaned up (seconds),
+# unused credentials deleted (days)
+# heartbeat_timeout = 60
+# node_loss_timeout = 300
+# credential_retention_days = 90
+# Optional: completion mail (submit --notify). The recipient address is <account user name>@<mail_domain>.
+# smtp_host = "mail.corp.example"
+# smtp_port = 25
+# smtp_starttls = false
+# mail_from = "ujucluster@corp.example"
+# mail_domain = "corp.example"
+# public_url = "http://HEAD01/ujucluster/"
+
+[agent]
+# Required (compute node): coordinator address.
+# The agent passes nginx with Kerberos of the computer account (CORP\NODE01$).
+url = "http://HEAD01/ujucluster"
+# Optional: uju executable of the node
+# uju_exe = 'C:\uju\.venv\Scripts\uju.exe'
+# Optional: user logon type. Match the right the node grants to users.
+#   service = "Log on as a service", batch = "Log on as a batch job"
+# logon_type = "service"
+# Optional: how the node key is kept. tpm (default), cng (nodes without a TPM) or file (development)
+# key_provider = "tpm"
+# Optional: OAEP hash of the node key. If the TPM does not support SHA-256 OAEP, change it to sha1
+# (then approve the node again).
+# oaep_hash = "sha256"
+# Optional: folder for the agent log and state
+# state_dir = 'C:\ujucluster'
+
+[hpcpack]
+# Optional (coordinator): turn on while compute nodes are shared with MS HPC Pack. When on, the nodes below
+# take tasks only while they are offline in HPC Pack, and are returned to HPC Pack as online when the work
+# is done. The account that runs the coordinator must be an HPC Pack admin. To turn it off, set it to false
+# instead of deleting this section.
+enabled = false
+# scheduler = "HPCHEAD01"
+# nodes = ["NODE01", "NODE02"]
+# Optional: a borrowed node is returned when it has had no tasks to take for this many minutes.
+# idle_minutes = 5

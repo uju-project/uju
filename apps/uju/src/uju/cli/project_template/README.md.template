@@ -1,0 +1,74 @@
+# ${project}
+
+A uju model project. **The work folder is this folder** (where `uju.toml` is), and
+every relative path in the config is resolved from here.
+
+## Setup
+
+```powershell
+uv sync
+```
+
+Put the files you received under `data/`. The three folders are split for people to read;
+the framework does not tell them apart, they are just the `table_dirs` list in `uju.toml`.
+
+| Folder | What goes in |
+| :--- | :--- |
+| `data/tables/` | Actuarial assumptions (mortality, lapse rates, expense rates …) |
+| `data/scenarios/` | Economic scenarios (interest rates, returns …) |
+| `data/policies/` | Model point policy data |
+
+The files are **parquet with declared keys**. Convert CSV or xlsx with
+`uv run uju data convert rates.csv --out data/tables --keys plan,sex` (without `--keys` for policy files).
+
+## Run
+
+```powershell
+uv run uju check              # does the config and model keep the contract (read-only); what is missing is the to-do list
+uv run uju inspect policy 0   # one policy on the Python path: recorded variables at time 0 and the tables it asked for (no build)
+uv run uju run                # compute -> out/ (finds this folder's model in the cache by fingerprint, builds it if missing)
+```
+
+Fill in the valuation date (`valuation_year` / `valuation_month` /
+`projection_months`) and the variables to save (`[[run.vars]]`) in `uju.toml` before running.
+
+To handle the build folder yourself (moving it to a batch server, performance diagnosis), `uv run uju build`
+builds into `build/default` and `uv run uju run --build-dir build/default` runs that folder as it is.
+
+## Board: the dependency graph and numbers in a browser
+
+`ujuboard` is a separate executable and has no config file of its own. It reads `uju.toml` in this
+folder exactly as `uju run` does: the model is `--model` or `[model] path` (or else `${package}/` in this folder),
+and the Run tab starts from `[run]`. It copies the model folder (the package's parent) to the user cache, builds the
+index and coordinates in that copy, and writes nothing to the original folder. Opening the same model again
+uses that copy.
+
+```powershell
+uv run ujuboard                          # opens the model in this folder (serve when the subcommand is omitted)
+uv run ujuboard --model \\nas\models\0.1  # opens a published folder (run inputs still come from uju.toml here)
+uv run ujuboard p12345-PV.ujuview        # a view file from someone else: computes again with its model and run inputs
+```
+
+Values changed on the Run tab are not written to `uju.toml`. The board remembers them on this PC for this pair
+of model folder and work folder, and starts with them the next time you open the same model here (**Reset to
+uju.toml** on the Run tab forgets them). To hand someone one case to "look at with these settings", **Save view
+file** on the Run tab downloads a `*.ujuview` file: it holds the model folder, the run inputs and the chosen
+variables, not the computed results.
+
+`uv run ujuboard export --out values.csv --vars reserve` computes on the same Python path without starting the
+board and writes CSV. It computes from `[run]` in `uju.toml` (or a view file) and the original tables, not from
+the values the board remembers or the tables edited in the board. No `uju build` output is needed: the board
+imports the model package and computes directly.
+
+## Folders
+
+| Path | What it is | git |
+| :--- | :--- | :--- |
+| `${package}/` | Written by people: model code | tracked |
+| `CHANGELOG.md` | Written by people: one `## <version>` section per version. `uju publish` puts that section in the version folder | tracked |
+| `uju.toml` | Settings of this machine and this run. After a clone, `uv run uju config init` writes a new one | ignored |
+| `data/` | Received: inputs | ignored |
+| `build/` | Built: `uju build` | ignored |
+| `out/` | Computed: `uju run` | ignored |
+
+Everything generated can be deleted and made again. The place to fix is always an input or the model code.

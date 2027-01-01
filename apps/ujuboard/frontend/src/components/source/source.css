@@ -1,0 +1,147 @@
+/* 코드 탭입니다. HTML 은 highlight.ts 가 만듭니다. 색은 VS Code 의 Light+, Dark+ 테마와 같습니다. */
+
+.source {
+  --gutter: 3rem;
+  --variable: #001080;
+  --function: #795e26;
+  --constant: #0070c1;
+  --type: #267f99;
+  --bracket0: #0431fa;
+  --bracket1: #319331;
+  --bracket2: #7b3814;
+  @apply font-mono text-[13px] leading-5;
+  /* 이어진 기호를 한 글자로 합치지 않습니다. 합치면 != 가 ≠ 로 보입니다. */
+  font-variant-ligatures: none;
+}
+
+.dark .source {
+  --variable: #9cdcfe;
+  --function: #dcdcaa;
+  --constant: #4fc1ff;
+  --type: #4ec9b0;
+  --bracket0: #ffd700;
+  --bracket1: #da70d6;
+  --bracket2: #179fff;
+}
+
+/* =============================================================================
+   줄
+   ============================================================================= */
+/* 줄이 격자의 항목이므로 줄 사이의 줄바꿈 글자는 보이지 않습니다. */
+.source code {
+  display: grid;
+  min-width: max-content;
+  padding-right: 1.5rem;
+  counter-reset: line;
+}
+
+/* 높이를 고정합니다. 한글처럼 다른 글꼴로 그리는 글자가 있어도 줄이 높아지지 않습니다. */
+.source .line {
+  position: relative;
+  height: 1.25rem;
+  padding-left: var(--gutter);
+  white-space: pre;
+}
+
+/* 줄 번호입니다. 가로로 스크롤해도 왼쪽에 있습니다. */
+.source .line::before {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  display: inline-block;
+  width: var(--gutter);
+  margin-left: calc(-1 * var(--gutter));
+  padding-right: 1rem;
+  background: hsl(var(--background));
+  color: hsl(var(--muted-foreground) / 0.7);
+  text-align: right;
+  text-indent: 0;
+  user-select: none;
+  counter-increment: line;
+  content: counter(line);
+}
+
+/* 들여쓰기 네 칸마다 긋는 안내선입니다. */
+.source .line::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--gutter);
+  width: calc(var(--indent) * 1ch);
+  background: repeating-linear-gradient(to right, hsl(var(--border)) 0 1px, transparent 1px 4ch);
+  pointer-events: none;
+  content: "";
+}
+
+/* 긴 줄을 접습니다. 이어지는 줄은 그 줄의 들여쓰기에서 시작합니다. */
+.source-wrap code {
+  min-width: 0;
+}
+
+.source-wrap .line {
+  height: auto;
+  min-height: 1.25rem;
+  padding-left: calc(var(--gutter) + var(--indent) * 1ch);
+  text-indent: calc(var(--indent) * -1ch);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* =============================================================================
+   색
+   ============================================================================= */
+/* 문법의 색입니다. 아래의 이름과 괄호의 색이 이 색을 덮도록 우선순위를 낮춥니다. */
+:where(.source .line) span {
+  color: var(--shiki-light);
+}
+
+:where(.dark .source .line) span {
+  color: var(--shiki-dark);
+}
+
+.source-variable,
+.source-variable span {
+  color: var(--variable);
+}
+
+.source-function,
+.source-function span {
+  color: var(--function);
+}
+
+.source-constant,
+.source-constant span {
+  color: var(--constant);
+}
+
+.source-type,
+.source-type span {
+  color: var(--type);
+}
+
+.source-bracket0,
+.source-bracket0 span {
+  color: var(--bracket0);
+}
+
+.source-bracket1,
+.source-bracket1 span {
+  color: var(--bracket1);
+}
+
+.source-bracket2,
+.source-bracket2 span {
+  color: var(--bracket2);
+}
+
+/* 누르면 여는 변수의 이름입니다. */
+.source [data-variable] {
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.source [data-variable]:hover {
+  background: hsl(var(--accent));
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

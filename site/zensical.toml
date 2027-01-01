@@ -1,0 +1,79 @@
+# English site. Built to site/build/. The Korean site (zensical.ko.toml) is built to site/build/ko/.
+[project]
+site_name = "uju"
+site_description = "A framework for writing actuarial models in Python and running them as a compiled engine."
+site_url = "https://uju-project.github.io/uju/"
+# Keeps the current page when the language is changed in the header.
+extra_javascript = ["javascripts/language.js"]
+docs_dir = "en"
+site_dir = "build"
+nav = [
+  { "Home" = "index.md" },
+  { "Getting started" = [
+    { "Install" = "install.md" },
+    { "Quickstart" = "quickstart.md" },
+  ] },
+  { "Guide" = [
+    { "Writing a model" = "guide/model.md" },
+    { "Math, arrays and simulation" = "guide/math.md" },
+    { "Tables and inputs" = "guide/inputs.md" },
+    { "Running and results" = "guide/running.md" },
+    { "Checking and debugging" = "guide/checking.md" },
+  ] },
+  { "How it works" = [
+    { "How uju works" = "how-it-works.md" },
+    { "Why it is fast" = "performance.md" },
+  ] },
+  { "Reference" = [
+    { "Functions" = "reference/functions.md" },
+    { "Model grammar" = "reference/grammar.md" },
+    { "The model contract" = "reference/modelspec.md" },
+    { "Commands" = "reference/cli.md" },
+    { "Settings (uju.toml)" = "reference/config.md" },
+  ] },
+  { "Tools" = [
+    { "ujuboard" = "ujuboard.md" },
+    { "ujucluster" = "ujucluster.md" },
+  ] },
+]
+
+[project.theme]
+# Use the system fonts. The default loads Google Fonts, which a network without internet access cannot reach.
+font = false
+language = "en"
+features = [
+  "content.code.copy",
+  "navigation.footer",
+  "navigation.sections",
+  "navigation.instant",
+  "navigation.top",
+  "search.highlight",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"
+
+[project.extra]
+# Relative to this site's root, so the site works under any path. The Korean site is in ko/.
+alternate = [
+  { name = "English", link = "./", lang = "en" },
+  { name = "한국어", link = "ko/", lang = "ko" },
+]
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+tables = {}
+toc.permalink = true
+pymdownx.highlight.anchor_linenums = true
+pymdownx.inlinehilite = {}
+pymdownx.superfences = {}
