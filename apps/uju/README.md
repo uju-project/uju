@@ -1021,7 +1021,7 @@ and analyzes it.
 
 **Viewing the graph in a browser is the job of another executable.** `ujuboard` has no configuration file
 of its own; it reads the same `uju.toml` and opens the same model folder as `uju run` (`uv add ujuboard`).
-uju has no `serve`, and uju does not know about the board. Both executables have `export`, but for
+uju starts no server, and uju does not know about the board. Both executables have `export`, but for
 different things: `ujuboard export` writes variable values computed again with the interpreter, and
 `uju export` writes the outputs of a `uju run`.
 

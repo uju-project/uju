@@ -58,10 +58,10 @@ works on an air-gapped network.
 ## What the board opens: the model folder and the work folder
 
 ```powershell
-uv run ujuboard                              # the model of the work folder (no subcommand = serve)
+uv run ujuboard                              # the model of the work folder
 uv run ujuboard --model \\nas\models\releases\1.4.1   # one published folder
 uv run ujuboard p12345-reserve.ujuview       # a view file from another person
-uv run ujuboard -C D:\work\mymodel serve      # name the work folder (the folder with uju.toml)
+uv run ujuboard -C D:\work\mymodel            # name the work folder (the folder with uju.toml)
 ```
 
 **The model folder is the parent of the model package.** It means the same as `uju --model MODEL_DIR` and
@@ -118,7 +118,7 @@ the same list as `uju run` and stops with `[failed]` before it makes the model c
 value, so computing anyway would give the numbers of the model defaults. An axis name in `[run.axes]`
 that the model does not declare, or a variable name in `[[run.vars]]` that the model does not know, also
 stops the board with `[failed]` and the same message as `uju run`. That check needs the model analysis,
-so it happens after the copy is made: before the server starts for `serve`, and before computing for
+so it happens after the copy is made: before the server starts for the board, and before computing for
 `export`. Axes are fixed when the model is imported, so they cannot be changed in a running board.
 `[run]` also holds values the board does not use, and it usually has no policy or scenario number, but
 you do not have to enter the table folders, the policy file, and the valuation date again.
@@ -359,11 +359,11 @@ variable = "reserve"
   `[failed]`; Compute leaves that variable out and names it in the status bar.
 - **Computed results are not included.** The values of thousands of variables would take hundreds of
   megabytes, and if the recipient's model or tables differ, the numbers would be wrong.
-- **There are two ways to open one.** Start a new board with `ujuboard serve file.ujuview`, or drop the
+- **There are two ways to open one.** Start a new board with `ujuboard file.ujuview`, or drop the
   file on a running board window (**Open view file** on the Run tab does the same). Opening selects the
   variable chosen in the file.
 - **A file saved from another model** is not opened in the running board. The board asks you to start a
-  new one with `ujuboard serve <file>`. If the contents of the same folder changed when you start a new
+  new one with `ujuboard <file>`. If the contents of the same folder changed when you start a new
   board (the digest differs), the board opens and reports it in the status bar. A new board is also
   needed when values that are fixed at model import, such as `num_scenarios` and `[run.axes]`, differ.
 - **Paths that do not exist on this PC** (for example a table folder the recipient does not have) do not
@@ -384,8 +384,8 @@ variable = "reserve"
 The frontend must be built so that `src/ujuboard/static/` exists.
 
 ```bash
-uv run ujuboard                       # no subcommand = serve
-uv run ujuboard serve --port 8050
+uv run ujuboard                       # start the board
+uv run ujuboard --port 8050
 uv run ujuboard [-q|-v] <command>     # output level; works before or after the subcommand
 ```
 
@@ -451,7 +451,7 @@ uv run ujuboard export --out values.csv --vars reserve,premium
 uv run ujuboard export p12345-reserve.ujuview --out values.csv   # with the settings of a view file
 ```
 
-**Working without a server is a separate verb.** No flag changes the meaning of `serve`.
+**Working without a server is a separate verb.** No flag stops the board from starting a server.
 
 The columns are `variable,field,t,index,value`. `--vars` is a **comma-separated list** (list syntax is a
 single comma everywhere). When it is given, the board computes those variables and their dependencies
@@ -459,7 +459,7 @@ and writes those variables. When it is omitted, the variables the Run tab starts
 passed with `--vars`: `compute_vars` of the view file, or else the recorded variables (`[[run.vars]]`)
 of the work folder `uju.toml`. Only when neither exists is every variable computed. Computing everything
 is not the default for the same reason as Compute in the dashboard: for some models it can fail. The
-model is chosen as in `serve`. You pass a view file as the positional argument or a model folder with
+model is chosen as for the board. You pass a view file as the positional argument or a model folder with
 `--model`. The inputs come from the view file if one is given, and otherwise from `[run]` in the work
 folder `uju.toml`.
 

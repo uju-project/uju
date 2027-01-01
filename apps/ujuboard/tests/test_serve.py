@@ -1,4 +1,4 @@
-"""`ujuboard serve` 는 포트를 먼저 열고 모델 사본을 만든 뒤 서버를 실행합니다."""
+"""`ujuboard` 는 포트를 먼저 열고 모델 사본을 만든 뒤 서버를 실행합니다."""
 
 from __future__ import annotations
 
@@ -77,7 +77,7 @@ def test_a_wrong_host_is_not_tried_on_other_ports(monkeypatch, error) -> None:
 def test_a_wrong_port_fails_before_the_model_is_copied(port, used_port, monkeypatch, capsys) -> None:
     monkeypatch.setattr(target, "open_target", lambda view: pytest.fail("모델 사본을 만들었습니다"))
 
-    assert main(["serve", "--port", port.replace("used", str(used_port))]) == 1
+    assert main(["--port", port.replace("used", str(used_port))]) == 1
 
     error = capsys.readouterr().err
     reason = f"The port is already in use: 127.0.0.1:{used_port}" if port == "used" else f"must be 1-65535: {port}"
@@ -114,7 +114,7 @@ def server(monkeypatch) -> type[_Server]:
 
 
 def _serve(work: WorkFolder, host: str = "127.0.0.1") -> int:
-    return main(["serve", "--host", host])
+    return main(["--host", host])
 
 
 def test_the_server_uses_the_opened_socket(work: WorkFolder, server) -> None:

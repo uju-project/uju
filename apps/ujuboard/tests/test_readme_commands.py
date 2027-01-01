@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from ujuboard.cli.main import build_parser, with_default_command
+from ujuboard.cli.main import parse_args
 from ujuboard.runtime import viewfile
 
 _README = Path(__file__).resolve().parents[1] / "README.md"
@@ -23,9 +23,8 @@ def test_the_readme_has_commands() -> None:
 
 @pytest.mark.parametrize("command", _COMMANDS)
 def test_the_parser_reads_the_command(command) -> None:
-    parser = build_parser()
     # `posix=False` 는 Windows 경로의 `\` 를 그대로 둡니다.
     lexer = shlex.shlex(command, posix=False, punctuation_chars=False)
     lexer.whitespace_split = True
-    args = parser.parse_args(with_default_command(parser, list(lexer)))
+    args = parse_args(list(lexer))
     assert args.view is None or viewfile.is_view_file(args.view)

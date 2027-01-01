@@ -60,7 +60,7 @@ uv run ujuboard case-1234.ujuview        # 다른 사람이 보낸 보기 파일
 이름으로 직접 온 요청도 거절합니다.
 
 ```console
-uv run ujuboard serve --port 8050
+uv run ujuboard --port 8050
 ```
 
 보드는 상태를 프로세스 하나에 두므로 워커 하나로 실행합니다.
