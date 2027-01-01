@@ -1,9 +1,8 @@
 import { useRef } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { Download, FolderOpen } from "lucide-react";
-import { useMessages } from "@uju/board-ui/i18n";
+import { Button, useMessages } from "@uju/board-ui";
 import { StatusBox } from "@/components/StatusBox";
-import { Button } from "@/components/ui/button";
 import { useOpenViewFile } from "@/hooks/queries";
 import { downloadViewFile, VIEW_FILE_SUFFIX } from "@/lib/viewFile";
 import { useVariable } from "@/store/useBoardStore";
@@ -20,21 +19,19 @@ export function ViewFileButtons() {
     <>
       <div className="grid grid-cols-2 gap-2">
         <Button
-          variant="outline"
+          icon={<Download />}
           title={t.saveViewHint(VIEW_FILE_SUFFIX)}
           disabled={save.isPending}
           onClick={() => save.mutate()}
         >
-          <Download className="size-3.5" />
           {t.saveView}
         </Button>
         <Button
-          variant="outline"
+          icon={<FolderOpen />}
           title={t.openViewHint(VIEW_FILE_SUFFIX)}
           disabled={open.isPending}
           onClick={() => picker.current!.click()}
         >
-          <FolderOpen className="size-3.5" />
           {t.openView}
         </Button>
         <input

@@ -1,5 +1,4 @@
-import { cn } from "@uju/board-ui/cn";
-import { useMessages } from "@uju/board-ui/i18n";
+import { cx, useMessages } from "@uju/board-ui";
 import type { ClusterNode } from "@/api/types";
 import { Loadable, Muted } from "@/components/Page";
 import { TONE_FILL, toneOf } from "@/components/StateBadge";
@@ -57,7 +56,7 @@ export function NodePicker({ picked, onChange }: NodePickerProps) {
                   type="button"
                   aria-pressed
                   title={t.missingNode}
-                  className={cn(CHIP, "border-destructive/60 bg-destructive/10 text-destructive line-through")}
+                  className={cx(CHIP, "bg-danger/10 text-danger line-through ring-1 ring-danger/60")}
                   onClick={() => toggle(name)}
                 >
                   {name}
@@ -65,7 +64,7 @@ export function NodePicker({ picked, onChange }: NodePickerProps) {
               ))}
             </div>
             {missing.length > 0 && (
-              <span className="text-meta text-destructive">{t.missing(missing.join(", "))}</span>
+              <span className="text-xs text-danger">{t.missing(missing.join(", "))}</span>
             )}
           </div>
         );
@@ -74,7 +73,7 @@ export function NodePicker({ picked, onChange }: NodePickerProps) {
   );
 }
 
-const CHIP = "inline-flex items-center gap-1.5 rounded-md border px-2 py-1 font-mono text-meta transition-colors";
+const CHIP = "inline-flex h-7 items-center gap-1.5 rounded-md px-2 font-mono text-xs transition-colors";
 
 function NodeChip({ node, picked, onClick }: { node: ClusterNode; picked: boolean; onClick: () => void }) {
   const t = useMessages(MESSAGES);
@@ -86,17 +85,15 @@ function NodeChip({ node, picked, onClick }: { node: ClusterNode; picked: boolea
       type="button"
       aria-pressed={picked}
       title={details.filter(Boolean).join(" · ")}
-      className={cn(
+      className={cx(
         CHIP,
-        picked
-          ? "border-primary/60 bg-primary/10"
-          : "border-border text-muted-foreground hover:bg-accent hover:text-foreground",
+        picked ? "bg-primary/10 ring-1 ring-primary/60" : "text-ink-secondary shadow-control hover:bg-pressed",
       )}
       onClick={onClick}
     >
-      <span className={cn("h-1.5 w-1.5 rounded-full", TONE_FILL[toneOf(node.status)])} aria-hidden />
+      <span className={cx("size-1.5 rounded-full", TONE_FILL[toneOf(node.status)])} aria-hidden />
       {node.name}
-      {!working && <span className="font-sans text-muted-foreground">{state}</span>}
+      {!working && <span className="font-sans text-ink-muted">{state}</span>}
     </button>
   );
 }

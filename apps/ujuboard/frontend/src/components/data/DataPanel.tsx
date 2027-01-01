@@ -1,5 +1,5 @@
 import type { Variable } from "@/api/types";
-import { useMessages } from "@uju/board-ui/i18n";
+import { CONTROL_LABEL, useMessages } from "@uju/board-ui";
 import { Combobox, type ComboOption } from "@/components/ui/combobox";
 import { PanelActions } from "@/components/PanelActions";
 import { VariableKindIcon } from "@/components/VariableKindIcon";
@@ -14,12 +14,12 @@ import { ValueView } from "./ValueView";
 export function DataPanel() {
   const variable = useVariableMap().get(useVariable() ?? "");
   return (
-    <section className="flex h-full min-h-0 flex-col bg-card">
-      <div className="ide-panel-header gap-1 pl-3 pr-1">
+    <section className="flex h-full min-h-0 flex-col bg-surface">
+      <div className="panel-header gap-1.5 pl-4 pr-2">
         {variable && (
           <>
             <VariableKindIcon variable={variable} />
-            <span className="ml-1 truncate font-semibold" title={variable.name}>
+            <span className="ml-0.5 truncate text-base font-semibold" title={variable.name}>
               {variable.name}
             </span>
             <VariableBadges variable={variable} />
@@ -73,8 +73,8 @@ function FieldPicker({ record }: { record: string }) {
   }));
   if (arrays.length < fields.length) options.unshift({ value: SCALARS, name: t.scalarFields });
   return (
-    <div className="flex shrink-0 items-center gap-2 px-3 pb-1 pt-2.5">
-      <span className="shrink-0 text-meta text-muted-foreground">{t.field}</span>
+    <div className="flex shrink-0 items-center gap-2 px-4 pb-2">
+      <span className={CONTROL_LABEL}>{t.field}</span>
       <Combobox
         className="w-64"
         // 고르지 않으면 서버가 스칼라 필드들을 보이고, 스칼라 필드가 없으면 첫 필드를 보입니다.

@@ -55,7 +55,26 @@ function declaredLicenses(pyproject) {
 /** 패키지의 라이선스가 앱이 적은 것 가운데 있는지입니다. 둘 가운데 하나를 고르는 `(A OR B)` 는 한쪽만 있으면 됩니다. */
 function covers(declared, license) {
   if (typeof license !== "string") return false;
-  return license.replace(/^\((.*)\)$/, "$1").split(" OR ").some((name) => declared.has(name));
+  return license
+    .replace(/^\((.*)\)$/, "$1")
+    .split(" OR ")
+    .some((name) => declared.has(name));
+}
+
+/** 폴더 바로 아래에 있는 라이선스 파일의 내용입니다. */
+function noticeTextsIn(dir) {
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter((name) => NOTICE_FILE.test(name) && fs.statSync(path.join(dir, name)).isFile())
+    .sort()
+    .map((name) => fs.readFileSync(path.join(dir, name), "utf8").replace(/\r\n/g, "\n").trim());
+}
+
+/** 패키지가 실은 라이선스 파일의 내용입니다. 패키지 폴더에 없으면 배포 폴더 `dist` 에서 찾습니다(글꼴 패키지). */
+function noticeTexts(dir) {
+  const texts = noticeTextsIn(dir);
+  return texts.length > 0 ? texts : noticeTextsIn(path.join(dir, "dist"));
 }
 
 /**
@@ -70,15 +89,13 @@ function notice(dir, declared) {
         "license 에 더하세요",
     );
   }
-  const texts = fs
-    .readdirSync(dir)
-    .filter((name) => NOTICE_FILE.test(name) && fs.statSync(path.join(dir, name)).isFile())
-    .sort()
-    .map((name) => fs.readFileSync(path.join(dir, name), "utf8").replace(/\r\n/g, "\n").trim());
+  const texts = noticeTexts(dir);
   if (texts.length === 0) {
     const text = mitFromAuthor(meta);
     if (text === null) {
-      throw new Error(`${meta.name}@${meta.version} 에 라이선스 파일이 없습니다. 고지를 만들 방법을 license-notice.js 에 더하세요`);
+      throw new Error(
+        `${meta.name}@${meta.version} 에 라이선스 파일이 없습니다. 고지를 만들 방법을 license-notice.js 에 더하세요`,
+      );
     }
     texts.push(text);
   }
@@ -120,7 +137,11 @@ export function licenseNotice({ pyproject, extra = [] }) {
       const intro =
         "This application bundles the following third-party packages. " +
         "Each is listed with its license and copyright notice.";
-      this.emitFile({ type: "asset", fileName: "THIRD-PARTY-LICENSES.txt", source: [intro, ...body].join(rule) + "\n" });
+      this.emitFile({
+        type: "asset",
+        fileName: "THIRD-PARTY-LICENSES.txt",
+        source: [intro, ...body].join(rule) + "\n",
+      });
     },
   };
 }

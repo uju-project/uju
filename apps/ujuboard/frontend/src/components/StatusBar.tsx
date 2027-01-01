@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { Boxes, CalendarClock, Hash, Loader2 } from "lucide-react";
-import { cn } from "@uju/board-ui/cn";
-import { useMessages } from "@uju/board-ui/i18n";
+import { cx, useMessages } from "@uju/board-ui";
 import type { Inputs, Status, VariableValue } from "@/api/types";
 import { useComputing, useModel, useValue } from "@/hooks/queries";
 import { formatCount } from "@/lib/format";
@@ -18,10 +17,7 @@ export function StatusBar() {
   return (
     <footer
       aria-label={t.statusBar}
-      className={cn(
-        "flex h-[22px] shrink-0 justify-between border-t border-border bg-background",
-        "text-meta text-muted-foreground",
-      )}
+      className="flex h-7 shrink-0 justify-between border-t bg-page text-xs text-ink-muted"
     >
       <div className="flex min-w-0 max-md:overflow-hidden">
         <ModelItems />
@@ -38,7 +34,7 @@ function Item({ title, className, children }: { title?: string; className?: stri
   return (
     <div
       title={title}
-      className={cn("flex min-w-0 items-center gap-1.5 whitespace-nowrap px-2.5 max-md:shrink-0", className)}
+      className={cx("flex min-w-0 items-center gap-1.5 whitespace-nowrap px-3 max-md:shrink-0", className)}
     >
       {children}
     </div>
@@ -94,7 +90,7 @@ function ComputedInputs({ inputs }: { inputs: Inputs }) {
 const LEVELS: Record<Status["level"], string> = {
   success: "[&>:first-child]:text-success",
   warning: "text-warning",
-  error: "text-destructive",
+  error: "text-danger",
   info: "",
 };
 

@@ -10,13 +10,13 @@ export function BrandMark({ className }: { className?: string }) {
       <path
         d="M9.5 21.5 15.5 9.5 23 18.5Z"
         fill="none"
-        className="stroke-primary-foreground"
+        className="stroke-on-primary"
         strokeOpacity="0.5"
         strokeWidth="1.6"
         strokeLinejoin="round"
       />
-      <circle cx="9.5" cy="21.5" r="3" className="fill-primary-foreground" />
-      <circle cx="15.5" cy="9.5" r="3" className="fill-primary-foreground" />
+      <circle cx="9.5" cy="21.5" r="3" className="fill-on-primary" />
+      <circle cx="15.5" cy="9.5" r="3" className="fill-on-primary" />
       <circle cx="23" cy="18.5" r="3" fill="#ffd166" />
     </svg>
   );

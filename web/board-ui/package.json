@@ -4,26 +4,18 @@
   "version": "0.0.0",
   "type": "module",
   "exports": {
-    "./AccountButton": "./src/components/AccountButton.tsx",
-    "./AppSidebar": "./src/components/AppSidebar.tsx",
-    "./SettingsDialog": "./src/components/SettingsDialog.tsx",
-    "./settings": "./src/components/settings.tsx",
-    "./cn": "./src/lib/cn.ts",
-    "./i18n": "./src/lib/i18n.ts",
-    "./resize": "./src/lib/resize.ts",
-    "./storage": "./src/lib/storage.ts",
-    "./theme": "./src/lib/theme.ts",
-    "./tokens.css": "./src/tokens.css",
-    "./shell.css": "./src/shell.css",
-    "./tailwind-preset": "./tailwind-preset.js",
-    "./license-notice": "./license-notice.js"
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles.css",
+    "./fonts.css": "./src/fonts.css",
+    "./vite": "./vite.js"
   },
   "dependencies": {
     "clsx": "^2.1.1",
-    "lucide-react": "^0.454.0",
-    "tailwind-merge": "^2.5.4"
+    "lucide-react": "^1.98.0",
+    "pretendard": "^1.3.9"
   },
   "peerDependencies": {
-    "react": "^19.2.7"
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
   }
 }

@@ -1,4 +1,4 @@
-import { pick } from "@uju/board-ui/i18n";
+import { pick } from "@uju/board-ui";
 
 const ko = {
   seconds: (s: number) => `${s}초`,

@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { cn } from "@uju/board-ui/cn";
-import { useMessages } from "@uju/board-ui/i18n";
+import { cx, useMessages } from "@uju/board-ui";
 import type { Job, Me } from "@/api/types";
 import { ContextMenu, type Point } from "@/components/Menu";
 import { Loadable, Muted } from "@/components/Page";
@@ -105,9 +104,15 @@ export function JobsPage({ me, panel }: { me: Me; panel: JobsPanel }) {
           {(loaded) => (
             <>
               <GroupFilter jobs={found} chosen={group} onChoose={setGroup} />
-              <div className="relative min-h-0 flex-1">
+              {/* 목록은 흰 카드 하나입니다. 고른 작업의 동작 줄은 카드의 아래쪽에 겹쳐 그립니다. */}
+              <div
+                className={cx(
+                  "relative mx-3 mb-3 min-h-0 flex-1 overflow-hidden md:mx-6 md:mb-6",
+                  "rounded-xl bg-surface shadow-card",
+                )}
+              >
                 <div
-                  className={cn("h-full overflow-auto [container-type:inline-size]", selected.length > 0 && "pb-16")}
+                  className={cx("h-full overflow-auto [container-type:inline-size]", selected.length > 0 && "pb-16")}
                 >
                   {rows.length === 0 ? (
                     <EmptyJobs filtered={loaded.length > 0} mine={view.scope === "mine"} onShowAll={showAll} />
@@ -125,7 +130,7 @@ export function JobsPage({ me, panel }: { me: Me; panel: JobsPanel }) {
                     />
                   )}
                   {loaded.length >= LIST_LIMIT && (
-                    <Muted className="px-4 py-3 sm:px-6">{t.limit(LIST_LIMIT)}</Muted>
+                    <Muted className="px-4 py-3">{t.limit(LIST_LIMIT)}</Muted>
                   )}
                 </div>
                 {selected.length > 0 && (

@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import { cn } from "@uju/board-ui/cn";
-import { useMessages } from "@uju/board-ui/i18n";
+import { cx, useMessages } from "@uju/board-ui";
 import type { JobDetail, Task } from "@/api/types";
 import { StateBadge, TONE_FILL } from "@/components/StateBadge";
 import { elapsed, sliceText } from "@/lib/format";
@@ -47,7 +46,7 @@ export function JobStages({ job, tasks, onReveal }: JobStagesProps) {
   const retries = of("retry");
   const mergeWaits = !job.merge ? t.noMerge : isEnded(job.state) ? t.mergeSkipped : t.mergeWaits;
   return (
-    <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-3 gap-y-2 text-ui">
+    <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-3 gap-y-2 text-sm">
       <Stage label={t.plan}>
         <Tasks tasks={of("plan")} waits={t.planWaits} onReveal={onReveal} />
       </Stage>
@@ -69,7 +68,7 @@ export function JobStages({ job, tasks, onReveal }: JobStagesProps) {
 function Stage({ label, children }: { label: string; children: ReactNode }) {
   return (
     <>
-      <span className="pt-0.5 text-meta text-muted-foreground">{label}</span>
+      <span className="pt-0.5 text-xs text-ink-muted">{label}</span>
       <div className="flex min-w-0 flex-col gap-1">{children}</div>
     </>
   );
@@ -83,7 +82,7 @@ interface TasksProps {
 }
 
 function Tasks({ tasks, waits, onReveal }: TasksProps) {
-  if (tasks.length === 0) return <span className="text-muted-foreground">{waits}</span>;
+  if (tasks.length === 0) return <span className="text-ink-muted">{waits}</span>;
   return tasks.map((task) => (
     <button
       key={task.id}
@@ -92,7 +91,7 @@ function Tasks({ tasks, waits, onReveal }: TasksProps) {
       onClick={() => onReveal(task.id)}
     >
       <StateBadge state={task.state} hpc={task.hpc_label} />
-      <span className="min-w-0 truncate text-meta text-muted-foreground">
+      <span className="min-w-0 truncate text-xs text-ink-muted">
         {[task.node, elapsed(task)].filter(Boolean).join(" · ")}
       </span>
     </button>
@@ -102,7 +101,7 @@ function Tasks({ tasks, waits, onReveal }: TasksProps) {
 /** 구간마다의 진행 막대와, 상태마다 구간의 수입니다. */
 function Pieces({ tasks, waits, percent, onReveal }: TasksProps & { percent: number | null }) {
   const { groups } = useMessages(COMMON);
-  if (tasks.length === 0) return <span className="text-muted-foreground">{waits}</span>;
+  if (tasks.length === 0) return <span className="text-ink-muted">{waits}</span>;
   const counts = new Map<string, number>();
   for (const task of tasks) {
     const label = isPartial(task) ? groups.partial : stateLabel(task.state);
@@ -115,7 +114,7 @@ function Pieces({ tasks, waits, percent, onReveal }: TasksProps & { percent: num
           <Piece key={task.id} task={task} onClick={() => onReveal(task.id)} />
         ))}
       </div>
-      <span className="text-meta tabular-nums text-muted-foreground">
+      <span className="text-xs tabular-nums text-ink-muted">
         {[...counts].map(([label, count]) => `${label} ${count}`).join(" · ")} · {percent}%
       </span>
     </>
@@ -134,13 +133,13 @@ function Piece({ task, onClick }: { task: Task; onClick: () => void }) {
   return (
     <button
       type="button"
-      className="relative h-5 overflow-hidden rounded bg-muted hover:brightness-110"
+      className="relative h-5 overflow-hidden rounded bg-tray hover:brightness-110"
       title={`${name} (${sliceText(task.slice)}) · ${task.node || t.noNode} · ${state}${progress}`}
       aria-label={`${name} ${state}`}
       onClick={onClick}
     >
       <span
-        className={cn("absolute inset-y-0 left-0", TONE_FILL[taskTone(task)])}
+        className={cx("absolute inset-y-0 left-0", TONE_FILL[taskTone(task)])}
         style={{ width: `${fill * 100}%` }}
       />
     </button>

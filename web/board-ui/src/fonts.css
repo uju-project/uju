@@ -1,0 +1,9 @@
+/* Pretendard 를 앱에 함께 담습니다. 글꼴이 없는 PC 에서도 같은 글자로 보이고, 인터넷에 닿지 않는 망에서도 외부 주소를
+   부르지 않습니다. 라이선스(SIL OFL 1.1)는 `vite.js` 가 빌드 결과의 고지 파일에 함께 넣습니다. */
+@font-face {
+  font-family: "Pretendard Variable";
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url("pretendard/dist/web/variable/woff2/PretendardVariable.woff2") format("woff2-variations");
+}

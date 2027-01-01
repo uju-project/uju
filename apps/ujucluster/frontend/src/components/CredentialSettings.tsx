@@ -1,15 +1,10 @@
 import { type FormEvent, useState } from "react";
-import { cn } from "@uju/board-ui/cn";
-import { useMessages } from "@uju/board-ui/i18n";
-import { Setting } from "@uju/board-ui/settings";
+import { Badge, Button, cx, Input, Setting, useMessages } from "@uju/board-ui";
 import { api } from "@/api/client";
 import type { AuditRow, CredentialInfo } from "@/api/types";
 import { Loadable } from "@/components/Page";
 import { Cell, Row, Table } from "@/components/Table";
 import type { ShowToast } from "@/components/Toast";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/field";
 import { useAction, useCredentials } from "@/hooks/queries";
 import { when } from "@/lib/format";
 import { COMMON } from "@/lib/messages";
@@ -71,7 +66,7 @@ export function CredentialSettings() {
 function Credential({ info }: { info: CredentialInfo }) {
   const t = useMessages(MESSAGES);
   const [password, setPassword] = useState("");
-  // 화면 위쪽의 알림은 설정 창에 가려지므로 결과를 창 안에 적습니다.
+  // 화면의 알림은 설정 창에 가려지므로 결과를 창 안에 적습니다.
   const [result, setResult] = useState<{ text: string; error: boolean } | null>(null);
   const report: ShowToast = (text, { error = false } = {}) => setResult({ text, error });
   const register = useAction(t.registering, api.setCredential, report);
@@ -97,14 +92,14 @@ function Credential({ info }: { info: CredentialInfo }) {
             value={password}
             onChange={(event) => setPassword(event.target.value)}
           />
-          <Button type="submit" disabled={register.isPending}>
+          <Button variant="primary" type="submit" disabled={register.isPending}>
             {info.registered ? t.registerAgain : t.register}
           </Button>
         </form>
         {result && (
           <p
             role={result.error ? "alert" : "status"}
-            className={cn("text-ui", result.error ? "text-destructive" : "text-success")}
+            className={cx("text-sm", result.error ? "text-danger" : "text-success")}
           >
             {result.text}
           </p>
@@ -116,8 +111,7 @@ function Credential({ info }: { info: CredentialInfo }) {
           hint={t.registeredHint(when(info.registered_at), when(info.last_used), info.nodes.join(", ") || "-")}
         >
           <Button
-            variant="outline"
-            className="text-destructive"
+            variant="danger"
             disabled={remove.isPending}
             onClick={() => {
               setResult(null);
@@ -137,7 +131,7 @@ function Validity({ info }: { info: CredentialInfo }) {
   const t = useMessages(MESSAGES);
   const { registered, valid, reason } = info;
   return (
-    <div className="flex flex-wrap items-center gap-2 text-ui text-muted-foreground">
+    <div className="flex flex-wrap items-center gap-2 text-sm text-ink-muted">
       {!registered && <Badge tone="warning">{t.notRegistered}</Badge>}
       {registered && <Badge tone={valid ? "success" : "danger"}>{valid ? t.valid : t.invalid}</Badge>}
       {registered ? reason : t.needed}

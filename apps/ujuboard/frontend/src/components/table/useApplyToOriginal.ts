@@ -1,6 +1,7 @@
-import { useMessages } from "@uju/board-ui/i18n";
+import { useMessages } from "@uju/board-ui";
 import { isConflict } from "@/api/client";
 import type { TableEntry } from "@/api/types";
+import { confirm } from "@/components/ui/confirm";
 import { useApplyTable } from "@/hooks/queries";
 import { TABLE } from "./messages";
 
@@ -12,14 +13,14 @@ import { TABLE } from "./messages";
 export function useApplyToOriginal() {
   const t = useMessages(TABLE);
   const { mutate, ...result } = useApplyTable();
-  const apply = ({ name, source, stale }: TableEntry) => {
+  const apply = async ({ name, source, stale }: TableEntry) => {
     const question = [t.confirmApply(name), `${t.original}: ${source}`, t.applyExplained];
     if (stale) question.push(t.originalChangedWarning);
-    if (!window.confirm(question.join("\n\n"))) return;
-    const onError = (error: Error) => {
-      if (!stale && isConflict(error) && window.confirm(`${error.message}\n\n${t.confirmApplyAnyway}`)) {
-        mutate({ name, overwriteChanged: true });
-      }
+    if (!(await confirm({ title: t.apply, text: question.join("\n\n") }))) return;
+    const onError = async (error: Error) => {
+      if (stale || !isConflict(error)) return;
+      const anyway = { title: t.apply, text: `${error.message}\n\n${t.confirmApplyAnyway}` };
+      if (await confirm(anyway)) mutate({ name, overwriteChanged: true });
     };
     mutate({ name, overwriteChanged: stale }, { onError });
   };

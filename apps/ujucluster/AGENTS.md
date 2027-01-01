@@ -35,7 +35,7 @@
 ## 웹 화면
 
 - 틀·색은 보드 앱과 같고 `web/board-ui` 를 씁니다([web/board-ui/AGENTS.md](../../web/board-ui/AGENTS.md)). 색 값을 이 앱에서 다시 정하지 않고,
-  새 색은 `tokens.css` 의 `:root`·`.dark` 에 함께 정합니다. 본문이 14px 라 글자 크기 단계(`tailwind.config.js`)만 이 앱의 것입니다.
+  이 앱에만 있는 모양은 `frontend/src/index.css` 에 둡니다.
 - 사람마다 정하는 것(테마, 언어, 자격 증명)은 설정 창에 둡니다.
 - 화면 문장은 한국어·영어 두 벌입니다. 조정자가 만든 오류·설명 문장은 영어이고 번역하지 않습니다.
 

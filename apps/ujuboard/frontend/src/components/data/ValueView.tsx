@@ -1,11 +1,9 @@
 import type { ReactNode } from "react";
-import { cn } from "@uju/board-ui/cn";
-import { useMessages } from "@uju/board-ui/i18n";
+import { Button, useMessages } from "@uju/board-ui";
 import { ApiError, failureStatus } from "@/api/client";
 import type { ValueTable } from "@/api/types";
 import { ProblemPanel } from "@/components/ProblemPanel";
 import { StatusBox } from "@/components/StatusBox";
-import { Button } from "@/components/ui/button";
 import { useModel, useValue } from "@/hooks/queries";
 import { formatCell } from "@/lib/format";
 import { APP } from "@/lib/messages";
@@ -30,14 +28,14 @@ export function ValueView() {
   if (!value) return <Hint>{t.loading}</Hint>;
 
   if (value.kind === "scalar") {
-    return <div className="p-3 text-[15px] tabular-nums">{formatCell(value.value, value.integer)}</div>;
+    return <div className="px-4 py-2 text-xl tabular-nums">{formatCell(value.value, value.integer)}</div>;
   }
   if (value.kind === "table" && value.transpose) return <FieldTable table={value.table} />;
   return (
     <div className="flex h-full min-h-0 flex-col">
       {value.axes && <AxisPickers axes={value.axes} />}
       {value.kind === "timeseries" && value.series.length > 0 && (
-        <div className="min-h-[180px] flex-[45] px-2 pt-1">
+        <div className="min-h-[180px] flex-[45] px-2">
           <TimeSeriesChart x={value.x} series={value.series} />
         </div>
       )}
@@ -48,12 +46,7 @@ export function ValueView() {
 
 function Hint({ children }: { children: ReactNode }) {
   return (
-    <div
-      className={cn(
-        "flex h-full flex-col items-center justify-center gap-3 p-6",
-        "text-center text-sm text-muted-foreground",
-      )}
-    >
+    <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center text-ink-muted">
       {children}
     </div>
   );
@@ -66,14 +59,10 @@ function NotComputed({ failed }: { failed: boolean }) {
   return (
     <Hint>
       <div>
-        <div className="font-medium text-foreground">{failed ? t.lastComputeFailed : t.notComputedYet}</div>
+        <div className="font-medium text-ink">{failed ? t.lastComputeFailed : t.notComputedYet}</div>
         <div className="mt-1">{READONLY ? t.computeElsewhere : failed ? t.fixProblem : t.checkInputs}</div>
       </div>
-      {!READONLY && (
-        <Button variant="outline" onClick={() => openSide("run")}>
-          {t.openRunTab}
-        </Button>
-      )}
+      {!READONLY && <Button onClick={() => openSide("run")}>{t.openRunTab}</Button>}
     </Hint>
   );
 }
@@ -81,7 +70,7 @@ function NotComputed({ failed }: { failed: boolean }) {
 function Failure({ error }: { error: Error }) {
   const problem = error instanceof ApiError ? error.reason?.problem : undefined;
   return (
-    <div className="h-full space-y-2 overflow-auto p-2">
+    <div className="h-full space-y-3 overflow-auto px-4 pb-4">
       <StatusBox status={failureStatus(error)} />
       {problem && <ProblemPanel problem={problem} />}
     </div>
@@ -96,9 +85,9 @@ function FieldTable({ table }: { table: ValueTable }) {
       <table className="w-full border-collapse">
         <tbody>
           {table.columns.map(({ name, integer }, i) => (
-            <tr key={name} className="border-b border-border/50 even:bg-muted">
-              <th className="whitespace-nowrap px-2 py-1 text-left font-semibold text-muted-foreground">{name}</th>
-              <td className="px-2 py-1 text-right tabular-nums">{formatCell(row[i], integer)}</td>
+            <tr key={name} className="border-b border-hairline/60">
+              <th className="whitespace-nowrap py-1 pl-4 pr-3 text-left font-medium text-ink-muted">{name}</th>
+              <td className="py-1 pl-3 pr-4 text-right tabular-nums">{formatCell(row[i], integer)}</td>
             </tr>
           ))}
         </tbody>

@@ -1,12 +1,9 @@
 import type { MouseEvent } from "react";
-import { cn } from "@uju/board-ui/cn";
-import { useMessages } from "@uju/board-ui/i18n";
+import { Button, cx, Segmented, useMessages } from "@uju/board-ui";
 import { api } from "@/api/client";
 import type { AdminState, ClusterNode } from "@/api/types";
 import { StateBadge } from "@/components/StateBadge";
-import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Segmented } from "@/components/ui/segmented";
 import { useAction } from "@/hooks/queries";
 import { gib, when } from "@/lib/format";
 import { COMMON } from "@/lib/messages";
@@ -55,10 +52,10 @@ export function NodeCard({ node, admin, selected, onSelect, onToggle }: NodeCard
   };
   return (
     <div
-      className={cn(
-        "flex flex-col gap-1.5 rounded-xl border border-border bg-card p-4 text-ui transition-shadow",
-        admin && "cursor-pointer select-none hover:shadow-sm",
-        selected && "border-primary bg-primary/5 ring-1 ring-primary",
+      className={cx(
+        "flex flex-col gap-1.5 rounded-xl bg-surface p-4 text-sm shadow-card",
+        admin && "cursor-pointer select-none",
+        selected && "ring-2 ring-primary",
       )}
       onClick={select}
     >
@@ -67,7 +64,7 @@ export function NodeCard({ node, admin, selected, onSelect, onToggle }: NodeCard
         <span className="flex-1 font-mono font-semibold">{node.name}</span>
         <StateBadge state={node.status} hpc={node.hpc_label} />
       </div>
-      <div className="flex flex-col gap-1.5 text-meta text-muted-foreground">
+      <div className="flex flex-col gap-1.5 text-xs text-ink-muted">
         <span>
           {t.cores} {node.cores ?? "-"} · {t.memory} {gib(node.memory_available)}/{gib(node.memory_total)} GiB
         </span>
@@ -99,16 +96,17 @@ function AdminControls({ node }: { node: ClusterNode }) {
   return (
     <div className="mt-auto flex flex-wrap items-center gap-2 pt-2">
       {!node.approved && (
-        <Button size="xs" onClick={() => approve.mutate(undefined)} disabled={approve.isPending}>
+        <Button variant="primary" onClick={() => approve.mutate(undefined)} disabled={approve.isPending}>
           {t.approve}
         </Button>
       )}
       <Segmented
-        size="xs"
-        label={t.adminState(node.name)}
+        ariaLabel={t.adminState(node.name)}
         value={node.admin_state}
         options={states}
         disabled={change.isPending}
+        // 화살표 키로 지나가기만 해도 노드의 상태가 바뀌지 않게 합니다.
+        manual
         onChange={change.mutate}
       />
     </div>

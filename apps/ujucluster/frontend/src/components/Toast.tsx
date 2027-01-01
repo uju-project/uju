@@ -1,8 +1,13 @@
 import { createContext, type ReactNode, useContext, useEffect, useRef, useState } from "react";
-import { X } from "lucide-react";
-import { cn } from "@uju/board-ui/cn";
-import { useMessages } from "@uju/board-ui/i18n";
+import { CircleAlert, CircleCheck, X } from "lucide-react";
+import { cx, IconButton, useMessages } from "@uju/board-ui";
 import { COMMON } from "@/lib/messages";
+
+/** 알림이 쌓이는 화면의 오른쪽 아래입니다. 알림이 없는 곳은 아래의 화면을 그대로 누를 수 있습니다. */
+const STACK = cx(
+  "pointer-events-none fixed bottom-4 right-4 z-50",
+  "flex max-w-[min(28rem,calc(100vw-2rem))] flex-col gap-2",
+);
 
 interface ToastOptions {
   error?: boolean;
@@ -27,7 +32,7 @@ const LIFETIME = { info: 4000, error: 8000 };
 
 const ToastContext = createContext<ShowToast>(() => undefined);
 
-/** 화면 위쪽에 짧은 알림을 보이는 함수입니다. */
+/** 화면 오른쪽 아래에 짧은 알림을 보이는 함수입니다. */
 export const useToast = () => useContext(ToastContext);
 
 export function ToastProvider({ children }: { children: ReactNode }) {
@@ -41,12 +46,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={show.current}>
       {children}
-      <div
-        className={cn(
-          "pointer-events-none fixed left-1/2 top-3 z-50 flex w-max max-w-[min(92vw,44rem)] -translate-x-1/2",
-          "flex-col items-center gap-1",
-        )}
-      >
+      <div className={STACK}>
         {toasts.map((toast) => (
           <ToastItem key={toast.id} toast={toast} onDismiss={() => dismiss(toast.id)} />
         ))}
@@ -63,6 +63,7 @@ function dropOldest(toasts: Toast[]): Toast[] {
 function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: () => void }) {
   const t = useMessages(COMMON);
   const { message, error, sticky, action } = toast;
+  const Icon = error ? CircleAlert : CircleCheck;
   const dismiss = useRef(onDismiss);
   dismiss.current = onDismiss;
   useEffect(() => {
@@ -73,16 +74,17 @@ function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: () => void }
   return (
     <div
       role={error ? "alert" : "status"}
-      className={cn(
-        "pointer-events-auto flex max-w-full items-start gap-2 rounded-xl border py-2 pl-4 pr-2 text-ui shadow-float",
-        error ? "border-destructive/60 bg-destructive text-destructive-foreground" : "border-border bg-popover",
+      className={cx(
+        "pointer-events-auto flex items-start gap-2.5 py-2.5 pl-3.5 pr-2",
+        "rounded-lg bg-surface text-sm shadow-float",
       )}
     >
-      <span className="min-w-0 whitespace-pre-wrap break-words py-0.5">{message}</span>
+      <Icon className={cx("mt-px size-4 shrink-0", error ? "text-danger" : "text-success")} aria-hidden />
+      <span className="min-w-0 flex-1 whitespace-pre-wrap [overflow-wrap:anywhere]">{message}</span>
       {action && (
         <button
           type="button"
-          className="shrink-0 rounded-md border border-current px-2 py-0.5 font-medium hover:bg-black/10"
+          className="-my-0.5 shrink-0 rounded-md px-2 py-0.5 font-medium text-primary hover:bg-primary/10"
           onClick={() => {
             action.onClick();
             onDismiss();
@@ -91,14 +93,9 @@ function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: () => void }
           {action.label}
         </button>
       )}
-      <button
-        type="button"
-        aria-label={t.close}
-        className="shrink-0 rounded p-1 opacity-70 hover:bg-black/10 hover:opacity-100"
-        onClick={onDismiss}
-      >
-        <X className="h-3.5 w-3.5" />
-      </button>
+      <IconButton label={t.close} className="-my-1 size-7" onClick={onDismiss}>
+        <X />
+      </IconButton>
     </div>
   );
 }

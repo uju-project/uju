@@ -1,5 +1,5 @@
 import { type ReactNode, useEffect, useMemo, useRef } from "react";
-import { useMessages } from "@uju/board-ui/i18n";
+import { useMessages } from "@uju/board-ui";
 import type { TablePage } from "@/api/types";
 import {
   useLastTableChange,
@@ -48,9 +48,7 @@ export function TablePanel() {
 }
 
 function Hint({ children }: { children: ReactNode }) {
-  return (
-    <div className="flex h-full items-center justify-center p-6 text-center text-muted-foreground">{children}</div>
-  );
+  return <div className="flex h-full items-center justify-center p-6 text-center text-ink-muted">{children}</div>;
 }
 
 function OpenedTable({ name }: { name: string }) {
@@ -99,6 +97,8 @@ function useTableShortcuts(name: string, save: () => void) {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
+      // 되묻는 창이 떠 있는 동안에는 그 뒤의 표를 바꾸지 않습니다.
+      if (document.querySelector("dialog[open]")) return;
       const key = event.key.toLowerCase();
       if (key === "s") save();
       else if (isTextInput(event.target)) return;

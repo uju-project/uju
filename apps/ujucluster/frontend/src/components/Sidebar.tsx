@@ -1,10 +1,15 @@
 import { ListChecks, Plus, ScrollText, Server } from "lucide-react";
-import { AccountButton, splitAccount } from "@uju/board-ui/AccountButton";
-import { AppSidebar, SidebarLink, SidebarNav } from "@uju/board-ui/AppSidebar";
-import { cn } from "@uju/board-ui/cn";
-import { useMessages } from "@uju/board-ui/i18n";
+import {
+  AccountButton,
+  Badge,
+  cx,
+  SidebarLink,
+  SidebarNav,
+  splitAccount,
+  useMessages,
+  useSidebarCollapsed,
+} from "@uju/board-ui";
 import type { Me, NodeStatus } from "@/api/types";
-import { BrandMark } from "@/components/BrandMark";
 import { useCredentials, useJobs, useNodes } from "@/hooks/queries";
 import { useOpenSettings } from "@/hooks/useSettings";
 import { isEnded } from "@/lib/jobs";
@@ -12,7 +17,6 @@ import { COMMON, stateLabel } from "@/lib/messages";
 import { AUDIT, go, JOBS, NEW_JOB, NODES, type Route } from "@/lib/route";
 
 const ko = {
-  sidebar: "사이드바",
   screens: "화면",
   jobs: "작업",
   active: (count: number) => `진행 중인 내 작업 ${count}개`,
@@ -22,7 +26,6 @@ const ko = {
   trouble: (count: number) => `확인이 필요한 노드 ${count}대`,
 };
 const en: typeof ko = {
-  sidebar: "Sidebar",
   screens: "Screens",
   jobs: "Jobs",
   active: (count) => `${count} active jobs of yours`,
@@ -33,99 +36,56 @@ const en: typeof ko = {
 };
 const MESSAGES = { ko, en };
 
-interface SidebarProps {
-  route: Route;
-  me: Me;
-  collapsed: boolean;
-  /** 접기 버튼이 부르는 함수입니다. 없으면 버튼을 그리지 않습니다. */
-  onCollapse?: (collapsed: boolean) => void;
-  /** 화면을 옮기거나 창을 열 때 부릅니다. 좁은 화면에서 사이드바를 닫는 데 씁니다. */
-  onNavigate?: () => void;
-}
-
-export function Sidebar({ route, me, collapsed, onCollapse, onNavigate }: SidebarProps) {
+/** 사이드바의 내용입니다. 위에서부터 새 작업, 화면 목록, 노드 현황입니다. */
+export function Screens({ route, me }: { route: Route; me: Me }) {
   const t = useMessages(MESSAGES);
+  const collapsed = useSidebarCollapsed();
   const { data: jobs = [] } = useJobs(true);
   const active = jobs.filter((job) => !isEnded(job.state)).length;
   return (
-    <AppSidebar
-      name="ujucluster"
-      mark={<BrandMark />}
-      href={JOBS}
-      onBrandClick={onNavigate}
-      ariaLabel={t.sidebar}
-      collapsed={collapsed}
-      onCollapse={onCollapse}
-      footer={<Account me={me} collapsed={collapsed} onNavigate={onNavigate} />}
-    >
+    <>
       <SidebarNav ariaLabel={t.screens}>
-        <NewJobButton collapsed={collapsed} onNavigate={onNavigate} />
-        <SidebarLink
-          href={JOBS}
-          icon={<ListChecks />}
-          label={t.jobs}
-          active={route.page === "jobs"}
-          onClick={onNavigate}
-        >
+        <NewJobLink collapsed={collapsed} />
+        <SidebarLink href={JOBS} icon={<ListChecks />} label={t.jobs} active={route.page === "jobs"}>
           {active > 0 && (
-            <span
-              className="rounded-full bg-primary/10 px-1.5 text-shell-sm font-medium tabular-nums text-primary"
-              title={t.active(active)}
-            >
+            <Badge tone="primary" title={t.active(active)}>
               {active}
-            </span>
+            </Badge>
           )}
         </SidebarLink>
-        <SidebarLink
-          href={NODES}
-          icon={<Server />}
-          label={t.nodes}
-          active={route.page === "nodes"}
-          onClick={onNavigate}
-        />
-        {me.admin && (
-          <SidebarLink
-            href={AUDIT}
-            icon={<ScrollText />}
-            label={t.audit}
-            active={route.page === "audit"}
-            onClick={onNavigate}
-          />
-        )}
+        <SidebarLink href={NODES} icon={<Server />} label={t.nodes} active={route.page === "nodes"} />
+        {me.admin && <SidebarLink href={AUDIT} icon={<ScrollText />} label={t.audit} active={route.page === "audit"} />}
       </SidebarNav>
       <div className="min-h-4 flex-1" />
-      {!collapsed && <NodeSummary onNavigate={onNavigate} />}
-    </AppSidebar>
+      {!collapsed && <NodeSummary />}
+    </>
   );
 }
 
-function NewJobButton({ collapsed, onNavigate }: Pick<SidebarProps, "collapsed" | "onNavigate">) {
+/** 새 작업의 폼을 여는 링크입니다. 이 앱의 주요 동작이라 강조색으로 그립니다. */
+function NewJobLink({ collapsed }: { collapsed: boolean }) {
   const t = useMessages(COMMON);
   return (
-    <button
-      type="button"
+    <a
+      href={NEW_JOB}
       title={collapsed ? t.newJob : undefined}
       aria-label={t.newJob}
-      className={cn(
-        "mb-2 flex h-9 items-center gap-2.5 rounded-lg text-shell font-medium text-primary transition-colors",
+      className={cx(
+        "mb-2 flex h-8 shrink-0 items-center gap-2.5 rounded-md text-sm font-medium text-primary transition-colors",
         "hover:bg-primary/10",
-        collapsed ? "w-9 justify-center" : "px-2",
+        collapsed ? "w-8 justify-center" : "px-2",
       )}
-      onClick={() => {
+      onClick={(event) => {
+        // 열린 패널에서 옮길 때 브라우저 기록을 더하지 않도록 `go` 로 옮깁니다.
+        event.preventDefault();
         go(NEW_JOB);
-        onNavigate?.();
       }}
     >
-      <span
-        className={cn(
-          "flex h-6 w-6 shrink-0 items-center justify-center rounded-full",
-          "bg-primary text-primary-foreground",
-        )}
-      >
-        <Plus className="h-4 w-4" strokeWidth={2.5} />
+      <span className="grid size-5 shrink-0 place-items-center rounded-full bg-primary text-on-primary">
+        <Plus className="size-3.5" strokeWidth={2.5} />
       </span>
       {!collapsed && t.newJob}
-    </button>
+    </a>
   );
 }
 
@@ -135,15 +95,15 @@ const DOTS: Record<NodeStatus, string> = {
   draining: "bg-warning",
   pending: "bg-warning",
   borrowing: "bg-warning",
-  unreachable: "bg-destructive",
-  mismatch: "bg-destructive",
-  offline: "bg-muted-foreground/30",
-  hpcpack: "border-[1.5px] border-muted-foreground/50",
-  returning: "border-[1.5px] border-muted-foreground/50",
+  unreachable: "bg-danger",
+  mismatch: "bg-danger",
+  offline: "bg-ink-muted/30",
+  hpcpack: "border-[1.5px] border-ink-muted/50",
+  returning: "border-[1.5px] border-ink-muted/50",
 };
 
 /** 노드를 하나씩 점으로 그린 현황입니다. 누르면 노드 화면을 엽니다. */
-function NodeSummary({ onNavigate }: Pick<SidebarProps, "onNavigate">) {
+function NodeSummary() {
   const t = useMessages(MESSAGES);
   const { data: nodes = [] } = useNodes();
   if (nodes.length === 0) return null;
@@ -151,32 +111,29 @@ function NodeSummary({ onNavigate }: Pick<SidebarProps, "onNavigate">) {
   const lent = count("hpcpack", "borrowing", "returning");
   const trouble = count("pending", "unreachable", "mismatch");
   return (
-    <a
-      href={NODES}
-      className="mx-2.5 mb-2 block rounded-lg px-2.5 py-2 transition-colors hover:bg-accent/60"
-      onClick={onNavigate}
-    >
+    <a href={NODES} className="mx-2.5 mb-2 block rounded-md px-2.5 py-2 transition-colors hover:bg-tray">
       <div className="flex flex-wrap gap-1.5" aria-hidden>
         {nodes.map(({ name, status }) => (
           <span
             key={name}
             title={`${name} · ${stateLabel(status)}`}
-            className={cn("h-2.5 w-2.5 rounded-full", DOTS[status])}
+            className={cx("size-2.5 rounded-full", DOTS[status])}
           />
         ))}
       </div>
-      <div className="mt-2 text-meta text-muted-foreground">
+      <div className="mt-2 text-xs text-ink-muted">
         {t.counts(nodes.length, count("busy"), count("available"))}
         {lent > 0 && ` · HPC Pack ${lent}`}
       </div>
-      {trouble > 0 && <div className="text-meta text-warning">{t.trouble(trouble)}</div>}
+      {trouble > 0 && <div className="text-xs text-warning">{t.trouble(trouble)}</div>}
     </a>
   );
 }
 
 /** 사이드바 맨 아래의 계정입니다. 자격 증명을 등록해야 하면 점을 찍고, 누르면 자격 증명 설정을 엽니다. */
-function Account({ me, collapsed, onNavigate }: Pick<SidebarProps, "me" | "collapsed" | "onNavigate">) {
+export function Account({ me }: { me: Me }) {
   const t = useMessages(COMMON);
+  const collapsed = useSidebarCollapsed();
   const openSettings = useOpenSettings();
   const { data: credential } = useCredentials();
   const needsCredential = credential !== undefined && !(credential.registered && credential.valid);
@@ -186,10 +143,7 @@ function Account({ me, collapsed, onNavigate }: Pick<SidebarProps, "me" | "colla
       detail={[splitAccount(me.account).domain, me.admin && t.admin].filter(Boolean).join(" · ")}
       collapsed={collapsed}
       alert={needsCredential}
-      onOpen={() => {
-        onNavigate?.();
-        openSettings(needsCredential ? "credential" : "general");
-      }}
+      onOpen={() => openSettings(needsCredential ? "credential" : "general")}
     />
   );
 }

@@ -1,7 +1,6 @@
-import { type Messages, pick } from "@uju/board-ui/i18n";
+import { type BadgeTone, type Messages, pick } from "@uju/board-ui";
 import type { Task } from "@/api/types";
 import { toneOf } from "@/components/StateBadge";
-import type { Tone } from "@/components/ui/badge";
 
 const KINDS: Task["kind"][] = ["plan", "run", "merge", "retry"];
 
@@ -23,7 +22,7 @@ export function taskName({ kind, index }: Task): string {
 /** 끝났지만 계약 일부가 실패한 태스크인지입니다. `uju run` 은 이때 종료 코드 3 으로 끝납니다. */
 export const isPartial = (task: Task): boolean => task.state === "finished" && task.exit_code === 3;
 
-export const taskTone = (task: Task): Tone => (isPartial(task) ? "warning" : toneOf(task.state));
+export const taskTone = (task: Task): BadgeTone => (isPartial(task) ? "warning" : toneOf(task.state));
 
 /** 태스크를 계산한 비율(0~1)입니다. 끝난 태스크는 실패했어도 1 입니다. */
 export function progressOf(task: Task): number {

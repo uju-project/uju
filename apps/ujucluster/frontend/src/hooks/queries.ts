@@ -1,5 +1,5 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { pick } from "@uju/board-ui/i18n";
+import { pick } from "@uju/board-ui";
 import { api } from "@/api/client";
 import { type ShowToast, useToast } from "@/components/Toast";
 import { COMMON } from "@/lib/messages";
@@ -32,7 +32,7 @@ export const useAudit = (limit: number) =>
 /**
  * 조정자의 상태를 바꾸는 요청입니다. 끝나면 결과를 알리고 모든 데이터를 다시 읽습니다.
  *
- * `label` 은 결과에 적는 동작의 이름입니다. `report` 를 주면 화면 위쪽의 알림 대신 그 함수로 알립니다.
+ * `label` 은 결과에 적는 동작의 이름입니다. `report` 를 주면 화면의 알림 대신 그 함수로 알립니다.
  */
 export function useAction<T>(label: string, request: (argument: T) => Promise<unknown>, report?: ShowToast) {
   const client = useQueryClient();

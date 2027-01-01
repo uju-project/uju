@@ -1,8 +1,6 @@
 import type { MouseEvent } from "react";
 import { ArrowDown, ArrowUp } from "lucide-react";
-import { cn } from "@uju/board-ui/cn";
-import { useMessages } from "@uju/board-ui/i18n";
-import { startResize } from "@uju/board-ui/resize";
+import { cx, startResize, useMessages } from "@uju/board-ui";
 import { type Column, isEditable } from "./cells";
 import { TABLE } from "./messages";
 import { DRAG_RANGE } from "./useColumnWidths";
@@ -33,9 +31,9 @@ export function HeaderCell({
         type="button"
         tabIndex={-1}
         title={t.columnHint(column.name, t.kinds[column.kind])}
-        className={cn(
-          "flex size-full items-center gap-0.5 px-2 font-semibold hover:bg-accent/60",
-          !isEditable(column) && "text-muted-foreground",
+        className={cx(
+          "flex size-full items-center gap-0.5 px-2 font-semibold hover:bg-tray",
+          !isEditable(column) && "text-ink-muted",
           // 값과 같은 쪽에 맞춥니다.
           column.kind !== "key" && column.kind !== "text" && "flex-row-reverse",
         )}

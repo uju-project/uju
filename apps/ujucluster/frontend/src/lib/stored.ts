@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { readJson, writeJson } from "@uju/board-ui/storage";
+import { readJson, writeJson } from "@uju/board-ui";
 
 /**
  * 이 브라우저에 저장하는 설정 한 묶음입니다. 여러 컴포넌트가 같은 값을 읽고, 한 곳에서 바꾸면 모두 다시 그립니다.

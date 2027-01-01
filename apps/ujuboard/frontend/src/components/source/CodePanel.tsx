@@ -1,7 +1,6 @@
 import { lazy, Suspense } from "react";
 import { WrapText } from "lucide-react";
-import { useMessages } from "@uju/board-ui/i18n";
-import { IconButton } from "@/components/ui/icon-button";
+import { IconButton, useMessages } from "@uju/board-ui";
 import { VariableKindIcon } from "@/components/VariableKindIcon";
 import { useSource, useVariableMap } from "@/hooks/queries";
 import { APP } from "@/lib/messages";
@@ -19,22 +18,20 @@ export function CodePanel() {
   const { data: definition } = useSource(name);
   const { codeWrap, toggleCodeWrap } = useLayoutStore();
   if (!name) {
-    return (
-      <div className="flex h-full items-center justify-center p-6 text-muted-foreground">{t.pickVariableForCode}</div>
-    );
+    return <div className="flex h-full items-center justify-center p-6 text-ink-muted">{t.pickVariableForCode}</div>;
   }
-  const loading = <div className="p-4 text-muted-foreground">{t.loading}</div>;
+  const loading = <div className="px-4 py-2 text-ink-muted">{t.loading}</div>;
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="ide-panel-header gap-2 px-3">
+      <div className="flex h-9 shrink-0 items-center gap-2 pl-4 pr-2">
         <VariableKindIcon variable={variable} />
         <span className="truncate font-semibold">{name}</span>
         {definition && (
-          <span className="min-w-0 truncate text-meta text-muted-foreground">
+          <span className="min-w-0 truncate text-xs text-ink-muted">
             {definition.class_name} · {definition.module}:{definition.start_line}
           </span>
         )}
-        <IconButton label={t.wrap} pressed={codeWrap} className="ml-auto" onClick={toggleCodeWrap}>
+        <IconButton label={t.wrap} aria-pressed={codeWrap} className="ml-auto" onClick={toggleCodeWrap}>
           <WrapText />
         </IconButton>
       </div>

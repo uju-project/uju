@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import { cn } from "@uju/board-ui/cn";
-import { pick } from "@uju/board-ui/i18n";
+import { cx, pick } from "@uju/board-ui";
 import type { Job } from "@/api/types";
 import { StateBadge, TONE_FILL, toneOf } from "@/components/StateBadge";
 import { elapsed, elapsedSeconds, when, whenFull } from "@/lib/format";
@@ -75,7 +74,7 @@ export const JOB_COLUMNS: JobColumn[] = [
     key: "id",
     locked: true,
     compare: byNumber((job) => job.id),
-    cell: (job) => <span className="tabular-nums text-muted-foreground">{job.id}</span>,
+    cell: (job) => <span className="tabular-nums text-ink-muted">{job.id}</span>,
   },
   {
     key: "name",
@@ -83,7 +82,7 @@ export const JOB_COLUMNS: JobColumn[] = [
     cell: (job) => (
       // 목록이 좁으면 이름을 줄여 상태가 화면 안에 남게 합니다. 폭의 기준은 `JobsPage` 의 container-type 입니다.
       <span
-        className={cn(
+        className={cx(
           "block max-w-[18rem] truncate font-medium",
           "[@container(max-width:760px)]:max-w-[12rem] [@container(max-width:560px)]:!max-w-[8.5rem]",
         )}
@@ -111,7 +110,7 @@ export const JOB_COLUMNS: JobColumn[] = [
     key: "priority",
     compare: byNumber((job) => -PRIORITIES.indexOf(job.priority)),
     cell: (job) => (
-      <span className={job.priority === "Normal" ? "text-muted-foreground" : "font-medium"}>
+      <span className={job.priority === "Normal" ? "text-ink-muted" : "font-medium"}>
         {priorityLabel(job.priority)}
       </span>
     ),
@@ -136,7 +135,7 @@ export const JOB_COLUMNS: JobColumn[] = [
     cell: (job) => (
       <span title={job.nodes.join(", ")}>
         {pick(MESSAGES).nodeCount(job.node_count)}
-        {job.nodes.length > 0 && <span className="text-muted-foreground"> · {pick(MESSAGES).namedNodes}</span>}
+        {job.nodes.length > 0 && <span className="text-ink-muted"> · {pick(MESSAGES).namedNodes}</span>}
       </span>
     ),
   },
@@ -154,7 +153,7 @@ export const JOB_COLUMNS: JobColumn[] = [
     // 남는 폭을 모두 쓰고, 넘치는 글은 줄임표로 줄입니다.
     className: "w-full max-w-0",
     cell: (job) => (
-      <span className="block truncate text-muted-foreground" title={job.message}>
+      <span className="block truncate text-ink-muted" title={job.message}>
         {job.message}
       </span>
     ),
@@ -165,11 +164,11 @@ export const DEFAULT_COLUMNS: string[] = JOB_COLUMNS.filter((column) => !column.
 
 /** 구간을 나누기 전에는 전체 수를 모르므로 `-` 입니다. */
 function Progress({ job }: { job: Job }) {
-  if (!job.runs_total) return <span className="text-muted-foreground">-</span>;
+  if (!job.runs_total) return <span className="text-ink-muted">-</span>;
   return (
     <span className="flex items-center gap-2">
-      <span className="h-1.5 w-14 shrink-0 overflow-hidden rounded-full bg-muted" aria-hidden>
-        <span className={cn("block h-full", TONE_FILL[toneOf(job.state)])} style={{ width: `${job.percent}%` }} />
+      <span className="h-1.5 w-14 shrink-0 overflow-hidden rounded-full bg-tray" aria-hidden>
+        <span className={cx("block h-full", TONE_FILL[toneOf(job.state)])} style={{ width: `${job.percent}%` }} />
       </span>
       <span className="tabular-nums">
         {job.runs_done}/{job.runs_total} · {job.percent}%
@@ -188,7 +187,7 @@ function Time({ at }: { at: number | null }) {
 
 function Path({ path }: { path: string }) {
   return (
-    <span className="block max-w-[22rem] truncate font-mono text-meta" title={path}>
+    <span className="block max-w-[22rem] truncate font-mono text-xs" title={path}>
       {path}
     </span>
   );

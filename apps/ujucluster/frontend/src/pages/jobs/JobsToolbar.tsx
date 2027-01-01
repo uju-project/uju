@@ -1,10 +1,7 @@
 import { Columns3, Search } from "lucide-react";
-import { useMessages } from "@uju/board-ui/i18n";
+import { Button, Input, Segmented, useMessages } from "@uju/board-ui";
 import { Popover } from "@/components/Menu";
-import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Input } from "@/components/ui/field";
-import { Segmented } from "@/components/ui/segmented";
 import { columnLabel, DEFAULT_COLUMNS, JOB_COLUMNS } from "./columns";
 import { jobsView } from "./view";
 
@@ -39,10 +36,10 @@ export function JobsToolbar({ query, onQuery }: { query: string; onQuery: (query
   const t = useMessages(MESSAGES);
   const { scope } = jobsView.use();
   return (
-    <div className="flex min-h-14 flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2 sm:px-6">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 pb-3 pt-5 md:px-6">
       <h1 className="text-xl font-semibold tracking-tight">{t.title}</h1>
       <Segmented
-        label={t.scope}
+        ariaLabel={t.scope}
         value={scope}
         options={[
           { value: "mine", label: t.mine },
@@ -52,12 +49,12 @@ export function JobsToolbar({ query, onQuery }: { query: string; onQuery: (query
       />
       <div className="flex min-w-0 flex-1 basis-64 items-center justify-end gap-2">
         <div className="relative min-w-0 flex-1 sm:max-w-64">
-          <Search className="pointer-events-none absolute inset-y-0 left-3 my-auto h-4 w-4 text-muted-foreground" />
+          <Search className="pointer-events-none absolute inset-y-0 left-2.5 my-auto size-4 text-ink-muted" />
           <Input
             type="search"
             aria-label={t.search}
             placeholder={t.searchHint}
-            className="pl-9"
+            className="pl-8"
             value={query}
             onChange={(event) => onQuery(event.target.value)}
           />
@@ -77,7 +74,7 @@ function ColumnsMenu() {
     <Popover
       className="w-56 px-3 py-2.5"
       trigger={(props) => (
-        <Button variant="outline" title={t.columnsHint} {...props}>
+        <Button title={t.columnsHint} {...props}>
           <Columns3 /> {t.columns}
         </Button>
       )}
@@ -95,12 +92,12 @@ function ColumnsMenu() {
           ))}
           <button
             type="button"
-            className="mt-1 border-t border-border pt-2 text-left text-meta text-muted-foreground hover:text-foreground"
+            className="mt-1 border-t pt-2 text-left text-xs text-ink-muted hover:text-ink"
             onClick={() => jobsView.set({ columns: DEFAULT_COLUMNS })}
           >
             {t.resetColumns}
           </button>
-          <p className="text-meta text-muted-foreground">{t.columnsSaved}</p>
+          <p className="text-xs text-ink-muted">{t.columnsSaved}</p>
         </div>
       )}
     </Popover>

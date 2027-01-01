@@ -1,4 +1,4 @@
-import { useMessages } from "@uju/board-ui/i18n";
+import { CONTROL_LABEL, useMessages } from "@uju/board-ui";
 import type { Axis } from "@/api/types";
 import { Combobox } from "@/components/ui/combobox";
 import { APP } from "@/lib/messages";
@@ -11,9 +11,9 @@ export function AxisPickers({ axes }: { axes: Axis[] }) {
   const t = useMessages(APP);
   const pickIndex = useBoardStore((state) => state.pickIndex);
   return (
-    <div className="flex shrink-0 items-center gap-2 px-3 py-1">
-      <span className="shrink-0 text-meta text-muted-foreground">{t.dimension}</span>
-      <div className="flex min-w-0 flex-wrap gap-1.5">
+    <div className="flex shrink-0 items-center gap-2 px-4 pb-2">
+      <span className={CONTROL_LABEL}>{t.dimension}</span>
+      <div className="flex min-w-0 flex-wrap gap-2">
         {axes.map(({ size, index }, axis) => (
           <Combobox
             key={axis}

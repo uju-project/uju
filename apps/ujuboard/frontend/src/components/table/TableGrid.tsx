@@ -1,8 +1,7 @@
 import { type RefObject, useEffect, useMemo } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { Filter } from "lucide-react";
-import { cn } from "@uju/board-ui/cn";
-import { useMessages } from "@uju/board-ui/i18n";
+import { cx, useMessages } from "@uju/board-ui";
 import type { TablePage, TableRow } from "@/api/types";
 import { cellKey } from "@/hooks/queries";
 import { isTextInput } from "@/lib/dom";
@@ -117,15 +116,15 @@ export function TableGrid({
     return (
       <div
         title={unsaved ? t.unsavedCell(text) : edited ? t.editedCell(text) : text}
-        className={cn(
+        className={cx(
           "h-full truncate px-2 py-1",
           column.kind !== "text" && "text-right tabular-nums",
-          !isEditable(column) && "text-muted-foreground",
+          !isEditable(column) && "text-ink-muted",
           selection.all && "bg-primary/5",
           edited && "bg-warning/20",
           unsaved && "bg-primary/20",
           edits.isPending(row, column) && "italic opacity-70",
-          selected && "outline outline-2 -outline-offset-2 outline-primary",
+          selected && "outline-2 -outline-offset-2 outline-primary",
         )}
         onMouseDown={(event) => {
           if (isTextInput(event.target)) return;
@@ -149,7 +148,7 @@ export function TableGrid({
       {...selection.handlers}
     >
       <div className="relative" style={{ width, height: lines.getTotalSize() }}>
-        <div className="sticky top-0 z-20 border-b border-border bg-card">
+        <div className="sticky top-0 z-20 border-b bg-surface">
           <GridLine
             layout={layout}
             number={
@@ -158,7 +157,7 @@ export function TableGrid({
                 tabIndex={-1}
                 aria-label={t.selectAll}
                 title={t.selectAllHint}
-                className={cn("size-full hover:bg-accent", selection.all && "bg-primary/20")}
+                className={cx("size-full hover:bg-tray", selection.all && "bg-primary/20")}
                 onClick={() => {
                   select(selection.all ? null : "all");
                   focusGrid();
@@ -172,7 +171,7 @@ export function TableGrid({
             <GridLine
               layout={layout}
               number={
-                <div className="flex h-full items-center justify-center text-muted-foreground" title={t.filterHelp}>
+                <div className="flex h-full items-center justify-center text-ink-muted" title={t.filterHelp}>
                   <Filter className="size-3" />
                 </div>
               }
@@ -192,21 +191,21 @@ export function TableGrid({
           return (
             <div
               key={line}
-              className={cn("absolute left-0 border-b border-border/50", line % 2 ? "bg-muted" : "bg-background")}
+              className="absolute left-0 border-b border-hairline/60 bg-surface"
               style={{ top: start, width, height: LINE_HEIGHT }}
             >
               {row && (
                 <GridLine
                   layout={layout}
                   number={
-                    <div className={cn("px-2 py-1 text-right text-muted-foreground", selection.all && "bg-primary/10")}>
+                    <div className={cx("px-2 py-1 text-right text-ink-muted", selection.all && "bg-primary/10")}>
                       {row.row + 1}
                     </div>
                   }
                 >
                   {(column) =>
                     column.kind === "key" ? (
-                      <div className="truncate px-2 py-1 text-muted-foreground">{cellText(row, column)}</div>
+                      <div className="truncate px-2 py-1 text-ink-muted">{cellText(row, column)}</div>
                     ) : (
                       valueCell(row, line, column)
                     )

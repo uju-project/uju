@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { useMessages } from "@uju/board-ui/i18n";
+import { useMessages } from "@uju/board-ui";
 import type { TableEntry, VariableTable } from "@/api/types";
 import { useTables, useVariableTables } from "@/hooks/queries";
 import { useVariable } from "@/store/useBoardStore";

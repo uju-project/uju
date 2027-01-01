@@ -35,7 +35,7 @@ export function CellEditor({
     <input
       autoFocus
       value={text}
-      className="absolute inset-0 bg-background px-2 outline outline-2 -outline-offset-2 outline-primary"
+      className="absolute inset-0 bg-surface px-2 outline-2 -outline-offset-2 outline-primary"
       onChange={(event) => onChange(event.target.value)}
       onBlur={onCommit}
       onKeyDown={onKeyDown}

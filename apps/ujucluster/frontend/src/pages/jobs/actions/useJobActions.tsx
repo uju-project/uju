@@ -1,6 +1,6 @@
 import { type ReactNode, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { pick } from "@uju/board-ui/i18n";
+import { pick } from "@uju/board-ui";
 import { api } from "@/api/client";
 import type { Job, Me } from "@/api/types";
 import { useToast } from "@/components/Toast";

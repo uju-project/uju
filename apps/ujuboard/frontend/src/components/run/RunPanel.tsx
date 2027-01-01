@@ -1,13 +1,10 @@
 import type { ReactNode } from "react";
 import { RotateCcw } from "lucide-react";
-import { cn } from "@uju/board-ui/cn";
-import { useMessages } from "@uju/board-ui/i18n";
+import { Button, Input, SelectMenu, Textarea, useMessages } from "@uju/board-ui";
 import { failureStatus } from "@/api/client";
 import type { Model } from "@/api/types";
 import { ProblemPanel } from "@/components/ProblemPanel";
 import { StatusBox } from "@/components/StatusBox";
-import { Input, Textarea } from "@/components/ui/input";
-import { Select } from "@/components/ui/select";
 import { useModel, useModelError, useResetInputs } from "@/hooks/queries";
 import { useBoardStore } from "@/store/useBoardStore";
 import { useLayoutStore } from "@/store/useLayoutStore";
@@ -27,7 +24,7 @@ export function RunPanel() {
   return model ? <RunForm key={revision} model={model} /> : null;
 }
 
-const MONTHS = Array.from({ length: 12 }, (_, i) => String(i + 1));
+const MONTHS = Array.from({ length: 12 }, (_, i) => ({ value: String(i + 1), label: String(i + 1) }));
 
 function RunForm({ model }: { model: Model }) {
   const t = useMessages(RUN);
@@ -48,26 +45,28 @@ function RunForm({ model }: { model: Model }) {
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="ide-panel-header justify-between gap-2 px-3">
+      <div className="panel-header justify-between gap-2 pl-3 pr-2">
         <div className="panel-title">{t.title}</div>
         {model.defaults_from && !sameInputs(inputs, model.defaults) && (
           <ResetButton source={model.defaults_from} onReset={cancelSave} />
         )}
       </div>
-      <div className="flex-1 space-y-3 overflow-y-auto p-3">
+      <div className="flex-1 space-y-3.5 overflow-y-auto px-3 pb-3 pt-1">
         <Field label={t.modelFolder}>
           <Input
             readOnly
             value={model.folder}
             title={model.folder}
-            className="text-muted-foreground"
+            className="text-ink-muted"
             onFocus={(event) => event.currentTarget.select()}
           />
         </Field>
         <div className="grid grid-cols-2 gap-2">
           {number("valuation_year")}
           <Field label="valuation_month">
-            <Select
+            <SelectMenu
+              ariaLabel="valuation_month"
+              className="w-full"
               value={inputs.valuation_month === null ? null : String(inputs.valuation_month)}
               options={MONTHS}
               placeholder={t.unset}
@@ -130,14 +129,14 @@ type NumberName = "valuation_year" | "projection_months" | "run_id" | "policy_id
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div role="group" aria-label={label}>
-      <div className="mb-1 text-[12px] text-muted-foreground">{label}</div>
+      <div className="mb-1.5 text-xs text-ink-muted">{label}</div>
       {children}
     </div>
   );
 }
 
 function Note({ children }: { children: ReactNode }) {
-  return <p className="mt-1 text-meta text-muted-foreground">{children}</p>;
+  return <p className="mt-1 text-xs text-ink-muted">{children}</p>;
 }
 
 /** 입력을 처음 값으로 되돌립니다. `source` 는 처음 값을 읽은 곳(`uju.toml`)입니다. */
@@ -145,22 +144,18 @@ function ResetButton({ source, onReset }: { source: string; onReset: () => void 
   const t = useMessages(RUN);
   const reset = useResetInputs();
   return (
-    <button
-      type="button"
+    <Button
+      variant="ghost"
+      icon={<RotateCcw />}
       title={t.resetHint(source)}
       disabled={reset.isPending}
-      className={cn(
-        "flex items-center gap-1 rounded-sm px-1 text-meta text-muted-foreground hover:bg-accent",
-        "hover:text-foreground disabled:opacity-50",
-      )}
       onClick={() => {
         onReset();
         reset.mutate();
       }}
     >
-      <RotateCcw className="size-3" />
       {t.reset(source)}
-    </button>
+    </Button>
   );
 }
 
@@ -170,7 +165,7 @@ function EditedTablesNote({ edited, unsaved }: { edited: number; unsaved: number
   const openSide = useLayoutStore((state) => state.openSide);
   if (edited + unsaved === 0) return null;
   return (
-    <div className="mt-1.5 flex items-center gap-2 text-meta text-muted-foreground">
+    <div className="mt-1.5 flex items-center gap-2 text-xs text-ink-muted">
       <span className="min-w-0 flex-1">
         {edited > 0 && t.editedTables(edited)}{" "}
         {unsaved > 0 && <span className="text-warning">{t.unsavedTables(unsaved)}</span>}

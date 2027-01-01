@@ -1,6 +1,5 @@
 import { ChevronRight } from "lucide-react";
-import { cn } from "@uju/board-ui/cn";
-import { useMessages } from "@uju/board-ui/i18n";
+import { cx, useMessages } from "@uju/board-ui";
 import type { Task } from "@/api/types";
 import { CopyButton } from "@/components/CopyButton";
 import { StateBadge } from "@/components/StateBadge";
@@ -45,15 +44,15 @@ interface TaskRowProps {
 export function TaskRow({ task, open, onToggle }: TaskRowProps) {
   const t = useMessages(MESSAGES);
   return (
-    <li className="border-b border-border last:border-b-0">
+    <li className="border-b border-hairline/70 last:border-b-0">
       {/* button 안의 글자는 선택할 수 없어 div 로 만듭니다. 글자를 선택한 클릭으로는 펴지 않습니다. */}
       <div
         role="button"
         tabIndex={0}
         aria-expanded={open}
-        className={cn(
-          "grid cursor-pointer grid-cols-[1rem_minmax(0,1fr)_auto] items-center gap-x-2 px-3 py-2 text-ui",
-          "focus-inset hover:bg-accent/50 focus-visible:bg-accent/50",
+        className={cx(
+          "grid cursor-pointer grid-cols-[1rem_minmax(0,1fr)_auto] items-center gap-x-2 px-3 py-2 text-sm",
+          "focus-inset hover:bg-pressed focus-visible:bg-pressed",
         )}
         onClick={() => {
           if (!window.getSelection()?.toString()) onToggle();
@@ -64,9 +63,9 @@ export function TaskRow({ task, open, onToggle }: TaskRowProps) {
           onToggle();
         }}
       >
-        <ChevronRight className={cn("h-3.5 w-3.5 text-muted-foreground transition-transform", open && "rotate-90")} />
-        <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-meta text-muted-foreground">
-          <span className="text-ui font-medium text-foreground">{taskName(task)}</span>
+        <ChevronRight className={cx("size-3.5 text-ink-muted transition-transform", open && "rotate-90")} />
+        <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-ink-muted">
+          <span className="text-sm font-medium text-ink">{taskName(task)}</span>
           {task.slice && <span className="font-mono">{sliceText(task.slice)}</span>}
           <span>{task.node || t.noNode}</span>
           {task.attempt > 1 && <span>{t.attempt(task.attempt)}</span>}
@@ -75,11 +74,11 @@ export function TaskRow({ task, open, onToggle }: TaskRowProps) {
           )}
         </span>
         <span className="flex shrink-0 items-center gap-2">
-          <span className="text-meta tabular-nums text-muted-foreground">{elapsed(task)}</span>
+          <span className="text-xs tabular-nums text-ink-muted">{elapsed(task)}</span>
           <StateBadge state={task.state} hpc={task.hpc_label} />
         </span>
         {task.message && (
-          <span className="col-start-2 col-end-4 whitespace-pre-wrap break-words text-meta text-muted-foreground">
+          <span className="col-start-2 col-end-4 whitespace-pre-wrap break-words text-xs text-ink-muted">
             {task.message}
           </span>
         )}
@@ -94,12 +93,7 @@ function Output({ task }: { task: Task }) {
   const queued = task.state === "queued";
   const note = task.log_tail ? queued && t.requeued : queued ? t.notRun : t.noOutput;
   return (
-    <div
-      className={cn(
-        "flex flex-col gap-2 border-t border-border bg-background px-3 py-2.5",
-        "text-meta text-muted-foreground",
-      )}
-    >
+    <div className="flex flex-col gap-2 border-t border-hairline/70 bg-pressed px-3 py-2.5 text-xs text-ink-muted">
       <div className="flex flex-wrap gap-x-4 gap-y-0.5 tabular-nums">
         <span>
           {task.kind} {task.index}
@@ -117,7 +111,7 @@ function Output({ task }: { task: Task }) {
       </div>
       {note && <p>{note}</p>}
       {task.log_tail && (
-        <pre className="max-h-80 overflow-auto rounded-lg border border-border bg-card p-2.5 font-mono text-foreground">
+        <pre className="max-h-80 overflow-auto rounded-md bg-surface p-2.5 font-mono text-ink shadow-card">
           {task.log_tail}
         </pre>
       )}

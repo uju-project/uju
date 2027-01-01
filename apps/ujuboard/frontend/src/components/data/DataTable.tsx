@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { ArrowDown, ArrowUp } from "lucide-react";
-import { cn } from "@uju/board-ui/cn";
+import { cx } from "@uju/board-ui";
 import type { Cell, ValueTable } from "@/api/types";
 import { formatCell } from "@/lib/format";
 
@@ -33,16 +33,19 @@ export function DataTable({ table, className }: { table: ValueTable; className?:
     .join(" ");
   const Arrow = sort?.descending ? ArrowDown : ArrowUp;
   return (
-    <div ref={scroller} className={cn("overflow-auto text-xs", className)}>
+    <div ref={scroller} className={cx("overflow-auto text-xs", className)}>
       {/* 열이 많으면 열 폭의 합만큼 넓어져, 머리와 행의 바탕이 가로로 스크롤해도 이어집니다. */}
       <div className="w-max min-w-full">
-        <div className="sticky top-0 z-10 grid border-b border-border bg-card" style={{ gridTemplateColumns }}>
+        <div className="sticky top-0 z-10 grid border-b bg-surface" style={{ gridTemplateColumns }}>
           {columns.map(({ name }, column) => (
             <button
               key={column}
               type="button"
               title={name}
-              className="flex min-w-0 items-center justify-end gap-1 px-2 py-1.5 font-semibold hover:bg-accent"
+              className={cx(
+                "flex h-8 min-w-0 items-center justify-end gap-1 px-3",
+                "font-medium text-ink-muted hover:bg-tray hover:text-ink",
+              )}
               onClick={() => setSort({ column, descending: sort?.column === column && !sort.descending })}
             >
               <span className="truncate">{name}</span>
@@ -54,13 +57,13 @@ export function DataTable({ table, className }: { table: ValueTable; className?:
           {virtualizer.getVirtualItems().map(({ index, start }) => (
             <div
               key={index}
-              className={cn("absolute inset-x-0 top-0 grid border-b border-border/50", index % 2 && "bg-muted")}
+              className="absolute inset-x-0 top-0 grid border-b border-hairline/60"
               style={{ gridTemplateColumns, height: ROW_HEIGHT, transform: `translateY(${start}px)` }}
             >
               {columns.map(({ integer }, column) => {
                 const text = formatCell(sorted[index][column], integer);
                 return (
-                  <div key={column} title={text} className="truncate px-2 py-1 text-right tabular-nums">
+                  <div key={column} title={text} className="truncate px-3 py-1 text-right tabular-nums">
                     {text}
                   </div>
                 );

@@ -1,4 +1,4 @@
-import { useMessages } from "@uju/board-ui/i18n";
+import { useMessages } from "@uju/board-ui";
 import { Combobox } from "@/components/ui/combobox";
 import { usePolicyFiles } from "@/hooks/queries";
 import { useDebounced } from "@/hooks/useDebounced";
@@ -38,7 +38,7 @@ export function PolicyFilePicker({
         placeholder={isFetching ? t.listing : t.pickPolicyFile}
         onChange={onChange}
       />
-      {hint && <p className="mt-1 text-meta text-muted-foreground">{hint}</p>}
+      {hint && <p className="mt-1 text-xs text-ink-muted">{hint}</p>}
     </>
   );
 }

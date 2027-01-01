@@ -1,9 +1,6 @@
-import { cn } from "@uju/board-ui/cn";
-import { pick, useMessages } from "@uju/board-ui/i18n";
+import { Button, pick, useMessages } from "@uju/board-ui";
 import type { JobDetail, Me, Task } from "@/api/types";
-import { StateBadge, toneOf } from "@/components/StateBadge";
-import type { Tone } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { StateBadge } from "@/components/StateBadge";
 import { useOpenSettings } from "@/hooks/useSettings";
 import { elapsed, whenFull } from "@/lib/format";
 import { canCancel, canChange, canRequeue, canRetry, isMine, requeueLabel } from "@/lib/jobs";
@@ -78,14 +75,6 @@ const en: typeof ko = {
 };
 const MESSAGES = { ko, en };
 
-const BORDERS: Record<Tone, string> = {
-  neutral: "border-border",
-  active: "border-primary/40",
-  success: "border-success/40",
-  warning: "border-warning/50",
-  danger: "border-destructive/50",
-};
-
 interface JobSummaryProps {
   job: JobDetail;
   tasks: Task[];
@@ -101,16 +90,13 @@ export function JobSummary({ job, tasks, me, actions, onReveal }: JobSummaryProp
   const { headline, hint } = describe(job, me);
   const time = elapsed(job);
   return (
-    <section
-      className={cn("flex flex-col gap-3 rounded-xl border bg-background p-4", BORDERS[toneOf(job.state)])}
-      aria-label={t.summary}
-    >
+    <section className="flex flex-col gap-3 rounded-xl bg-surface p-4 shadow-card" aria-label={t.summary}>
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <StateBadge state={job.state} hpc={job.hpc_label} />
-        <span className="text-ui font-medium">{headline}</span>
+        <span className="text-sm font-medium">{headline}</span>
         {time && (
           <span
-            className="ml-auto shrink-0 text-meta tabular-nums text-muted-foreground"
+            className="ml-auto shrink-0 text-xs tabular-nums text-ink-muted"
             title={t.startedAt(whenFull(job.started_at))}
           >
             {job.ended_at ? time : t.soFar(time)}
@@ -119,11 +105,11 @@ export function JobSummary({ job, tasks, me, actions, onReveal }: JobSummaryProp
       </div>
       {/* 자격 증명이 필요한 작업의 메시지는 아래 안내와 같은 말입니다. */}
       {job.message && job.state !== "credential_required" && (
-        <p className="whitespace-pre-wrap break-words text-ui">{job.message}</p>
+        <p className="whitespace-pre-wrap break-words text-sm">{job.message}</p>
       )}
       <Causes job={job} tasks={tasks} />
       <JobStages job={job} tasks={tasks} onReveal={onReveal} />
-      {hint && <p className="text-meta text-muted-foreground">{hint}</p>}
+      {hint && <p className="text-xs text-ink-muted">{hint}</p>}
       <Buttons job={job} me={me} actions={actions} />
     </section>
   );
@@ -167,16 +153,16 @@ function Causes({ job, tasks }: { job: JobDetail; tasks: Task[] }) {
   if (messages.length === 0) return null;
   const rest = messages.length - CAUSES_SHOWN;
   return (
-    <ul className="flex flex-col gap-1.5 rounded-lg bg-destructive/[0.07] px-3 py-2.5 text-ui" aria-label={t.causes}>
+    <ul className="flex flex-col gap-1.5 rounded-lg bg-danger/10 px-3 py-2.5 text-sm" aria-label={t.causes}>
       {messages.slice(0, CAUSES_SHOWN).map((message) => (
         <li key={message} className="flex flex-col">
-          <span className="text-meta font-medium text-destructive">
+          <span className="text-xs font-medium text-danger">
             {failed.filter((task) => task.message === message).map(taskName).join(", ")}
           </span>
           <span className="whitespace-pre-wrap break-words">{message}</span>
         </li>
       ))}
-      {rest > 0 && <li className="text-meta text-muted-foreground">{t.moreCauses(rest)}</li>}
+      {rest > 0 && <li className="text-xs text-ink-muted">{t.moreCauses(rest)}</li>}
     </ul>
   );
 }
@@ -189,32 +175,29 @@ function Buttons({ job, me, actions }: Pick<JobSummaryProps, "job" | "me" | "act
   return (
     <div className="flex flex-wrap items-center gap-2">
       {canRequeue(job, me) && (
-        <Button disabled={busy} onClick={() => actions.requeue([job])}>
+        <Button variant="primary" disabled={busy} onClick={() => actions.requeue([job])}>
           {requeueLabel([job])}
         </Button>
       )}
       {canRetry(job, me) && (
-        <Button disabled={busy} onClick={() => actions.retry([job])}>
+        <Button variant="primary" disabled={busy} onClick={() => actions.retry([job])}>
           {common.retry}
         </Button>
       )}
       {job.state === "credential_required" && isMine(job, me) && (
-        <Button onClick={() => openSettings("credential")}>{t.registerCredential}</Button>
+        <Button variant="primary" onClick={() => openSettings("credential")}>
+          {t.registerCredential}
+        </Button>
       )}
-      <Button variant="outline" disabled={busy} title={t.resubmitHint} onClick={() => actions.resubmit([job])}>
+      <Button disabled={busy} title={t.resubmitHint} onClick={() => actions.resubmit([job])}>
         {common.resubmit}
       </Button>
       {canCancel(job, me) && (
-        <Button
-          variant="outline"
-          className="text-destructive"
-          disabled={busy}
-          onClick={() => actions.cancel([job])}
-        >
+        <Button variant="danger" disabled={busy} onClick={() => actions.cancel([job])}>
           {t.cancel}
         </Button>
       )}
-      {!canChange(job, me) && <span className="text-meta text-muted-foreground">{t.ownerOnly}</span>}
+      {!canChange(job, me) && <span className="text-xs text-ink-muted">{t.ownerOnly}</span>}
     </div>
   );
 }

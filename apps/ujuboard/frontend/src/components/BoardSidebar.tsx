@@ -1,7 +1,6 @@
 import type { ComponentType } from "react";
 import { List, type LucideIcon, Play, Table2 } from "lucide-react";
-import { AppSidebar, SidebarLink, SidebarNav } from "@uju/board-ui/AppSidebar";
-import { useMessages } from "@uju/board-ui/i18n";
+import { AppSidebar, SidebarLink, SidebarNav, useMessages } from "@uju/board-ui";
 import { APP } from "@/lib/messages";
 import { READONLY } from "@/lib/readonly";
 import { type SideView, useLayoutStore } from "@/store/useLayoutStore";
@@ -31,7 +30,7 @@ export function BoardSidebar({ open }: { open: boolean }) {
       collapsed={!open}
       onCollapse={(collapsed) => setSideOpen(!collapsed)}
       width={sidebarWidth}
-      footer={<AccountSettings collapsed={!open} />}
+      footer={<AccountSettings />}
     >
       <SidebarNav ariaLabel={t.boardViews}>
         {SHOWN_VIEWS.map(({ view, hint, icon: Icon }) => (
@@ -45,9 +44,7 @@ export function BoardSidebar({ open }: { open: boolean }) {
           />
         ))}
       </SidebarNav>
-      <div className={open ? "mt-2.5 min-h-0 flex-1 border-t border-border" : "flex-1"}>
-        {open && Panel && <Panel />}
-      </div>
+      <div className={open ? "mt-2 min-h-0 flex-1 border-t" : "flex-1"}>{open && Panel && <Panel />}</div>
     </AppSidebar>
   );
 }

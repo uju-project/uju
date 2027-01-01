@@ -1,5 +1,5 @@
 // 작업을 상태로 나누는 묶음과, 사용자가 작업에 할 수 있는 동작입니다. 조정자가 같은 규칙으로 다시 확인합니다.
-import { pick } from "@uju/board-ui/i18n";
+import { pick } from "@uju/board-ui";
 import type { Job, JobState, Me } from "@/api/types";
 import { COMMON } from "@/lib/messages";
 

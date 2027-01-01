@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { useMessages } from "@uju/board-ui/i18n";
+import { useMessages } from "@uju/board-ui";
 import type { JobDetail, Me } from "@/api/types";
 import { CopyButton } from "@/components/CopyButton";
 import { when } from "@/lib/format";
@@ -62,8 +62,8 @@ export function JobFacts({ job, me, actions }: { job: JobDetail; me: Me; actions
   const common = useMessages(COMMON);
   const split = [t.pieces(job.pieces), t.workers(job.jobs), job.merge ? t.merge : t.noMerge];
   return (
-    <section aria-label={t.facts}>
-      <dl className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-3 gap-y-2 text-ui">
+    <section aria-label={t.facts} className="rounded-xl bg-surface p-4 shadow-card">
+      <dl className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-3 gap-y-2 text-sm">
         <Fact label={t.name}>{job.name}</Fact>
         <Fact label={common.outDir}>
           <Path path={job.out_dir} label={common.outDir} />
@@ -80,8 +80,7 @@ export function JobFacts({ job, me, actions }: { job: JobDetail; me: Me; actions
         <Fact label={common.priority}>
           {canCancel(job, me) ? (
             <PrioritySelect
-              aria-label={common.priority}
-              className="h-8 w-40"
+              className="w-40"
               value={job.priority}
               disabled={actions.busy}
               onChange={(priority) => actions.setPriority([job], priority)}
@@ -110,7 +109,7 @@ export function JobFacts({ job, me, actions }: { job: JobDetail; me: Me; actions
 function Fact({ label, title, children }: { label: string; title?: string; children: ReactNode }) {
   return (
     <>
-      <dt className="pt-0.5 text-meta text-muted-foreground" title={title}>
+      <dt className="pt-0.5 text-xs text-ink-muted" title={title}>
         {label}
       </dt>
       <dd className="min-w-0 break-words">{children}</dd>
@@ -119,13 +118,13 @@ function Fact({ label, title, children }: { label: string; title?: string; child
 }
 
 function Quiet({ children }: { children: ReactNode }) {
-  return <span className="text-muted-foreground">{children}</span>;
+  return <span className="text-ink-muted">{children}</span>;
 }
 
 function Path({ path, label }: { path: string; label: string }) {
   return (
     <span className="flex min-w-0 items-start gap-1">
-      <span className="min-w-0 break-all pt-px font-mono text-meta">{path}</span>
+      <span className="min-w-0 break-all pt-px font-mono text-xs">{path}</span>
       <CopyButton text={path} label={label} />
     </span>
   );

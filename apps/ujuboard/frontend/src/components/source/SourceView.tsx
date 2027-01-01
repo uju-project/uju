@@ -1,5 +1,5 @@
 import { type MouseEvent, useMemo } from "react";
-import { cn } from "@uju/board-ui/cn";
+import { cx } from "@uju/board-ui";
 import type { Definition } from "@/api/types";
 import { useBoardStore } from "@/store/useBoardStore";
 import { useLayoutStore } from "@/store/useLayoutStore";
@@ -20,7 +20,7 @@ export default function SourceView({ definition }: { definition: Definition }) {
   };
   return (
     <div
-      className={cn("source h-full overflow-auto bg-background py-2", wrap && "source-wrap")}
+      className={cx("source h-full overflow-auto py-2", wrap && "source-wrap")}
       onClick={onClick}
       dangerouslySetInnerHTML={{ __html: html }}
     />

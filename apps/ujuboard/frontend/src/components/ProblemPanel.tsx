@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronRight, ExternalLink } from "lucide-react";
-import { cn } from "@uju/board-ui/cn";
-import { useMessages } from "@uju/board-ui/i18n";
+import { cx, useMessages } from "@uju/board-ui";
 import type { Problem, ProblemLocation } from "@/api/types";
 import { APP } from "@/lib/messages";
 import { useBoardStore } from "@/store/useBoardStore";
@@ -20,16 +19,14 @@ export function ProblemPanel({ problem }: { problem: Problem }) {
     panel.current!.scrollIntoView({ block: "nearest" });
   }, [problem]);
   return (
-    <div ref={panel} className="rounded-md border border-destructive/40 bg-destructive/5">
-      <div className="border-b border-destructive/20 px-2.5 py-1.5 text-[12px] font-semibold text-destructive">
-        {t.problemAt(problem.stage)}
-      </div>
-      <div className="space-y-2 p-2.5">
-        <pre className="whitespace-pre-wrap break-words font-mono text-[12px]">
-          <span className="font-semibold text-destructive">{problem.kind}</span>
+    <div ref={panel} className="rounded-lg bg-danger/10">
+      <div className="px-3 pt-2.5 font-semibold text-danger">{t.problemAt(problem.stage)}</div>
+      <div className="space-y-2 px-3 pb-3 pt-1.5">
+        <pre className="whitespace-pre-wrap break-words font-mono text-xs">
+          <span className="font-semibold text-danger">{problem.kind}</span>
           {problem.message && `: ${problem.message}`}
         </pre>
-        {locations.length === 0 && <p className="text-meta text-muted-foreground">{t.noLocation}</p>}
+        {locations.length === 0 && <p className="text-xs text-ink-muted">{t.noLocation}</p>}
         <ol className="space-y-1.5">
           {locations.map((location, index) => (
             <Location key={index} location={location} failed={index === 0} />
@@ -47,16 +44,16 @@ function Location({ location, failed }: { location: ProblemLocation; failed: boo
   const selectVariable = useBoardStore((state) => state.selectVariable);
   const { variable } = location;
   return (
-    <li className={cn("rounded-sm border border-border bg-card px-2 py-1.5", !failed && "opacity-80")}>
+    <li className={cx("rounded-md bg-surface px-2.5 py-2 shadow-card", !failed && "opacity-80")}>
       <div className="flex items-center justify-between gap-2">
-        <span className="min-w-0 truncate font-mono text-meta" title={location.path}>
+        <span className="min-w-0 truncate font-mono text-xs" title={location.path}>
           {location.file}:{location.line}
         </span>
         <a
           href={vscodeUrl(location)}
-          className={cn(
-            "flex shrink-0 items-center gap-1 rounded-sm px-1 text-meta text-muted-foreground hover:bg-accent",
-            "hover:text-foreground",
+          className={cx(
+            "flex shrink-0 items-center gap-1 rounded-sm px-1.5 py-0.5 text-xs text-ink-muted hover:bg-tray",
+            "hover:text-ink",
           )}
           title={t.openInVsCode}
         >
@@ -65,7 +62,7 @@ function Location({ location, failed }: { location: ProblemLocation; failed: boo
         </a>
       </div>
       {location.function && (
-        <div className="mt-0.5 flex gap-1.5 text-meta text-muted-foreground">
+        <div className="mt-0.5 flex gap-1.5 text-xs text-ink-muted">
           {variable ? (
             <button
               type="button"
@@ -81,7 +78,7 @@ function Location({ location, failed }: { location: ProblemLocation; failed: boo
           {failed ? t.failedHere : t.calledHere}
         </div>
       )}
-      {location.code && <pre className="mt-1 overflow-x-auto font-mono text-meta">{location.code}</pre>}
+      {location.code && <pre className="mt-1 overflow-x-auto font-mono text-xs">{location.code}</pre>}
     </li>
   );
 }
@@ -94,17 +91,17 @@ function Traceback({ text }: { text: string }) {
       <button
         type="button"
         aria-expanded={open}
-        className="flex items-center gap-1 text-meta text-muted-foreground hover:text-foreground"
+        className="flex items-center gap-1 text-xs text-ink-muted hover:text-ink"
         onClick={() => setOpen(!open)}
       >
-        <ChevronRight className={cn("size-3 transition-transform", open && "rotate-90")} />
+        <ChevronRight className={cx("size-3 transition-transform", open && "rotate-90")} />
         {t.fullTraceback}
       </button>
       {open && (
         <pre
-          className={cn(
-            "mt-1 max-h-72 overflow-auto rounded-sm border border-border bg-card p-2",
-            "font-mono text-[10.5px] leading-snug",
+          className={cx(
+            "mt-1 max-h-72 overflow-auto rounded-md bg-surface p-2.5 shadow-card",
+            "font-mono text-[11px] leading-snug",
           )}
         >
           {text}

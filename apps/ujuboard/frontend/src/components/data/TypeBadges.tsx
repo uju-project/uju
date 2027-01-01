@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { cn } from "@uju/board-ui/cn";
+import { cx } from "@uju/board-ui";
 
 const TONES = {
   green: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300/75",
@@ -12,7 +12,7 @@ const DTYPE_TONES: Record<string, keyof typeof TONES> = { float: "green", int: "
 
 export function Badge({ tone, children }: { tone: keyof typeof TONES; children: ReactNode }) {
   return (
-    <span className={cn("shrink-0 rounded px-1.5 py-0.5 text-[11px] font-medium leading-tight", TONES[tone])}>
+    <span className={cx("shrink-0 rounded-sm px-1.5 py-0.5 text-xs font-medium leading-tight", TONES[tone])}>
       {children}
     </span>
   );

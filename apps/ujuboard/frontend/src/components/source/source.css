@@ -1,4 +1,4 @@
-/* 코드 탭입니다. HTML 은 highlight.ts 가 만듭니다. 색은 VS Code 의 Light+, Dark+ 테마와 같습니다. */
+/* 코드 탭입니다. HTML 은 highlight.ts 가 만듭니다. 색은 VS Code 의 Light+, Dark+ 테마와 같습니다. 바탕은 패널의 면입니다. */
 
 .source {
   --gutter: 3rem;
@@ -9,7 +9,9 @@
   --bracket0: #0431fa;
   --bracket1: #319331;
   --bracket2: #7b3814;
-  @apply font-mono text-[13px] leading-5;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.25rem;
   /* 이어진 기호를 한 글자로 합치지 않습니다. 합치면 != 가 ≠ 로 보입니다. */
   font-variant-ligatures: none;
 }
@@ -52,8 +54,8 @@
   width: var(--gutter);
   margin-left: calc(-1 * var(--gutter));
   padding-right: 1rem;
-  background: hsl(var(--background));
-  color: hsl(var(--muted-foreground) / 0.7);
+  background: var(--surface);
+  color: color-mix(in srgb, var(--ink-muted) 70%, transparent);
   text-align: right;
   text-indent: 0;
   user-select: none;
@@ -68,7 +70,7 @@
   bottom: 0;
   left: var(--gutter);
   width: calc(var(--indent) * 1ch);
-  background: repeating-linear-gradient(to right, hsl(var(--border)) 0 1px, transparent 1px 4ch);
+  background: repeating-linear-gradient(to right, var(--hairline) 0 1px, transparent 1px 4ch);
   pointer-events: none;
   content: "";
 }
@@ -141,7 +143,7 @@
 }
 
 .source [data-variable]:hover {
-  background: hsl(var(--accent));
+  background: var(--tray);
   text-decoration: underline;
   text-underline-offset: 2px;
 }

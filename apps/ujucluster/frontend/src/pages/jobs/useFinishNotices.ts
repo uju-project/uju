@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { useMessages } from "@uju/board-ui/i18n";
+import { useMessages } from "@uju/board-ui";
 import type { Job, JobState, Me } from "@/api/types";
 import { useToast } from "@/components/Toast";
 import { isEnded, isMine, jobTitle } from "@/lib/jobs";

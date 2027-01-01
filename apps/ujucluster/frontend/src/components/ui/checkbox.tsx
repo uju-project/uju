@@ -1,5 +1,5 @@
 import type { ComponentProps, ReactNode } from "react";
-import { cn } from "@uju/board-ui/cn";
+import { CHECKBOX, cx } from "@uju/board-ui";
 
 interface CheckboxProps extends Omit<ComponentProps<"input">, "type" | "onChange"> {
   label?: ReactNode;
@@ -12,10 +12,10 @@ interface CheckboxProps extends Omit<ComponentProps<"input">, "type" | "onChange
 
 export function Checkbox({ label, hint, partial = false, onChange, className, ...props }: CheckboxProps) {
   return (
-    <label className={cn("inline-flex cursor-pointer gap-2 text-ui", hint ? "items-start" : "items-center", className)}>
+    <label className={cx("inline-flex cursor-pointer gap-2 text-sm", hint ? "items-start" : "items-center", className)}>
       <input
         type="checkbox"
-        className={cn("h-4 w-4 shrink-0 accent-[hsl(var(--primary))]", hint && "mt-0.5")}
+        className={cx(CHECKBOX, hint && "mt-0.5")}
         ref={(input) => {
           if (input) input.indeterminate = partial;
         }}
@@ -25,7 +25,7 @@ export function Checkbox({ label, hint, partial = false, onChange, className, ..
       {(label || hint) && (
         <span className="flex min-w-0 flex-col">
           {label}
-          {hint && <span className="text-meta text-muted-foreground">{hint}</span>}
+          {hint && <span className="text-xs text-ink-muted">{hint}</span>}
         </span>
       )}
     </label>

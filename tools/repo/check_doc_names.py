@@ -25,8 +25,8 @@ from repofiles import ROOT, rule_documents, shown
 #: 규칙 문서(`repofiles.rule_documents`)와 함께 검사할 문서.
 DOCUMENTS = ("apps/*/README.md",)
 
-#: 마지막 부분이 이것이면 파일 이름입니다(`uju.toml`, `core.py`).
-FILE_SUFFIXES = frozenset({"html", "json", "jsonl", "log", "md", "parquet", "py", "toml", "ts", "tsx", "txt"})
+#: 마지막 부분이 이것이면 파일 이름입니다(`uju.toml`, `core.py`, `index.css`).
+FILE_SUFFIXES = frozenset({"css", "html", "json", "jsonl", "log", "md", "parquet", "py", "toml", "ts", "tsx", "txt"})
 
 #: 앞부분이 앱의 모듈 이름과 같지만 다른 것을 가리키는 표기.
 OTHER_NAMES = frozenset(

@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import ForceGraph2D, { type ForceGraphMethods } from "react-force-graph-2d";
-import { useMessages } from "@uju/board-ui/i18n";
-import { useResolvedTheme } from "@uju/board-ui/theme";
+import { useMessages, useResolvedTheme } from "@uju/board-ui";
 import type { Graph } from "@/api/types";
 import { useGraph } from "@/hooks/queries";
 import { APP } from "@/lib/messages";
@@ -10,11 +9,10 @@ import {
   type DrawnEdge,
   type DrawnNode,
   edgeColor,
-  edgeWidth,
   focusOn,
   PALETTES,
-  paintFocus,
   paintNode,
+  paintOverlay,
   paintPointerArea,
 } from "./paint";
 
@@ -29,7 +27,7 @@ export function GraphPanel() {
   const drawn = useMemo(() => (graph ? drawnGraph(graph) : null), [graph]);
   if (!drawn?.nodes.length) {
     return (
-      <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
+      <div className="flex h-full items-center justify-center text-sm text-ink-muted">
         {isLoading ? t.graphLoading : t.noGraph}
       </div>
     );
@@ -63,6 +61,9 @@ function GraphCanvas({ graph }: { graph: DrawnGraph }) {
   const selectVariable = useBoardStore((state) => state.selectVariable);
   const palette = PALETTES[useResolvedTheme()];
   const focus = useMemo(() => focusOn(graph.links, hovered ?? selected), [graph, hovered, selected]);
+  const hovering = hovered !== null;
+  // 이름은 간선이 많은 변수부터 적습니다.
+  const byDegree = useMemo(() => [...graph.nodes].sort((a, b) => b.degree - a.degree), [graph]);
 
   useEffect(() => {
     // 캔버스가 새 크기와 노드를 받은 뒤에 맞춥니다.
@@ -71,7 +72,7 @@ function GraphCanvas({ graph }: { graph: DrawnGraph }) {
   }, [graph, size]);
 
   return (
-    <div ref={container} className="h-full overflow-hidden bg-background">
+    <div ref={container} className="h-full overflow-hidden">
       <ForceGraph2D<DrawnNode, DrawnEdge>
         ref={canvas as never}
         {...size}
@@ -79,13 +80,11 @@ function GraphCanvas({ graph }: { graph: DrawnGraph }) {
         // 좌표가 정해져 있으므로 노드를 움직이는 계산을 하지 않습니다.
         cooldownTicks={0}
         nodeLabel={() => ""}
-        nodeCanvasObject={(node, context, zoom) => paintNode(context, zoom, node, focus, selected, palette)}
+        nodeCanvasObject={(node, context, zoom) => paintNode(context, zoom, node, hovering, palette)}
         nodePointerAreaPaint={(node, color, context, zoom) => paintPointerArea(context, zoom, node, color)}
-        linkColor={(edge) => edgeColor(edge as DrawnEdge, focus, palette)}
-        linkWidth={(edge) => edgeWidth(edge as DrawnEdge, focus)}
-        linkDirectionalArrowLength={2.4}
-        linkDirectionalArrowRelPos={1}
-        onRenderFramePost={(context, zoom) => focus && paintFocus(context, zoom, focus, selected, palette)}
+        linkColor={(edge) => edgeColor(edge as DrawnEdge, hovering, palette)}
+        linkWidth={0.6}
+        onRenderFramePost={(context, zoom) => paintOverlay(context, zoom, { focus, hovering, byDegree, palette })}
         onNodeHover={(node) => setHovered(node?.id ?? null)}
         onNodeClick={(node) => selectVariable(node.id)}
       />

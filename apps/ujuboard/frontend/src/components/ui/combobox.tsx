@@ -1,10 +1,8 @@
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
-import { ChevronDown } from "lucide-react";
-import { cn } from "@uju/board-ui/cn";
-import { useMessages } from "@uju/board-ui/i18n";
+import { Check, ChevronDown } from "lucide-react";
+import { CONTROL, cx, MENU, useMessages } from "@uju/board-ui";
 import { APP } from "@/lib/messages";
 import { searchItems } from "@/lib/search";
-import { fieldClass } from "./input";
 import { Highlighted, useOptions } from "./options";
 
 export interface ComboOption {
@@ -50,19 +48,21 @@ export function Combobox({
   }, [open]);
 
   return (
-    <div ref={ref} className={cn("relative", className)}>
+    <div ref={ref} className={cx("relative", className)}>
       <button
         ref={button}
         type="button"
         aria-expanded={open}
         title={selected?.value}
-        className={cn(fieldClass, "justify-between gap-1.5")}
+        className={cx(CONTROL, "w-full justify-between pr-2.5", open && "bg-pressed")}
         onClick={() => setOpen(!open)}
       >
-        <span className={cn("truncate", !selected && "text-muted-foreground")}>{selected?.name ?? placeholder}</span>
-        <span className="ml-auto flex shrink-0 items-center gap-1">
+        <span className={cx("min-w-0 flex-1 truncate text-left", !selected && "text-ink-muted")}>
+          {selected?.name ?? placeholder}
+        </span>
+        <span className="flex shrink-0 items-center gap-1">
           {selected?.badges}
-          <ChevronDown className="size-4 opacity-60" />
+          <ChevronDown className="size-3.5 text-ink-muted" />
         </span>
       </button>
       {open && (
@@ -101,24 +101,21 @@ function OptionList({
     onClose,
   });
   return (
-    <div className="absolute z-50 mt-1 w-full overflow-hidden rounded-lg bg-popover shadow-float">
+    <div className={cx(MENU, "absolute top-full mt-1.5 w-full")}>
       <input
         autoFocus
         value={query}
         placeholder={t.search}
         aria-label={t.search}
-        className={cn(
-          "h-8 w-full border-b border-border bg-transparent px-2.5 text-ui outline-none",
-          "placeholder:text-muted-foreground",
-        )}
+        className="mb-1 h-8 w-full rounded-md bg-tray px-2.5 text-sm outline-none placeholder:text-ink-muted"
         onChange={(event) => {
           setQuery(event.target.value);
           setActive(0);
         }}
         onKeyDown={onKeyDown}
       />
-      <div role="listbox" className="max-h-[28rem] overflow-y-auto p-1">
-        {hits.length === 0 && <div className="px-2 py-3 text-center text-muted-foreground">{t.noResults}</div>}
+      <div role="listbox" className="max-h-[28rem] overflow-y-auto">
+        {hits.length === 0 && <div className="px-2.5 py-1.5 text-ink-muted">{t.noResults}</div>}
         {hits.map(({ item, name }, index) => (
           <div
             key={item.value}
@@ -126,10 +123,10 @@ function OptionList({
             role="option"
             aria-selected={item.value === value}
             title={item.value}
-            className={cn(
-              "flex cursor-pointer items-center gap-1.5 rounded-md px-2 py-1.5",
-              index === active && "bg-accent",
-              item.value === value && "font-semibold text-primary",
+            className={cx(
+              "flex cursor-pointer items-center gap-1.5 rounded-md px-2.5 py-1.5",
+              index === active && "bg-tray",
+              item.value === value ? "font-medium text-ink" : "text-ink-secondary",
             )}
             onMouseEnter={() => setActive(index)}
             onClick={() => onChoose(item.value)}
@@ -138,6 +135,7 @@ function OptionList({
               <Highlighted text={item.name} positions={name} />
             </span>
             {item.badges}
+            {item.value === value && <Check className="size-3.5 shrink-0 text-primary" />}
           </div>
         ))}
       </div>

@@ -9,6 +9,7 @@ const ko = {
   search: "검색…",
   results: "검색 결과",
   noResults: "결과 없음",
+  cancel: "취소",
   requestFailed: (status: number) => `요청 실패 (${status})`,
 
   // 사이드바와 상단 막대
@@ -25,12 +26,8 @@ const ko = {
   searchHint: "변수 이름이나 설명으로 검색 (/ 또는 Alt+S)",
 
   // 설정
-  general: "일반",
-  about: "정보",
-  account: "계정",
   unknown: "알 수 없음",
   version: "ujuboard 버전",
-  address: "주소",
   codeWrap: "코드 자동 줄바꿈",
   codeWrapHint: "코드 탭의 긴 줄을 탭의 폭에 맞춰 줄바꿈합니다. Alt+Z 로도 바꿉니다.",
 
@@ -50,6 +47,7 @@ const ko = {
   graph: "그래프",
   code: "코드",
   table: "표",
+  centerViews: "가운데 패널의 보기",
   graphLoading: "그래프 불러오는 중…",
   noGraph: "변수 사이에 의존 관계가 없어 그릴 것이 없습니다.",
   pickVariableForCode: "변수를 고르면 코드가 보입니다.",
@@ -114,6 +112,7 @@ const en: typeof ko = {
   search: "Search…",
   results: "Search results",
   noResults: "No results",
+  cancel: "Cancel",
   requestFailed: (status) => `Request failed (${status})`,
 
   leftSidebar: "Left sidebar",
@@ -128,12 +127,8 @@ const en: typeof ko = {
   searchVariables: "Search variables",
   searchHint: "Search variables by name or description (/ or Alt+S)",
 
-  general: "General",
-  about: "About",
-  account: "Account",
   unknown: "Unknown",
   version: "ujuboard version",
-  address: "Address",
   codeWrap: "Word wrap in code",
   codeWrapHint: "Wraps long lines on the Code tab at the tab width. Alt+Z also toggles it.",
 
@@ -156,6 +151,7 @@ const en: typeof ko = {
   graph: "Graph",
   code: "Code",
   table: "Table",
+  centerViews: "Center panel views",
   graphLoading: "Loading graph…",
   noGraph: "The variables have no dependencies to draw.",
   pickVariableForCode: "Select a variable to see its code.",

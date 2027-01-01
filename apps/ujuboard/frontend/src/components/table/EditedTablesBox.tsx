@@ -1,12 +1,9 @@
 import type { ReactNode } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { AlertTriangle, Check, Copy, FolderOpen, Loader2, Upload, X } from "lucide-react";
-import { cn } from "@uju/board-ui/cn";
-import { useMessages } from "@uju/board-ui/i18n";
+import { Button, IconButton, useMessages } from "@uju/board-ui";
 import { api } from "@/api/client";
 import type { TableEntry, TableList } from "@/api/types";
-import { Button } from "@/components/ui/button";
-import { IconButton } from "@/components/ui/icon-button";
 import { useLastTableChange } from "@/hooks/queries";
 import { useCopy } from "@/hooks/useCopy";
 import { TABLE } from "./messages";
@@ -25,12 +22,9 @@ export function EditedTablesBox({ list, onClose }: { list: TableList; onClose: (
   return (
     <section
       aria-label={t.editsFolder}
-      className={cn(
-        "mx-2 mb-1.5 max-h-[60%] shrink-0 divide-y divide-border overflow-y-auto rounded-sm border border-border",
-        "bg-background text-meta",
-      )}
+      className="mx-2 mb-2 max-h-[60%] shrink-0 divide-y overflow-y-auto rounded-lg bg-surface text-xs shadow-card"
     >
-      <div className="flex h-6 items-center pl-2">
+      <div className="flex h-9 items-center pl-3 pr-0.5">
         <span className="panel-title">{t.editsFolder}</span>
         <IconButton label={t.close} className="ml-auto" onClick={onClose}>
           <X />
@@ -38,19 +32,17 @@ export function EditedTablesBox({ list, onClose }: { list: TableList; onClose: (
       </div>
       <Part>
         <p className="select-all break-all font-mono">{list.edits_folder}</p>
-        <div className="flex gap-1">
+        <div className="flex flex-wrap gap-2">
           {list.can_open_folder && (
-            <Button variant="outline" size="xs" disabled={openFolder.isPending} onClick={() => openFolder.mutate()}>
-              <FolderOpen className="size-3" />
+            <Button icon={<FolderOpen />} disabled={openFolder.isPending} onClick={() => openFolder.mutate()}>
               {t.openFolder}
             </Button>
           )}
-          <Button variant="outline" size="xs" onClick={copy}>
-            {copied === "success" ? <Check className="size-3" /> : <Copy className="size-3" />}
+          <Button icon={copied === "success" ? <Check /> : <Copy />} onClick={copy}>
             {copied === "success" ? t.copied : copied === "error" ? t.copyFailed : t.copyPath}
           </Button>
         </div>
-        {!list.can_open_folder && <p className="text-muted-foreground">{t.folderOnServer}</p>}
+        {!list.can_open_folder && <p className="text-ink-muted">{t.folderOnServer}</p>}
         {openFolder.error && <Failure message={openFolder.error.message} />}
       </Part>
       {edited.map((entry) => (
@@ -58,7 +50,7 @@ export function EditedTablesBox({ list, onClose }: { list: TableList; onClose: (
       ))}
       {edited.length === 0 && <Part>{t.noEditedTables}</Part>}
       <Part>
-        <span className="text-muted-foreground" title={list.backups}>
+        <span className="text-ink-muted" title={list.backups}>
           {t.backupsNote}
         </span>
       </Part>
@@ -83,20 +75,18 @@ function EditedTable({ entry }: { entry: TableEntry }) {
         )}
         {entry.unsaved && <span className="shrink-0">● {t.unsaved}</span>}
       </div>
-      <p className="break-all text-muted-foreground">
+      <p className="break-all text-ink-muted">
         {t.original}: <span className="font-mono">{entry.source ?? t.none}</span>
       </p>
       <Button
-        variant="outline"
-        size="xs"
+        icon={isPending ? <Loader2 className="animate-spin" /> : <Upload />}
         title={t.applyHint}
         disabled={refusal !== null || isPending}
         onClick={() => apply(entry)}
       >
-        {isPending ? <Loader2 className="size-3 animate-spin" /> : <Upload className="size-3" />}
         {t.apply}
       </Button>
-      {refusal && <p className="text-muted-foreground">{refusal}</p>}
+      {refusal && <p className="text-ink-muted">{refusal}</p>}
       {error && <Failure message={error.message} />}
     </Part>
   );
@@ -104,12 +94,12 @@ function EditedTable({ entry }: { entry: TableEntry }) {
 
 function Failure({ message }: { message: string }) {
   return (
-    <p role="alert" className="text-destructive">
+    <p role="alert" className="text-danger">
       {message}
     </p>
   );
 }
 
 function Part({ children }: { children: ReactNode }) {
-  return <div className="space-y-1 px-2 py-1.5 leading-4">{children}</div>;
+  return <div className="space-y-1.5 px-3 py-2.5 leading-4">{children}</div>;
 }

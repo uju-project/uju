@@ -1,6 +1,5 @@
 import { X } from "lucide-react";
-import { cn } from "@uju/board-ui/cn";
-import { useMessages } from "@uju/board-ui/i18n";
+import { useMessages } from "@uju/board-ui";
 import { Combobox } from "@/components/ui/combobox";
 import { useVariables } from "@/hooks/queries";
 import { RUN } from "./messages";
@@ -20,18 +19,12 @@ export function ComputeVarsPicker({ names, onChange }: { names: string[]; onChan
       {names.length > 0 && (
         <ul className="flex flex-wrap gap-1">
           {names.map((name) => (
-            <li
-              key={name}
-              className={cn(
-                "flex max-w-full items-center gap-0.5 rounded-sm border border-input bg-secondary py-0.5 pl-1.5",
-                "pr-0.5 font-mono text-meta",
-              )}
-            >
+            <li key={name} className="flex h-6 max-w-full items-center gap-0.5 rounded-sm bg-tray pl-2 pr-0.5 text-xs">
               <span className="truncate">{name}</span>
               <button
                 type="button"
                 aria-label={t.remove(name)}
-                className="rounded-sm p-0.5 text-muted-foreground hover:bg-accent hover:text-foreground"
+                className="rounded-sm p-1 text-ink-muted hover:bg-tray hover:text-ink"
                 onClick={() => onChange(names.filter((other) => other !== name))}
               >
                 <X className="size-3" />
@@ -46,7 +39,7 @@ export function ComputeVarsPicker({ names, onChange }: { names: string[]; onChan
         placeholder={t.addVariable}
         onChange={(name) => onChange([...names, name])}
       />
-      {names.length === 0 && <p className="text-meta text-muted-foreground">{t.pickComputeVars}</p>}
+      {names.length === 0 && <p className="text-xs text-ink-muted">{t.pickComputeVars}</p>}
     </div>
   );
 }

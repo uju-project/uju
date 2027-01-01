@@ -2,7 +2,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { isNarrow } from "@/lib/narrow";
+import { isNarrow } from "@uju/board-ui";
 import { READONLY } from "@/lib/readonly";
 import { useBoardStore } from "./useBoardStore";
 
