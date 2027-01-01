@@ -42,6 +42,7 @@ uv build --package uju --wheel --out-dir dist            # dist/ 의 wheel 을 �
 ```powershell
 uv run python tools/repo/suggest_bump.py --package NAME
 uv version --package NAME --bump <요소>
+# apps/NAME/CHANGELOG.md 맨 위에 `## X.Y.Z` 절을 씁니다(아래 「소개 글」)
 git commit -am "build(NAME): X.Y.Z 릴리스"               # 제목은 이대로. 본문에 올린 이유
 uv run python tools/repo/build_frontend.py --no-zip    # ujuboard, ujucluster 만
 uv build --package NAME --wheel                        # dist/ 의 파일 목록을 확인합니다
@@ -53,7 +54,19 @@ git fetch origin --prune --prune-tags --force          # Actions 가 끝난 뒤.
 - **wheel 은 Actions 의 「Release」 워크플로가 빌드해 PyPI 에 올립니다.** 릴리스 커밋이 `main` 에 올라간 뒤 사람이 Actions 화면에서
   배포물을 골라 실행합니다. 워크플로는 `main` 에서만 실행되고 그 버전의 릴리스 태그를 빌드합니다. 손으로 빌드한 wheel 은 올리지
   않습니다.
+- 게시가 끝나면 같은 워크플로가 그 태그의 GitHub Release 를 만듭니다. 게시는 됐는데 Release 만 실패했으면 Actions 화면에서 실패한
+  작업만 다시 실행합니다. 처음부터 다시 실행하면 PyPI 가 같은 번호를 거절합니다.
 - **`uju` 를 올리면 `ujuboard` 와 `ujucluster` 의 하한 `uju>=X.Y.Z` 를 확인합니다.** 두 앱이 새 uju 의 API 를 쓰는데 하한이 낮으면, 그 앱만 올린 환경에서 앱이 시작하지 못합니다. `suggest_bump.py` 가 두 앱의 제안에 고칠 하한을 적습니다. 하한은 그 앱의 릴리스 커밋에서 함께 올립니다.
+
+## 소개 글
+
+GitHub Release 의 본문은 릴리스 태그에 있는 `apps/NAME/CHANGELOG.md` 의 `## X.Y.Z` 절입니다. 그래서 릴리스 커밋에 함께 넣습니다.
+절이 없으면 테스트와 「Release」 워크플로가 실패합니다.
+
+- 그 배포물을 쓰는 사람이 읽는 글이므로 영어로, 쓰는 사람이 알아챌 변화만 적습니다. 커밋 목록을 옮기지 않습니다.
+- 사용법이나 파일 형식이 바뀌면 무엇을 어떻게 고쳐야 하는지 적습니다.
+- 링크는 전체 주소로 적습니다. GitHub Release 에서는 저장소의 상대 경로가 열리지 않습니다.
+- 문단 하나는 한 줄로 씁니다. GitHub Release 는 문단 안의 줄바꿈을 그대로 줄바꿈으로 보여 줍니다.
 
 ## 릴리스 태그
 
