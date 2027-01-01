@@ -1,7 +1,13 @@
 import { useSyncExternalStore } from "react";
 
-/** 좁은 화면(휴대폰)의 기준입니다. 사이드바가 서랍으로 바뀌는 폭이고 Tailwind 의 `md` 아래와 같습니다. */
-export const NARROW_QUERY = "(max-width: 767.98px)";
+/**
+ * 좁은 화면(휴대폰)의 기준입니다. 사이드바가 서랍으로 바뀌는 폭입니다.
+ *
+ * Tailwind 의 `max-md:` 와 `md:` 가 쓰는 조건을 그대로 적습니다. 단위가 rem 이라 브라우저의 기본 글자 크기를 바꾼
+ * 사용자에게도 CSS 와 같은 폭에서 바뀝니다.
+ */
+export const NARROW_QUERY = "(width < 48rem)";
+export const WIDE_QUERY = "(width >= 48rem)";
 
 /** 지금 창이 좁은 화면인지 반환합니다. */
 export function isNarrow(): boolean {

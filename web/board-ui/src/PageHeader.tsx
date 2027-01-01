@@ -2,13 +2,11 @@ import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 import clsx from "clsx";
 import { useMessages } from "./lib/i18n";
+import { WIDE_QUERY } from "./lib/narrow";
 
 const ko = { refreshing: "갱신 중" };
 const en: typeof ko = { refreshing: "Refreshing" };
 const MESSAGES = { ko, en };
-
-/** 컨트롤 줄까지 붙는 화면 폭입니다(Tailwind `md`). */
-const STICKY_CONTROLS_QUERY = "(min-width: 768px)";
 
 /** 본문의 가로 폭과 양옆 여백입니다. 화면 머리와 본문이 같은 값을 써서 왼쪽 끝이 한 줄로 맞습니다. */
 const FRAME = "mx-auto max-w-[1600px] px-6";
@@ -44,7 +42,7 @@ export function PageHeader({
     const titleBar = titleRef.current;
     if (!titleBar) return;
     const style = document.documentElement.style;
-    const wide = window.matchMedia(STICKY_CONTROLS_QUERY);
+    const wide = window.matchMedia(WIDE_QUERY);
 
     const updateHeight = () => {
       const titleHeight = titleBar.offsetHeight;

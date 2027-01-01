@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import clsx from "clsx";
 import { Menu } from "lucide-react";
 import { useMessages } from "../lib/i18n";
+import { WIDE_QUERY } from "../lib/narrow";
 import { useStoredCollapsed } from "../lib/stored";
 import { AppSidebar } from "./AppSidebar";
 
@@ -61,8 +62,14 @@ export function AppShell({
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   const focusMain = useCallback(() => {
-    // 새 화면이 그려진 다음에 옮깁니다.
-    requestAnimationFrame(() => document.getElementById(MAIN_ID)?.focus({ preventScroll: true }));
+    const pressed = document.activeElement;
+    // 새 화면이 그려진 다음에 옮깁니다. 새 화면이 제 입력 칸으로 포커스를 가져갔으면 그대로 둡니다.
+    requestAnimationFrame(() => {
+      const focused = document.activeElement;
+      if (focused === pressed || focused === document.body) {
+        document.getElementById(MAIN_ID)?.focus({ preventScroll: true });
+      }
+    });
   }, []);
   // 겹쳐 연 사이드바를 닫으면 포커스를 메뉴 버튼으로 돌려줍니다. 닫힌 사이드바는 포커스를 받지 못합니다.
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -73,7 +80,7 @@ export function AppShell({
   }, [menuOpen]);
   // 넓은 화면으로 바뀌면 겹쳐 연 상태를 지웁니다.
   useEffect(() => {
-    const wide = window.matchMedia("(min-width: 768px)");
+    const wide = window.matchMedia(WIDE_QUERY);
     wide.addEventListener("change", closeMenu);
     return () => wide.removeEventListener("change", closeMenu);
   }, [closeMenu]);

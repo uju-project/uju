@@ -97,6 +97,8 @@ function useTableShortcuts(name: string, save: () => void) {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
+      // 되묻는 창이 떠 있는 동안에는 그 뒤의 표를 바꾸지 않습니다.
+      if (document.querySelector("dialog[open]")) return;
       const key = event.key.toLowerCase();
       if (key === "s") save();
       else if (isTextInput(event.target)) return;

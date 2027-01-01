@@ -105,6 +105,8 @@ function AdminControls({ node }: { node: ClusterNode }) {
         value={node.admin_state}
         options={states}
         disabled={change.isPending}
+        // 화살표 키로 지나가기만 해도 노드의 상태가 바뀌지 않게 합니다.
+        manual
         onChange={change.mutate}
       />
     </div>

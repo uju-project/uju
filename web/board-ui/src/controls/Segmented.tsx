@@ -17,6 +17,8 @@ export interface SegmentedOption<T extends string> {
  *
  * 라디오 그룹의 키보드 관례를 따릅니다. Tab 은 그룹에 한 번만 멈추고, 화살표 키가 선택을 옮기며 포커스도 따라갑니다.
  * `label` 은 컨트롤 앞에 적는 이름이고, 이름을 적지 않는 곳은 `ariaLabel` 을 줍니다.
+ *
+ * `manual` 이면 화살표 키는 포커스만 옮기고, Enter 나 Space 로 고릅니다. 고르는 즉시 서버의 상태를 바꾸는 곳에 씁니다.
  */
 export function Segmented<T extends string>({
   options,
@@ -25,6 +27,7 @@ export function Segmented<T extends string>({
   label,
   ariaLabel,
   disabled = false,
+  manual = false,
   title,
 }: {
   options: readonly SegmentedOption<T>[];
@@ -33,6 +36,7 @@ export function Segmented<T extends string>({
   label?: string;
   ariaLabel?: string;
   disabled?: boolean;
+  manual?: boolean;
   title?: string;
 }) {
   const group = useRef<HTMLDivElement>(null);
@@ -42,8 +46,15 @@ export function Segmented<T extends string>({
     const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
     if (!step) return;
     event.preventDefault();
-    const index = options.findIndex((option) => option.value === value);
-    onChange(options[(index + step + options.length) % options.length].value);
+    const buttons = [...(group.current?.querySelectorAll<HTMLElement>('[role="radio"]') ?? [])];
+    const focused = buttons.indexOf(document.activeElement as HTMLElement);
+    const index = focused >= 0 ? focused : options.findIndex((option) => option.value === value);
+    const next = (index + step + options.length) % options.length;
+    if (manual) {
+      buttons[next]?.focus();
+      return;
+    }
+    onChange(options[next].value);
     // 다시 그린 뒤에 새로 고른 칸으로 포커스를 옮깁니다.
     requestAnimationFrame(() => group.current?.querySelector<HTMLElement>('[aria-checked="true"]')?.focus());
   }
