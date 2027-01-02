@@ -49,6 +49,27 @@
 [data-md-color-scheme="default"] .home-board .only-dark,
 [data-md-color-scheme="slate"] .home-board .only-light { display: none; }
 
+.home-speed { margin: 0 0 3.2rem; }
+.md-typeset .home-speed h2 { margin: 0 0 0.4rem; font-weight: 700; text-wrap: balance; word-break: keep-all; }
+.md-typeset .home-speed dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.7rem 1rem;
+  align-items: center;
+  margin: 1.2rem 0;
+}
+.md-typeset .home-speed :is(dt, dd) { margin: 0; }
+.home-speed .bar { display: flex; align-items: center; gap: 0.6rem; white-space: nowrap; font-weight: 700; }
+.home-speed .bar::before {
+  content: "";
+  flex: 0 0 calc((100% - 5rem) * var(--share));
+  height: 1.5rem;
+  border-radius: 4px;
+  background: var(--md-default-fg-color--lighter);
+}
+.home-speed .bar.uju { color: var(--md-typeset-a-color); }
+.home-speed .bar.uju::before { background: var(--md-primary-fg-color); }
+
 .md-typeset .home-why dl {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);

@@ -12,7 +12,7 @@ hide:
 
 uju is a framework for actuarial projection models. You describe each variable once, as a property
 or as a method of time. uju reads the source, works out which variables an output needs and in what
-order, and compiles those definitions to native code.
+order, and compiles those definitions to native code in seconds.
 
 [Get started](quickstart.md){ .md-button .md-button--primary }
 [Install](install.md){ .md-button }
@@ -39,6 +39,21 @@ class Model(Uju):
 ```
 
 </div>
+</div>
+
+<div class="home-speed" markdown>
+
+## 20 times faster than the same model in plain Python
+
+A Korean whole life product: 10,000 policies, projected by month to age 115.
+
+<dl>
+<dt>Python</dt><dd><span class="bar" style="--share: 1">97 s</span></dd>
+<dt>uju</dt><dd><span class="bar uju" style="--share: 0.052">5 s</span></dd>
+</dl>
+
+The definitions are the same, and so are the results. [How it was measured](why-uju.md#how-the-speed-was-measured)
+
 </div>
 
 <figure class="home-board" markdown>
@@ -104,6 +119,7 @@ The [quickstart](quickstart.md) explains each step.
 | If you want to | Read |
 | --- | --- |
 | run a model in a minute | [Quickstart](quickstart.md) |
+| see what uju gives you | [Why uju](why-uju.md) |
 | write your own model | [Writing a model](guide/model.md), [Tables and inputs](guide/inputs.md) |
 | know what a definition can call | [Functions](reference/functions.md), [Model grammar](reference/grammar.md) |
 | understand what uju does with the class | [How uju works](how-it-works.md), [Why it is fast](performance.md) |
