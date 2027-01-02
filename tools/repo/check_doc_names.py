@@ -23,7 +23,7 @@ from pathlib import Path
 from repofiles import ROOT, rule_documents, shown
 
 #: 규칙 문서(`repofiles.rule_documents`)와 함께 검사할 문서.
-DOCUMENTS = ("apps/*/README.md",)
+DOCUMENTS = ("apps/*/PYPI.md", "apps/*/README.md")
 
 #: 마지막 부분이 이것이면 파일 이름입니다(`uju.toml`, `core.py`, `index.css`).
 FILE_SUFFIXES = frozenset({"css", "html", "json", "jsonl", "log", "md", "parquet", "py", "toml", "ts", "tsx", "txt"})

@@ -2,7 +2,7 @@
 name = "ujucluster"
 version = "0.2.0"
 description = "A job scheduler that spreads uju model runs across Windows compute nodes."
-readme = "README.md"
+readme = "PYPI.md"
 license = "Apache-2.0 AND MIT AND ISC AND OFL-1.1"
 license-files = ["LICENSE", "src/ujucluster/static/THIRD-PARTY-LICENSES.txt"]
 requires-python = ">=3.12"
