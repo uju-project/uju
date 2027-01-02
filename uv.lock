@@ -907,7 +907,7 @@ wheels = [
 
 [[package]]
 name = "uju"
-version = "0.41.0"
+version = "0.42.0"
 source = { editable = "apps/uju" }
 dependencies = [
     { name = "numpy" },
