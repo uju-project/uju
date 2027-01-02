@@ -84,6 +84,11 @@ class Val:
     def known(self) -> bool:
         return self.const is not UNKNOWN
 
+    @property
+    def fixed(self) -> bool:
+        """배열의 길이를 컴파일할 때 아는지입니다."""
+        return True
+
 
 def letter(kind: str) -> str:
     """런타임의 타입과 함수 이름에 붙는 글자입니다. 실수는 `f` 이고 나머지 스칼라는 `i` 입니다."""

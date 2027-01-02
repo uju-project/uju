@@ -6,6 +6,7 @@
   코드입니다(:mod:`uju.compiler.prep.literals`).
 - **정의의 목록(`uju_defs`).** `K_<이름>` 이 정의의 번호입니다. 프로퍼티가 앞에 있고 시간 메서드가 뒤에 있습니다.
   호스트가 읽는 입력의 번호는 `IN_<정의>_<위치>` 입니다.
+- **함수.** 정의가 부르는 함수입니다(:mod:`uju.compiler.prep.functions`).
 - **정의.** 정의마다 `q_<이름>` 함수 하나입니다(:mod:`uju.compiler.prep.emitter`).
 
 값을 읽을 때 계산하는 일과 호스트가 부르는 함수는 런타임(`runtime/uju_prep_defs.h`)에 있습니다.
@@ -14,16 +15,19 @@
 from __future__ import annotations
 
 import dataclasses
+import functools
 from collections.abc import Iterable
 from typing import NamedTuple
 
 from ...graphs import dependencies_first
 from ...ir import nodes as ir
 from ...ir.infer import TypeInference
+from ..emit.functions import CompiledFunctions, in_order
 from ..emit.values import T
 from ..layout import ValueShape, value_shape
 from ..plan import Plan
 from .emitter import PrepEmitter
+from .functions import PrepFunction
 from .layout import RUN_SCALARS, PrepEntry, PrepLayout
 from .literals import caseless_table, literal_table
 
@@ -64,6 +68,8 @@ class PrepProgram:
         self._returns = plan.view.returns
         self._time_methods = {name for name, definition in self.definitions.items() if definition.is_time_method}
         self._strings = dict(strings)
+        #: 정의가 부르는 함수입니다.
+        self.functions = CompiledFunctions(functools.partial(PrepFunction, self))
         self._compiled: dict[str, _Compiled] = {}
         with ir.remembered_children():
             interpreted = self._compile()
@@ -160,4 +166,6 @@ class PrepProgram:
             '#include "uju_prep_defs.h"',
             "",
         ]
-        return "\n".join([*head, *(self._compiled[entry.name].source for entry in entries)])
+        compiled = [self._compiled[entry.name] for entry in entries]
+        called = in_order(function for found in compiled for function in found.emitter.called.values())
+        return "\n".join([*head, *(found.source for found in (*called, *compiled))])

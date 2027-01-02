@@ -30,6 +30,7 @@ from uju import (
     Uju,
     at,
     exact_int,
+    finance,
     lane_at,
     lane_put,
     num_to_text,
@@ -983,6 +984,271 @@ def test_the_table_structure_matches_the_runtime() -> None:
 def test_caseless_ranges_hold_hangul() -> None:
     assert any(lo <= ord("한") <= hi for lo, hi in caseless_ranges())
     assert not any(lo <= ord("é") <= hi for lo, hi in caseless_ranges())
+
+
+# =============================================================================
+# 정의가 부르는 함수
+# =============================================================================
+def discounted(amount, rate, months=12):
+    return amount * (1.0 + rate) ** (-months / 12)
+
+
+def doubled(x):
+    return x * 2
+
+
+def quotient(x, y):
+    return x // y
+
+
+def whole_or_half(n):
+    if n > 3:
+        return n
+    return 0.5
+
+
+def repeated(x, n):
+    total = 0.0
+    for i in range(n):
+        total += discounted(x, 0.01 * i) / quotient(7, i + 1)
+    return total
+
+
+def set_when_large(n):
+    if n > 2:
+        x = 1.0
+    return x
+
+
+def last_of(n):
+    for i in range(n):
+        last = i * 1.5
+    return last
+
+
+def halved_until(x, low):
+    n = 0
+    while x > low:
+        x = x // 2
+        n += 1
+    return n
+
+
+def code_of(kind, n):
+    return text_left(kind, 1) + num_to_text(n, 0)
+
+
+def rate_of(kind):
+    if kind == "A12":
+        return 0.02
+    return 0.03 if text_length(kind) > 2 else 0.04
+
+
+def dot(x, y):
+    total = 0.0
+    for i in range(len(x)):
+        total += x[i] * y[i]
+    return total
+
+
+def element(x, i):
+    return x[i]
+
+
+def smoothed_last(x, n):
+    y = np.zeros(n)
+    y[0] = x[0]
+    for i in range(1, n):
+        y[i] = 0.5 * y[i - 1] + 0.5 * x[i]
+    return y[n - 1]
+
+
+def sum_of_zeros(n):
+    y = np.zeros(n)
+    total = 1.0
+    for i in range(n):
+        total += y[i]
+    return total + len(y)
+
+
+def changed_through_a_name(x):
+    y = x
+    y[0] = 5.0
+    return y[0]
+
+
+def limited(x):
+    if x > 3:
+        raise RuntimeError("the value is too large")
+    return x * 2.0
+
+
+def both_large(x, y):
+    return x > 1 and y > 1
+
+
+def weights(n):
+    return np.arange(n) + 1.0
+
+
+def large_array(n):
+    x = np.zeros(40_000)
+    x[n] = 1.0
+    return x[n]
+
+
+def half_of_the_space(n):
+    x = np.zeros(20_000)
+    x[n] = 1.0
+    return x[n]
+
+
+def more_than_the_space(n):
+    return half_of_the_space(n) + half_of_the_space(n + 1)
+
+
+class Calls(Uju):
+    """`def` 로 쓴 함수를 부르는 정의입니다."""
+
+    amount = policy_field(float, default=0)
+
+    @property
+    def curve(self) -> Annotated[Array[np.float64], Shape(4)]:
+        x = return_value()
+        for i in range(4):
+            x[i] = discounted(i + 0.5, 0.1 * i)
+        return x
+
+    @property
+    def label(self) -> str:
+        return num_to_text(limited(1.5), 1)
+
+    def same_types(self, t: int) -> float:
+        return discounted(self.amount, 0.03) + discounted(100.0, self.amount, 6) + discounted(t, 0.01, t)
+
+    def integers(self, t: int) -> int:
+        return doubled(t) + quotient(t - 5, 3) + halved_until(t * 100, 3)
+
+    def too_large_for_an_integer(self, t: int) -> float:
+        return doubled(2**62 + t - 1) * 1.0
+
+    def an_integer_kept_in_a_float(self, t: int) -> float:
+        return doubled(whole_or_half(t)) + quotient(whole_or_half(t), 2) + doubled(self.amount)
+
+    def a_function_in_a_function(self, t: int) -> float:
+        return repeated(self.amount, t)
+
+    def a_name_that_may_not_be_set(self, t: int) -> float:
+        return set_when_large(t)
+
+    def a_loop_that_may_not_run(self, t: int) -> float:
+        return last_of(t)
+
+    def the_first_failure_is_raised(self, t: int) -> float:
+        try:
+            return element(self.curve, t) + limited(t) + int(element(self.curve, 0) / self.amount)
+        except (IndexError, ValueError):
+            return -1.0
+
+    def values_before_a_failure_remain(self, t: int) -> float:
+        total = 0.0
+        try:
+            for i in range(9):
+                total += element(self.curve, t % 3 + i)
+        except IndexError:
+            total += 100.0
+        return total
+
+    def text(self, t: int) -> str:
+        return code_of("ABC", t)
+
+    def text_arguments(self, t: int) -> float:
+        return rate_of(code_of("ABC", t)) + rate_of("A") + rate_of(self.label)
+
+    def arrays(self, t: int) -> float:
+        return dot(self.curve, self.curve) * t + smoothed_last(self.curve, 4)
+
+    def an_array_being_filled(self, t: int) -> float:
+        x = np.zeros(4)
+        for i in range(4):
+            x[i] = dot(x, self.curve) + t
+        return x[3]
+
+    def an_array_never_filled(self, t: int) -> float:
+        x = np.zeros(4)
+        return dot(x, self.curve) + t
+
+    def an_empty_array(self, t: int) -> float:
+        x = np.zeros(0)
+        return sum_of_zeros(0) + sum_of_zeros(2) + len(x) + t
+
+    def a_bool(self, t: int) -> bool:
+        return both_large(t, self.amount)
+
+    def called_when_chosen(self, t: int) -> float:
+        return limited(t) if t < 3 else quotient(7, t - 4) * 1.0
+
+    def a_library_function(self, t: int) -> float:
+        return finance.discount_factor(0.01 * t, t * 1.0)
+
+    # 해석기가 계산하는 정의입니다.
+
+    def a_negative_length(self, t: int) -> float:
+        return sum_of_zeros(-1) + t
+
+    def an_array_returned(self, t: int) -> float:
+        return weights(4)[t % 4]
+
+    def a_large_array(self, t: int) -> float:
+        return large_array(t)
+
+    def large_arrays_together(self, t: int) -> float:
+        return more_than_the_space(t)
+
+
+def test_functions_match_the_interpreter(build_dir: Path, tmp_path: Path) -> None:
+    amounts = [0, 3, 2.5, -1.0, -3.5, 1e300]
+
+    def maker(k: int) -> Callable[[], Any]:
+        def make() -> Any:
+            model = Calls(projection_months=12, valuation_year=2025, valuation_month=12)
+            path = tmp_path / f"C{k}.parquet"
+            pd.DataFrame([{"AMOUNT": amounts[k]}]).to_parquet(path, index=False)
+            model._set_policy_filepath(path)
+            return model
+
+        return make
+
+    lines, hits = prep_differences(Calls, [maker(k) for k in range(len(amounts))], range(-1, 13), build_dir)
+    assert not lines, "\n".join(lines[:30])
+    interpreted = prep_runner(Calls, build_dir).layout.interpreted
+    assert interpreted.keys() == {
+        "a_negative_length",
+        "an_array_returned",
+        "a_large_array",
+        "large_arrays_together",
+    }
+    assert hits > 800
+
+
+def test_a_function_cannot_change_the_array_it_receives(build_dir: Path) -> None:
+    """해석기는 함수에 배열을 읽을 수만 있게 넘깁니다. C 가 부른 쪽의 배열을 바꾸면 안 됩니다."""
+
+    class Changes(Uju):
+        @property
+        def curve(self) -> Annotated[Array[np.float64], Shape(4)]:
+            return return_value()
+
+        def changed(self, t: int) -> float:
+            return changed_through_a_name(self.curve) + t
+
+        def unchanged(self, t: int) -> float:
+            return self.curve[0] + t
+
+    lines, hits = prep_differences(Changes, [lambda: Changes(projection_months=3)], range(3), build_dir)
+    assert not lines, "\n".join(lines)
+    assert prep_runner(Changes, build_dir).layout.interpreted.keys() == {"changed"}
+    assert hits
 
 
 # =============================================================================

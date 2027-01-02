@@ -14,16 +14,17 @@ from ...ir import nodes as ir
 Bound = frozenset[str] | None
 
 
-def possibly_unbound(definition: ir.Definition) -> frozenset[str]:
+def possibly_unbound(code: ir.Code) -> frozenset[str]:
     """대입하지 않은 채 읽을 수 있는 지역 이름입니다."""
+    given = code.parameters if isinstance(code, ir.Function) else ("t",) if code.is_time_method else ()
     scan = _Scan()
-    scan.block(definition.body, frozenset({"t"} if definition.is_time_method else ()))
+    scan.block(code.body, frozenset(given))
     return frozenset(scan.risky)
 
 
-def assigned_in_try(definition: ir.Definition) -> frozenset[str]:
+def assigned_in_try(code: ir.Code) -> frozenset[str]:
     """`try` 의 본문이 대입하는 지역 이름입니다. C 에서는 `volatile` 이어야 실패하고 돌아온 뒤에도 값이 남습니다."""
-    tries = [node for node in ir.walk(definition.body) if isinstance(node, ir.Try)]
+    tries = [node for node in ir.walk(code.body) if isinstance(node, ir.Try)]
     return frozenset(name for node in tries for name in ir.assigned_names(node.body))
 
 
