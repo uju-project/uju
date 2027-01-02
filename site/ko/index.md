@@ -12,7 +12,7 @@ hide:
 
 uju 는 계리 프로젝션 모델을 위한 프레임워크입니다. 변수마다 정의를 한 번 씁니다. 시간과 무관한 값은
 프로퍼티로, 시간에 따라 달라지는 값은 `t` 를 받는 메서드로 씁니다. uju 는 소스를 읽어 출력에 필요한 변수와
-계산 순서를 찾고, 그 정의를 네이티브 코드로 컴파일합니다.
+계산 순서를 찾고, 그 정의를 몇 초 만에 네이티브 코드로 컴파일합니다.
 
 [시작하기](quickstart.md){ .md-button .md-button--primary }
 [설치](install.md){ .md-button }
@@ -39,6 +39,21 @@ class Model(Uju):
 ```
 
 </div>
+</div>
+
+<div class="home-speed" markdown>
+
+## 같은 모델을 Python 으로 계산할 때보다 20배 빠릅니다
+
+한국 종신보험 계약 만 건을 115세까지 매달 계산한 시간입니다.
+
+<dl>
+<dt>Python</dt><dd><span class="bar" style="--share: 1">97초</span></dd>
+<dt>uju</dt><dd><span class="bar uju" style="--share: 0.052">5초</span></dd>
+</dl>
+
+정의도 결과도 같습니다. [어떻게 쟀는지 보기](why-uju.md#measure)
+
 </div>
 
 <figure class="home-board" markdown>
@@ -103,6 +118,7 @@ uv run uju run
 | 하려는 일 | 읽을 쪽 |
 | --- | --- |
 | 모델을 1분 안에 실행해 보기 | [빠른 시작](quickstart.md) |
+| uju 의 장점 보기 | [왜 uju 인가](why-uju.md) |
 | 자기 모델 쓰기 | [모델 작성](guide/model.md), [표와 입력](guide/inputs.md) |
 | 정의에서 부를 수 있는 함수 알기 | [함수](reference/functions.md), [모델 문법](reference/grammar.md) |
 | uju 가 클래스로 무엇을 하는지 이해하기 | [uju 의 작동 방식](how-it-works.md), [빠른 이유](performance.md) |

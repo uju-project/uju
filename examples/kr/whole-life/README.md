@@ -27,6 +27,15 @@ values = pd.read_parquet("out/1/policies.by_policy.parquet")
 print(values[["surrender_value(227)", "surrender_value(239)"]])  # the ends of policy years 19 and 20
 ```
 
+## Compare with plain Python
+
+[`compare_with_python.py`](compare_with_python.py) runs the same definitions as an ordinary Python class and as
+`uju run`, on these policies repeated to 10,000, and prints both times. It takes a few minutes.
+
+```console
+uv run python compare_with_python.py
+```
+
 ## What the model leaves out
 
 It computes undiscounted cash flows only: no reserve, no contractual service margin and no required capital. The mortality

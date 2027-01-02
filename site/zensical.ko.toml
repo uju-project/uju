@@ -22,6 +22,7 @@ nav = [
     { "점검과 디버깅" = "guide/checking.md" },
   ] },
   { "작동 원리" = [
+    { "왜 uju 인가" = "why-uju.md" },
     { "uju 의 작동 방식" = "how-it-works.md" },
     { "빠른 이유" = "performance.md" },
   ] },
@@ -82,3 +83,4 @@ toc.permalink = true
 pymdownx.highlight.anchor_linenums = true
 pymdownx.inlinehilite = {}
 pymdownx.superfences = {}
+pymdownx.tabbed.alternate_style = true
