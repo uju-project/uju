@@ -42,10 +42,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # The oldest supported Python on both systems, and the newest on one of them.
+        # The oldest supported Python on every system, and the newest on one of them.
         include:
           - { os: ubuntu-latest, python: "3.12" }
           - { os: windows-latest, python: "3.12" }
+          - { os: macos-latest, python: "3.12" } # Apple silicon
+          - { os: macos-15-intel, python: "3.12" }
           - { os: ubuntu-latest, python: "3.14" }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
@@ -58,3 +60,40 @@ jobs:
           enable-cache: true
       - run: uv sync --locked
       - run: uv run pytest -q -n logical
+      - name: Run the examples
+        shell: bash
+        run: |
+          for example in term-life worst-of-note; do
+            cd "$GITHUB_WORKSPACE/examples/$example"
+            uv run --project "$GITHUB_WORKSPACE" python make_data.py
+            uv run --project "$GITHUB_WORKSPACE" uju run
+          done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.os }}-${{ matrix.python }}
+          path: examples/*/out
+          retention-days: 7
+
+  # The examples give the same values on every system. No one on the project has to own a Mac to see it.
+  values:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - uses: actions/download-artifact@v8
+        with:
+          path: values
+      - run: |
+          status=0
+          for system in values/*; do
+            for example in term-life worst-of-note; do
+              echo "== $system $example"
+              uv run uju compare --rtol 0 "$system/$example/out" "values/ubuntu-latest-3.12/$example/out" || status=1
+            done
+          done
+          exit $status
