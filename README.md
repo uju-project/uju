@@ -87,7 +87,7 @@ uv run uju run                # build the engine, run every policy, write parque
 
 Models that already run are in [`examples`](examples). [`term-life`](examples/term-life) projects policies from tables,
 and [`worst-of-note`](examples/worst-of-note) values a structured note by simulation. [`kr`](examples/kr) has ten
-insurance products as they are sold in Korea, from whole life to a variable annuity.
+insurance products as they are sold in Korea, and [`us`](examples/us) has twelve as they are sold in the United States.
 
 The website source is in [`site`](site), in English and Korean. Each package's README is the full
 reference for that package.

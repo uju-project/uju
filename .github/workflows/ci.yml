@@ -63,7 +63,7 @@ jobs:
       - name: Run the examples
         shell: bash
         run: |
-          for settings in "$GITHUB_WORKSPACE"/examples/*/uju.toml "$GITHUB_WORKSPACE"/examples/kr/*/uju.toml; do
+          for settings in "$GITHUB_WORKSPACE"/examples/*/uju.toml "$GITHUB_WORKSPACE"/examples/*/*/uju.toml; do
             cd "$(dirname "$settings")"
             uv run --project "$GITHUB_WORKSPACE" python make_data.py
             uv run --project "$GITHUB_WORKSPACE" uju run
@@ -73,7 +73,7 @@ jobs:
           name: ${{ matrix.os }}-${{ matrix.python }}
           path: |
             examples/*/out
-            examples/kr/*/out
+            examples/*/*/out
           retention-days: 7
 
   # The examples give the same values on every system. The engine computes `worst-of-note` by itself, so its bits are the
@@ -95,7 +95,7 @@ jobs:
           status=0
           for system in values/*; do
             echo "== $system"
-            for out in "$system"/*/out "$system"/kr/*/out; do
+            for out in "$system"/*/out "$system"/*/*/out; do
               name="${out#"$system"/}"
               rtol=1e-9
               if [ "$name" = worst-of-note/out ]; then rtol=0; fi

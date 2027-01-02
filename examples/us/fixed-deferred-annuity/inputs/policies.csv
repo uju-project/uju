@@ -1,0 +1,8 @@
+issue_age,sex,premium,policy_count,guarantee_years,first_rate,lowest_rate,floor_rate,floor_net_of_charges,renews,free_rule,free_share,free_exempt,adjustment,adjustment_limit,yield_at_issue,scenario,withdrawal_month,withdrawal_amount
+60,M,100000.0,1.0,5,0.0445,0.0025,0.028,False,True,SHARE,0.1,True,LINEAR,CHARGE,0.05,BASE,12,4000.0
+60,M,100000.0,1.0,5,0.0445,0.0025,0.028,False,True,SHARE,0.1,True,LINEAR,CHARGE,0.05,STRESS,0,0.0
+60,M,100000.0,1.0,5,0.0445,0.0025,0.028,False,False,SHARE,0.1,True,LINEAR,FLOOR,0.05,STRESS,0,0.0
+60,M,100000.0,1.0,5,0.0445,0.0025,0.028,False,True,SHARE,0.1,False,GEOMETRIC,NONE,0.05,STRESS,0,0.0
+60,M,100000.0,1.0,5,0.0445,0.0025,0.028,True,True,INTEREST,0.1,True,LINEAR,INTEREST,0.05,STRESS,29,20000.0
+60,M,100000.0,1.0,5,0.0445,0.0025,0.028,False,True,SHARE,0.1,True,LINEAR,GAIN,0.05,STRESS,0,0.0
+60,M,100000.0,1.0,5,0.0445,0.0025,0.028,False,True,SHARE,0.1,True,DECLARED,CHARGE,0.05,DIFFERENTIAL,0,0.0

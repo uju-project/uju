@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import csv
 import math
 import os
 import shutil
@@ -36,12 +37,25 @@ def _run(root: Path, *command: str) -> None:
     assert done.returncode == 0, done.stdout + done.stderr
 
 
-def _results(name: str, tmp_path: Path) -> Path:
+def _add_larger_policies(path: Path) -> None:
+    """계약 파일 끝에 계약 수만 열 배인 같은 계약들을 더합니다."""
+    with path.open(encoding="utf-8", newline="") as file:
+        policies = list(csv.DictReader(file))
+    larger = [{**policy, "policy_count": str(10.0 * float(policy["policy_count"]))} for policy in policies]
+    with path.open("w", encoding="utf-8", newline="") as file:
+        writer = csv.DictWriter(file, list(policies[0]))
+        writer.writeheader()
+        writer.writerows(policies + larger)
+
+
+def _results(name: str, tmp_path: Path, *, add_larger_policies: bool = False) -> Path:
     """예제 `name` 을 README 의 순서대로 실행하고 결과 폴더를 돌려줍니다."""
     if not (EXAMPLES / name).is_dir():
         pytest.skip(f"examples/{name} 이 없습니다")
     root = tmp_path / name
     shutil.copytree(EXAMPLES / name, root, ignore=shutil.ignore_patterns("data", "out", "build", "__pycache__"))
+    if add_larger_policies:
+        _add_larger_policies(root / "inputs" / "policies.csv")
     _run(root, "make_data.py")
     _run(root, "-m", "uju", "check")
     _run(root, "-m", "uju", "run")
@@ -66,6 +80,20 @@ def test_term_life(tmp_path: Path) -> None:
         net = in_force * (qx_m * face_amount - premium)
         expected = float(np.sum(net * discount**months))
         assert by_policy["reserve"].iloc[row] == pytest.approx(expected, rel=1e-9)
+
+
+def _present_values(name: str, tmp_path: Path) -> list[float]:
+    """계약마다 월별 순현금흐름을 연 3% 로 할인해 더합니다.
+
+    계약 수가 열 배인 계약도 함께 실행해, 순현금흐름이 달마다 열 배인지 확인합니다.
+    """
+    results = _results(name, tmp_path, add_larger_policies=True)
+    by_policy = pd.read_parquet(results / "policies.by_policy.parquet")
+    columns = [column for column in by_policy.columns if column.partition("(")[0] == "net_cash_flow"]
+    flows, larger = np.split(by_policy[columns].to_numpy(), 2)
+    np.testing.assert_allclose(larger, 10.0 * flows, rtol=0.0, atol=1e-10 * np.abs(flows).max())
+    discount = 1.03 ** (-np.arange(flows.shape[1]) / 12.0)
+    return (flows @ discount).tolist()
 
 
 @pytest.mark.slow
@@ -223,10 +251,114 @@ def test_whole_life(tmp_path: Path) -> None:
 )
 def test_korean_products(name: str, expected: list[float], tmp_path: Path) -> None:
     """계약마다 연 3% 로 할인한 순현금흐름의 합을 원본인 lifelib 의 모델이 계산한 값과 비교합니다."""
-    by_policy = pd.read_parquet(_results(f"kr/{name}", tmp_path) / "policies.by_policy.parquet")
-    flows = by_policy[[column for column in by_policy.columns if column.partition("(")[0] == "net_cash_flow"]]
-    discount = 1.03 ** (-np.arange(flows.shape[1]) / 12.0)
-    assert (flows.to_numpy() @ discount).tolist() == pytest.approx(expected, abs=0.01)
+    assert _present_values(f"kr/{name}", tmp_path) == pytest.approx(expected, abs=0.01)
+
+
+@pytest.mark.slow
+@pytest.mark.parametrize(
+    ("name", "expected"),
+    [
+        ("term-life", [-93.03, -87.82]),
+        (
+            "whole-life",
+            [
+                -20507.87,
+                -3145.31,
+                -3938.97,
+                -9705.7,
+                -3709.99,
+                -1406.81,
+                -2150.82,
+                1866.83,
+                -11039.18,
+                -4479.24,
+                2527.01,
+                7585.64,
+                1065.8,
+                -3782.28,
+                -3157.61,
+            ],
+        ),
+        (
+            "immediate-annuity",
+            [
+                -234024.82,
+                -346328.19,
+                -234024.82,
+                -234024.82,
+                -251616.58,
+                -97022.49,
+                -109116.48,
+                -181314.28,
+                -182562.08,
+                -6982.42,
+                -97022.49,
+                -90683.02,
+                -59773.94,
+                -1509.99,
+                -59773.94,
+            ],
+        ),
+        (
+            "deferred-income-annuity",
+            [
+                -57502.17,
+                -57502.04,
+                -56945.27,
+                -63158.48,
+                -56830.73,
+                -64985.97,
+                -56731.88,
+                -46000.41,
+                -56579.95,
+                -81467.6,
+                -105788.2,
+                -125706.92,
+                -75787.26,
+                -57076.29,
+                -36851.8,
+                -60749.53,
+                -56231.38,
+            ],
+        ),
+        ("fixed-deferred-annuity", [-6449.76, -6445.45, -11130.35, -5182.04, -4140.07, -6386.69, -7910.32]),
+        (
+            "fixed-indexed-annuity",
+            [-139898.76, 5633.46, -111945.38, -9001.35, -10299.98, -13765.45, -102428.83, -6179.87, 1167.49],
+        ),
+        (
+            "registered-index-linked-annuity",
+            [
+                -6749.96,
+                26660.09,
+                -8651.76,
+                -27408.94,
+                -7943.54,
+                10447.14,
+                17659.14,
+                15734.03,
+                -2424.61,
+                -11866.64,
+                -17094.22,
+                17619.34,
+                -14506.22,
+                -11991.45,
+                29905.91,
+            ],
+        ),
+        (
+            "variable-annuity",
+            [36331.22, -71775.55, 49648.35, 38562.53, 38413.57, 51289.59, 45725.18, 49438.26, 27633.56],
+        ),
+        ("universal-life", [1403.24, 2064.95, -14868.86]),
+        ("guaranteed-universal-life", [-181461.65, -43891.55, -203749.68, -12989.99]),
+        ("indexed-universal-life", [-49112.56, -43111.93, -10967.06, -48839.79, 1962.49]),
+        ("variable-universal-life", [-75687.62, -5615.4, -94958.41]),
+    ],
+)
+def test_us_products(name: str, expected: list[float], tmp_path: Path) -> None:
+    """계약마다 연 3% 로 할인한 순현금흐름의 합을 원본인 lifelib 의 모델이 계산한 값과 비교합니다."""
+    assert _present_values(f"us/{name}", tmp_path) == pytest.approx(expected, abs=0.01)
 
 
 def _note_payments(face: float, coupon: float, maturity: int, prices: np.ndarray, rate: float) -> np.ndarray:

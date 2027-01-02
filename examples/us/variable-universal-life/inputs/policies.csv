@@ -1,0 +1,4 @@
+issue_age,sex,rate_class,face_amount,benefit_form,yearly_premium,premium_load,equity_share,bond_share,fixed_share,scenario,policy_count,elapsed_months,first_equity,first_bond,first_fixed,first_loan
+45,M,StdNT,500000.0,LEVEL,6000.0,0.04,0.6,0.4,0.0,MIXED,1.0,24,30000.0,20000.0,0.0,0.0
+45,M,StdNT,500000.0,INCREASING,6000.0,0.04,0.6,0.4,0.0,LEVEL,1.0,0,0.0,0.0,0.0,0.0
+45,M,StdNT,500000.0,LEVEL,6000.0,0.04,0.5,0.3,0.2,LEVEL,1.0,120,40000.0,25000.0,10000.0,8000.0

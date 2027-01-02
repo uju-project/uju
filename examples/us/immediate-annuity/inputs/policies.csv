@@ -1,0 +1,16 @@
+form,premium,yearly_income,age,sex,joint,joint_age,joint_sex,survivor_share,either_death,certain_months,payments_per_year,in_advance,yearly_increase,policy_count,fixed_deaths,death_month,joint_death_month
+LIFE_ONLY,100000.0,6000.0,65,M,True,62,F,0.6666666667,True,0,12,False,0.03,1.0,True,-1,13
+LIFE_ONLY,100000.0,6000.0,65,M,True,62,F,0.6666666667,False,0,12,False,0.03,1.0,True,-1,13
+LIFE_ONLY,100000.0,6000.0,65,M,True,62,F,0.6666666667,True,0,12,False,0.03,1.0,True,13,-1
+LIFE_ONLY,100000.0,6000.0,65,M,True,62,F,0.6666666667,False,0,12,False,0.03,1.0,True,13,-1
+LIFE_CERTAIN,100000.0,6000.0,65,M,True,62,F,0.6666666667,True,120,12,False,0.03,1.0,True,-1,13
+CASH_REFUND,100000.0,6000.0,65,M,False,0,,1.0,True,0,12,False,0.03,1.0,True,13,-1
+INSTALLMENT_REFUND,100000.0,6000.0,65,M,False,0,,1.0,True,0,12,False,0.0,1.0,False,-1,-1
+LIFE_ONLY,100000.0,6000.0,65,M,True,62,F,0.6666666667,True,0,12,False,0.03,1.0,False,-1,-1
+LIFE_CERTAIN,100000.0,6000.0,65,M,True,62,F,0.6666666667,True,120,12,False,0.03,1.0,False,-1,-1
+LIFE_ONLY,100000.0,6000.0,65,M,False,0,,1.0,True,0,12,True,0.03,1.0,True,13,-1
+CASH_REFUND,100000.0,6000.0,65,M,False,0,,1.0,True,0,12,True,0.03,1.0,True,13,-1
+INSTALLMENT_REFUND,100000.0,4800.0,65,M,False,0,,1.0,True,0,12,False,0.0,1.0,False,-1,-1
+LIFE_CERTAIN,100000.0,6000.0,65,M,True,62,F,0.6666666667,True,120,12,False,0.03,1.0,True,29,13
+LIFE_ONLY,100000.0,6000.0,65,M,False,0,,1.0,True,0,4,True,0.03,1.0,True,2,-1
+CERTAIN_ONLY,100000.0,6000.0,65,M,False,0,,1.0,True,120,12,False,0.03,1.0,False,-1,-1

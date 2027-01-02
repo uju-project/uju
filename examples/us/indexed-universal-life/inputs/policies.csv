@@ -1,0 +1,6 @@
+issue_age,sex,rate_class,face_amount,benefit_form,yearly_premium,paid_monthly,premium_load,index_share,withdrawal,withdrawal_year,yearly_loan,loan_year,guarantee_premium_rate,policy_count
+45,M,NT,250000.0,LEVEL,10000.0,False,0.05,1.0,0.0,2,0.0,21,20.8,1.0
+45,M,NT,250000.0,INCREASING,10000.0,False,0.05,1.0,0.0,2,0.0,21,20.8,1.0
+45,M,NT,250000.0,LEVEL,10000.0,False,0.05,0.0,0.0,2,0.0,21,20.8,1.0
+45,M,NT,250000.0,LEVEL,10000.0,True,0.05,1.0,0.0,2,0.0,21,20.8,1.0
+45,M,NT,250000.0,LEVEL,6000.0,False,0.05,1.0,200.0,2,6000.0,21,20.8,1.0

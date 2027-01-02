@@ -1,0 +1,21 @@
+# Settings for this work folder. `uju config show` prints the values uju will use.
+
+[build]
+dir = 'build/default'
+
+[run]
+# The valuation date is the issue date of every policy. 360 months cover the youngest policy, issued
+# at 60, to age 90.
+valuation_year = 2026
+valuation_month = 12
+projection_months = 360
+
+# Where to find tables and policies, and where to write results.
+table_dirs = ['data/tables']
+policy_dir = 'data/policies'
+out_dir = 'out'
+
+# What to save. `time = 0` is the first policy month.
+[[run.vars]]
+name = "net_cash_flow"
+range = { start = 0, end = 359, step = 1 }

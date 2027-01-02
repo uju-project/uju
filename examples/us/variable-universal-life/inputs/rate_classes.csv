@@ -1,0 +1,7 @@
+rate_class,factor
+PPlusNT,0.8
+PNT,0.9
+StdPlusNT,0.95
+StdNT,1.0
+PTob,1.5
+StdTob,1.75

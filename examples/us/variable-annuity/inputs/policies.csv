@@ -1,0 +1,10 @@
+issue_age,sex,premium,policy_count,elapsed_months,surrender_charge,scenario,income_age,quarterly_step_up,fee_rule,death_option,linked_growth,withdrawal_month,withdrawal_amount,premium_month,premium_amount,first_account,first_premiums,first_unwithdrawn,first_income_base,first_bonus_base,first_bonus_end,first_death_base
+60,M,100000.0,1.0,0,True,GROWTH,70,False,LEVEL,GROWTH,False,0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,10,0.0
+60,M,0.0,1.0,26,True,GROWTH,70,False,LEVEL,GROWTH,False,0,0.0,0,0.0,110000.0,100000.0,100000.0,112500.0,112500.0,12,112360.0
+60,M,100000.0,1.0,0,True,DECLINE,70,False,LEVEL,GROWTH,False,0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,10,0.0
+60,M,100000.0,1.0,0,True,GROWTH,70,False,LEVEL,GROWTH,False,60,20000.0,72,25000.0,0.0,0.0,0.0,0.0,0.0,10,0.0
+60,M,100000.0,1.0,0,True,GROWTH,70,True,LEVEL,HIGHEST,False,0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,10,0.0
+60,M,100000.0,1.0,0,True,LOW,70,False,VOLATILITY,GROWTH,True,0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,10,0.0
+60,M,100000.0,1.0,0,False,GROWTH,0,False,STEPPED,PREMIUM,False,0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,10,0.0
+60,M,100000.0,1.0,0,True,GROWTH,0,False,LEVEL,GROWTH,False,0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,10,0.0
+60,M,100000.0,1.0,0,True,GROWTH,70,False,LEVEL,PREMIUM,False,0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,10,0.0

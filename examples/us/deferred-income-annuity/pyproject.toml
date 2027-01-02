@@ -1,0 +1,14 @@
+[project]
+name = "deferred-income-annuity"
+version = "0"
+description = "A US deferred income annuity model written with uju."
+requires-python = ">=3.12"
+dependencies = ["uju"]
+
+[tool.uv]
+package = false
+
+# Inside a clone of the repository, use the uju of that clone. Delete this table to use the release
+# from PyPI instead.
+[tool.uv.sources]
+uju = { path = "../../../apps/uju", editable = true }
