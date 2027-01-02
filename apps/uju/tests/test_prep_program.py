@@ -33,6 +33,7 @@ from uju import (
     lane_at,
     lane_put,
     num_to_text,
+    policy_field,
     return_value,
     round_away,
     round_half_away,
@@ -656,6 +657,61 @@ def test_named_policy_fields_match_the_interpreter(build_dir: Path, tmp_path: Pa
     assert not lines, "\n".join(lines[:30])
     assert not prep_runner(Named, build_dir).layout.interpreted
     assert hits > 40
+
+
+class WithoutDefaults(Uju):
+    """계약 필드를 기본값 없이 읽는 모델입니다. 그대로 반환하는 정의의 주석이 값의 종류를 알립니다."""
+
+    sex = policy_field(str)
+
+    @property
+    def plan(self) -> str:
+        if self.sex == "F":
+            return self.policy_field("PLAN_F")
+        return self.policy_field("PLAN")
+
+    @property
+    def amount(self) -> float:
+        return self.policy_field("AMOUNT")
+
+    @property
+    def months(self) -> int:
+        return self.policy_field("MONTHS")
+
+    @property
+    def key(self) -> str:
+        return self.sex + "|" + self.plan
+
+    def out(self, t: int) -> float:
+        return (self.amount + t) * self.months if self.key == "M|BASIC" else -1.0
+
+
+def test_policy_fields_without_a_default_match_the_interpreter(build_dir: Path, tmp_path: Path) -> None:
+    """파일의 값이 주석과 다른 종류이거나 필드가 없어도 해석기와 같은 값이거나 같은 예외입니다."""
+    whole = {"SEX": "m", "PLAN": "basic", "PLAN_F": "한", "AMOUNT": 1.5, "MONTHS": 12}
+    rows = [
+        whole,
+        {**whole, "SEX": "f"},
+        {**whole, "SEX": 3, "AMOUNT": "x"},
+        {**whole, "MONTHS": 2.5},
+        {"AMOUNT": 2.0},
+        whole,
+    ]
+
+    def maker(k: int) -> Callable[[], Any]:
+        def make() -> Any:
+            model = WithoutDefaults(projection_months=6, valuation_year=2025, valuation_month=12)
+            path = tmp_path / f"W{k}.parquet"
+            pd.DataFrame([rows[k]]).to_parquet(path, index=False)
+            model._set_policy_filepath(path)
+            return model
+
+        return make
+
+    lines, hits = prep_differences(WithoutDefaults, [maker(k) for k in range(len(rows))], range(6), build_dir)
+    assert not lines, "\n".join(lines[:30])
+    assert not prep_runner(WithoutDefaults, build_dir).layout.interpreted
+    assert hits >= 3 * (5 + 6)
 
 
 def write_grids(folder: Path) -> None:
