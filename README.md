@@ -85,10 +85,12 @@ uv run uju check              # analyze the model without running it
 uv run uju run                # build the engine, run every policy, write parquet
 ```
 
-Two models that already run are in [`examples`](examples): [`term-life`](examples/term-life) projects
-policies from tables, and [`worst-of-note`](examples/worst-of-note) values a structured note by
-simulation. The website source is in [`site`](site), in English and Korean. Each package's README is
-the full reference for that package.
+Models that already run are in [`examples`](examples). [`term-life`](examples/term-life) projects policies from tables,
+and [`worst-of-note`](examples/worst-of-note) values a structured note by simulation. [`kr`](examples/kr) has ten
+insurance products as they are sold in Korea, from whole life to a variable annuity.
+
+The website source is in [`site`](site), in English and Korean. Each package's README is the full
+reference for that package.
 
 ## Status
 

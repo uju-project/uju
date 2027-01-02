@@ -1,0 +1,11 @@
+sex,issue_age,renewable,term,expiry_age,pay_term,renewal_age_limit,first_term_only,face_amount,rate_class,form,accident_benefit,premium_waiver,early_payment,reinstatement,policy_count
+M,40,0,20,0,0,80,0,100000000,standard,PURE,0,0,0,0,1.0
+F,40,0,20,0,0,80,0,100000000,standard,PURE,0,0,0,0,1.0
+M,40,1,10,0,0,80,0,100000000,standard,PURE,0,1,0,0,1.0
+M,40,1,10,0,0,80,1,100000000,standard,PURE,0,1,0,0,1.0
+M,30,0,20,0,10,80,0,50000000,standard,PURE,0,0,0,0,1.0
+F,50,0,20,0,0,80,0,30000000,standard,REFUND,0,0,0,0,1.0
+M,65,0,0,80,0,80,0,30000000,standard,PURE,0,0,1,0,1.0
+M,19,0,30,0,0,80,0,500000000,super_preferred,PURE,0,0,0,1,1.0
+F,45,0,0,80,20,80,0,200000000,nonsmoker,PURE,0,0,1,0,1.0
+M,55,0,20,0,0,80,0,100000000,preferred,PURE,1,0,0,0,1.0

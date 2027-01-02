@@ -63,19 +63,21 @@ jobs:
       - name: Run the examples
         shell: bash
         run: |
-          for example in term-life worst-of-note; do
-            cd "$GITHUB_WORKSPACE/examples/$example"
+          for settings in "$GITHUB_WORKSPACE"/examples/*/uju.toml "$GITHUB_WORKSPACE"/examples/kr/*/uju.toml; do
+            cd "$(dirname "$settings")"
             uv run --project "$GITHUB_WORKSPACE" python make_data.py
             uv run --project "$GITHUB_WORKSPACE" uju run
           done
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.os }}-${{ matrix.python }}
-          path: examples/*/out
+          path: |
+            examples/*/out
+            examples/kr/*/out
           retention-days: 7
 
   # The examples give the same values on every system. The engine computes `worst-of-note` by itself, so its bits are the
-  # same. `term-life` also uses the math library of the operating system, whose last bit can differ.
+  # same. The others also use the math library of the operating system, whose last bit can differ.
   values:
     needs: test
     runs-on: ubuntu-latest
@@ -93,7 +95,11 @@ jobs:
           status=0
           for system in values/*; do
             echo "== $system"
-            uv run uju compare --rtol 0 "$system/worst-of-note/out" values/ubuntu-latest-3.12/worst-of-note/out || status=1
-            uv run uju compare --rtol 1e-9 "$system/term-life/out" values/ubuntu-latest-3.12/term-life/out || status=1
+            for out in "$system"/*/out "$system"/kr/*/out; do
+              name="${out#"$system"/}"
+              rtol=1e-9
+              if [ "$name" = worst-of-note/out ]; then rtol=0; fi
+              uv run uju compare --rtol "$rtol" "$out" "values/ubuntu-latest-3.12/$name" || status=1
+            done
           done
           exit $status

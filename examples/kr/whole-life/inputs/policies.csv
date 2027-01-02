@@ -1,0 +1,11 @@
+sex,issue_age,face_amount,annual_premium,pay_term,value_ratio,rate_basis,declared_rate,lapse_basis,mortality_factor,policy_count,waiver_rate,loan_year,loan_use,bonus_rate,reduction_year,reduction_ratio,reinstatement_rate
+M,40,100000000,2776140,20,0.5,fixed,0.025,loglinear,1.0,1.0,0.0,0,0.0,0.0,0,0.0,0.0
+M,40,100000000,3084600,20,1.0,fixed,0.025,loglinear,1.0,1.0,0.0,0,0.0,0.0,0,0.0,0.0
+M,40,100000000,2405988,20,0.0,fixed,0.025,loglinear,1.0,1.0,0.0,10,1.0,0.0,0,0.0,0.0
+F,30,50000000,716780,30,0.5,fixed,0.025,loglinear,1.0,1.0,0.0,0,0.0,0.0,0,0.0,0.0
+M,65,10000000,421791,0,0.5,fixed,0.025,loglinear,1.0,1.0,0.0,0,0.0,0.0,0,0.0,0.0
+M,40,100000000,2776140,20,0.5,fixed,0.025,loglinear,1.0,1.0,0.0,10,1.0,0.0,0,0.0,0.0
+M,45,100000000,3135514,20,0.5,fixed,0.025,loglinear,1.0,1.0,0.004,0,0.0,0.0,0,0.0,0.0
+M,40,100000000,6744910,7,0.5,fixed,0.025,loglinear,1.0,1.0,0.0,0,0.0,0.138,0,0.0,0.0
+F,45,100000000,3052387,20,1.0,linked,0.0275,loglinear,1.0,1.0,0.0,0,0.0,0.0,0,0.0,0.0
+M,50,1000000000,56009330,10,0.3,fixed,0.025,flat,0.9,1.0,0.0,0,0.0,0.0,15,0.5,0.2

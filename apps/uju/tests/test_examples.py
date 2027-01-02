@@ -68,6 +68,167 @@ def test_term_life(tmp_path: Path) -> None:
         assert by_policy["reserve"].iloc[row] == pytest.approx(expected, rel=1e-9)
 
 
+@pytest.mark.slow
+def test_whole_life(tmp_path: Path) -> None:
+    """원본인 lifelib 의 `WholeLife_KR_S` 가 같은 계약 열 건에서 계산한 값과 비교합니다."""
+    results = _results("kr/whole-life", tmp_path)
+    by_policy = pd.read_parquet(results / "policies.by_policy.parquet")
+    flows = by_policy[["net_cash_flow", *(f"net_cash_flow({t})" for t in range(1, 1032))]].sum(axis=1)
+    assert flows.tolist() == pytest.approx(
+        [
+            *(-30061540.20, -27316410.99, -33603907.84, -16801105.26, -1030833.27),
+            *(-7568841.45, -28270705.78, -31644603.45, -29308335.09, -118184959.98),
+        ],
+        abs=0.01,
+    )
+    assert by_policy["surrender_value(239)"].tolist() == pytest.approx(
+        [
+            *(52023973.59, 52023973.59, 52023973.59, 6915027.32, 2606632.70),
+            *(52023973.59, 57411045.18, 58539556.65, 54077741.85, 315000904.95),
+        ],
+        abs=0.01,
+    )
+    # 저해지 계약의 해약환급금은 납입이 끝나는 달에 표준형의 절반에서 전부로 오릅니다.
+    policy = by_policy.iloc[0]
+    assert policy["surrender_value(227)"] / policy["surrender_value(239)"] < 0.5
+
+
+@pytest.mark.slow
+@pytest.mark.parametrize(
+    ("name", "expected"),
+    [
+        (
+            "term-life",
+            [
+                163009.2,
+                -128370.68,
+                1131214.19,
+                -168792.02,
+                -303656.37,
+                711106.52,
+                995194.18,
+                349143.77,
+                8039646.92,
+                1635043.81,
+            ],
+        ),
+        (
+            "immediate-annuity",
+            [
+                4943603.4,
+                5423958.81,
+                4983567.89,
+                694793.2,
+                33823291.94,
+                4438943.18,
+                1385009.88,
+                22272078.75,
+                2269635.77,
+                279661838.22,
+            ],
+        ),
+        (
+            "pension-savings",
+            [
+                16006415.94,
+                16327251.53,
+                8272112.01,
+                2427682.01,
+                14180695.87,
+                4242908.1,
+                16172419.6,
+                30685375.46,
+                13945315.17,
+            ],
+        ),
+        (
+            "cancer-insurance",
+            [
+                -995334.11,
+                355537.45,
+                1963428.71,
+                547334.47,
+                517225.39,
+                1164846.14,
+                1026566.72,
+                -62174.64,
+                2541183.83,
+                -78904.22,
+            ],
+        ),
+        (
+            "medical-indemnity",
+            [
+                97979.99,
+                1203.64,
+                157877.22,
+                234178.06,
+                -25252.65,
+                183180.91,
+                185639.82,
+                -10725276.02,
+                92690.01,
+                596876.99,
+            ],
+        ),
+        (
+            "long-term-care",
+            [189751.15, 318802.77, 174507.45, 561859.87, 1857156.8, 150807.44, -46913.44, 3908925.29, 1548275.28],
+        ),
+        (
+            "critical-illness",
+            [
+                -3603585.46,
+                -1585493.53,
+                2882768.55,
+                -1652235.13,
+                -1542281.86,
+                -3093361.42,
+                -102176.94,
+                1372898.38,
+                1417769.96,
+            ],
+        ),
+        (
+            "child-health",
+            [
+                -88600.0,
+                -285238.2,
+                -388167.69,
+                -249204.16,
+                611723.95,
+                -883507.77,
+                -465169.61,
+                319809.61,
+                11911.27,
+                121366.35,
+            ],
+        ),
+        (
+            "variable-annuity",
+            [
+                1693624.04,
+                1711186.83,
+                1169973.97,
+                3408389.9,
+                680917.57,
+                2022010.45,
+                537206.39,
+                2783684.75,
+                2198164.22,
+                5265750.33,
+            ],
+        ),
+    ],
+)
+def test_korean_products(name: str, expected: list[float], tmp_path: Path) -> None:
+    """계약마다 연 3% 로 할인한 순현금흐름의 합을 원본인 lifelib 의 모델이 계산한 값과 비교합니다."""
+    by_policy = pd.read_parquet(_results(f"kr/{name}", tmp_path) / "policies.by_policy.parquet")
+    flows = by_policy[[column for column in by_policy.columns if column.partition("(")[0] == "net_cash_flow"]]
+    discount = 1.03 ** (-np.arange(flows.shape[1]) / 12.0)
+    assert (flows.to_numpy() @ discount).tolist() == pytest.approx(expected, abs=0.01)
+
+
 def _note_payments(face: float, coupon: float, maturity: int, prices: np.ndarray, rate: float) -> np.ndarray:
     """경로마다 노트가 내는 돈의 현재가치입니다. `prices[경로, 달 - 1, 자산]` 은 첫날을 1 로 한 가격입니다."""
     worst = prices[:, :maturity].min(axis=2)
