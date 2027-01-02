@@ -74,7 +74,8 @@ jobs:
           path: examples/*/out
           retention-days: 7
 
-  # The examples give the same values on every system. No one on the project has to own a Mac to see it.
+  # The examples give the same values on every system. The engine computes `worst-of-note` by itself, so its bits are the
+  # same. `term-life` also uses the math library of the operating system, whose last bit can differ.
   values:
     needs: test
     runs-on: ubuntu-latest
@@ -91,9 +92,8 @@ jobs:
       - run: |
           status=0
           for system in values/*; do
-            for example in term-life worst-of-note; do
-              echo "== $system $example"
-              uv run uju compare --rtol 0 "$system/$example/out" "values/ubuntu-latest-3.12/$example/out" || status=1
-            done
+            echo "== $system"
+            uv run uju compare --rtol 0 "$system/worst-of-note/out" values/ubuntu-latest-3.12/worst-of-note/out || status=1
+            uv run uju compare --rtol 1e-9 "$system/term-life/out" values/ubuntu-latest-3.12/term-life/out || status=1
           done
           exit $status

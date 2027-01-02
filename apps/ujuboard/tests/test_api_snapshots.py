@@ -140,8 +140,13 @@ def _responses(board: Board, root: Path) -> dict[str, object]:
 
 
 def _portable(value: Any, root: Path) -> Any:
-    """실행할 때마다 다른 값을 바꿉니다. 작업 폴더는 `<ROOT>`, 고친 표 폴더의 이름은 `<MODEL>`, 계산 번호는 1 입니다."""
+    """실행할 때마다 다른 값을 바꿉니다. 작업 폴더는 `<ROOT>`, 고친 표 폴더의 이름은 `<MODEL>`, 계산 번호는 1 입니다.
+
+    그래프의 좌표는 정수로 반올림합니다. 여러 번 되풀이해 계산하는 값이라 운영체제의 수학 라이브러리에 따라 소수점 아래가 다릅니다.
+    """
     if isinstance(value, dict):
+        if "degree" in value:
+            value = {**value, "x": round(value["x"]), "y": round(value["y"])}
         return {key: 1 if key == "computed_id" and item else _portable(item, root) for key, item in value.items()}
     if isinstance(value, list):
         return [_portable(item, root) for item in value]

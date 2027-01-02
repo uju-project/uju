@@ -203,7 +203,8 @@ def _stdout_reader_left() -> bool:
     try:
         fd = sys.stdout.fileno()
         poll = make_poll()
-        poll.register(fd, 0)
+        # macOS 는 기다릴 일을 정하지 않으면 닫힌 파이프도 알리지 않습니다.
+        poll.register(fd, select.POLLOUT)
         left = any(event & (select.POLLERR | select.POLLHUP) for _fd, event in poll.poll(0))
     except (OSError, ValueError):
         return False

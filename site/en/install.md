@@ -32,6 +32,7 @@ uv add ujucluster    # job scheduler
 - uju compiles its engine for x86-64 processors with AVX2, which most Intel and AMD processors made
   since about 2015 have, and on macOS 13 or later also for Apple silicon. With an ARM build of Python on
   Windows or Linux, `uju build` and `uju run` stop with an error, and `uju doctor` reports it.
+  Use an Apple silicon build of Python on a Mac that has it: an Intel one runs the engine only on macOS 15 or later.
 - A ujucluster compute node logs on as the person who submitted the job and keeps its key in the
   Windows key store, so nodes run on Windows only. Parts of the node's Windows-only code have not
   been verified on real nodes yet; see [ujucluster](ujucluster.md).
