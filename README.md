@@ -18,8 +18,8 @@ This repository holds three packages.
 
 ## Install
 
-uju needs Python 3.12 or later, on Windows or Linux with an x86-64 processor (AVX2). We recommend
-[uv](https://docs.astral.sh/uv/).
+uju needs Python 3.12 or later, on Windows, Linux or macOS, with an x86-64 processor (AVX2) or,
+on a Mac, Apple silicon. We recommend [uv](https://docs.astral.sh/uv/).
 
 ```console
 uv add uju          # the framework and the uju command
@@ -67,8 +67,7 @@ the full reference for that package.
 ## Status
 
 uju is young. The engine and the command line are the most settled part; the scheduler is at an early
-stage. Windows and Linux on x86-64 are tested. macOS and ARM are not supported yet, because the engine
-is not built for them.
+stage. Windows, Linux and macOS are tested for every change. ARM is supported on macOS only.
 
 - Bug reports and questions are welcome in the issue tracker.
 - We are not taking pull requests yet. If you want to change something, please open an issue first.
