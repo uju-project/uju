@@ -48,8 +48,8 @@ class Model(Uju):
 한국 종신보험 계약 만 건을 115세까지 매달 계산한 시간입니다.
 
 <dl>
-<dt>Python</dt><dd><span class="bar" style="--share: 1">97초</span></dd>
-<dt>uju</dt><dd><span class="bar uju" style="--share: 0.052">5초</span></dd>
+<dt>Python</dt><dd><span class="bar" style="--share: 1">108초</span></dd>
+<dt>uju</dt><dd><span class="bar uju" style="--share: 0.048">5초</span></dd>
 </dl>
 
 정의도 결과도 같습니다. [어떻게 쟀는지 보기](why-uju.md#measure)
