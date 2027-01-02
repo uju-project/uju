@@ -177,7 +177,8 @@ def test_a_table_changed_after_the_digest_is_saved_under_its_own_digest(folder, 
 @pytest.fixture
 def short_waits(monkeypatch) -> None:
     monkeypatch.setattr(buildlock, "HEARTBEAT", 0.05)
-    monkeypatch.setattr(buildlock, "STALE", 0.4)
+    # 바쁜 기계에서는 갱신이 0.4초 넘게 밀린 적이 있습니다. 넉넉히 길어야 살아 있는 락을 중단된 것으로 보지 않습니다.
+    monkeypatch.setattr(buildlock, "STALE", 2.0)
     monkeypatch.setattr(poolcache, "WAIT_POLL", 0.05)
 
 
@@ -190,11 +191,17 @@ def test_one_process_holds_the_lock(tmp_path) -> None:
     assert not second.held() and second.acquire()
 
 
-def test_a_lock_is_fresh_while_it_is_held(tmp_path, short_waits) -> None:
+def test_a_lock_is_fresh_while_it_is_held(tmp_path, monkeypatch) -> None:
+    monkeypatch.setattr(buildlock, "HEARTBEAT", 0.05)
     lock, other = BuildLock(tmp_path / "entry"), BuildLock(tmp_path / "entry")
     assert lock.acquire()
+    old = time.time() - buildlock.STALE - 60
+    os.utime(lock.path, (old, old))
+    assert not other.held()
     with lock:
-        time.sleep(3 * buildlock.STALE)
+        give_up = time.monotonic() + 60
+        while not other.held() and time.monotonic() < give_up:
+            time.sleep(0.01)
         assert other.held() and not other.acquire()
 
 
@@ -224,7 +231,7 @@ def test_a_second_process_waits_for_the_first(folder, root, tmp_path, short_wait
 
     def build() -> None:
         with lock:
-            time.sleep(3 * buildlock.STALE)
+            time.sleep(1.5 * buildlock.STALE)
             staging.rename(entry)
 
     builder = threading.Thread(target=build)
