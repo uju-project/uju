@@ -7,9 +7,9 @@ engine and runs it for every policy and every scenario.
 
 | 10,000 whole life policies | Time |
 | --- | ---: |
-| The model in plain Python | 97 s |
+| The model in plain Python | 108 s |
 | uju, one core | 5 s |
-| uju, four cores | 2.4 s |
+| uju, four cores | 2.3 s |
 
 The usual way to make a Python model fast is to rewrite it: formulas become array operations, and the model
 stops looking like the product. With uju the definitions stay as they are.
@@ -84,7 +84,7 @@ moved this way.
 The model is the [Korean whole life example](https://github.com/uju-project/uju/tree/main/examples/kr/whole-life) with its ten policies
 repeated to 10,000, one scenario and up to 1,032 months. Both sides use the same definitions, add up the net cash flow
 of each month over all policies, and ran on one core of an Intel Xeon at 2.30 GHz, on Linux with Python 3.12 and
-uju 0.41.0.
+uju 0.42.0.
 
 - **Plain Python** is an ordinary class that remembers each value it has computed, so nothing is computed twice. The time
   is the median of three runs and leaves out startup.

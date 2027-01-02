@@ -48,8 +48,8 @@ class Model(Uju):
 A Korean whole life product: 10,000 policies, projected by month to age 115.
 
 <dl>
-<dt>Python</dt><dd><span class="bar" style="--share: 1">97 s</span></dd>
-<dt>uju</dt><dd><span class="bar uju" style="--share: 0.052">5 s</span></dd>
+<dt>Python</dt><dd><span class="bar" style="--share: 1">108 s</span></dd>
+<dt>uju</dt><dd><span class="bar uju" style="--share: 0.048">5 s</span></dd>
 </dl>
 
 The definitions are the same, and so are the results. [How it was measured](why-uju.md#how-the-speed-was-measured)
