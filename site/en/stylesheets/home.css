@@ -1,0 +1,66 @@
+/* 색은 두 대시보드(DESIGN.md)와 같습니다. 두 언어 폴더에 같은 파일이 있습니다. */
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: #fcfcfa;
+  --md-primary-fg-color: #473db8;
+  --md-accent-fg-color: #473db8;
+}
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #17181e;
+  --md-primary-fg-color: #9590f9;
+  --md-primary-bg-color: #17172c;
+  --md-accent-fg-color: #9590f9;
+}
+/* 테마가 링크의 색을 두 속성으로 정하므로 여기서도 둘을 적습니다. */
+[data-md-color-scheme="default"][data-md-color-primary] { --md-typeset-a-color: #473db8; }
+[data-md-color-scheme="slate"][data-md-color-primary] { --md-typeset-a-color: #9590f9; }
+
+/* 첫 화면 */
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 2.4rem;
+  align-items: center;
+  margin: 1.6rem 0 3rem;
+}
+.md-typeset .home-hero h1 {
+  margin: 0 0 1rem;
+  color: inherit;
+  font-size: clamp(1.7rem, 3.6vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  word-break: keep-all;
+}
+.md-typeset .home-hero p { max-width: 34rem; }
+.md-typeset .home-hero .md-button { margin: 0.4rem 0.3rem 0 0; }
+.md-typeset .home-hero .highlight { margin: 0; }
+
+.md-typeset .home-board { margin: 0 0 3.2rem; max-width: none; width: 100%; }
+.home-board img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #e4e2dc;
+  border-radius: 12px;
+}
+[data-md-color-scheme="slate"] .home-board img { border-color: #2f2f3a; }
+.md-typeset .home-board figcaption { max-width: none; margin: 0.8rem 0 0; font-style: normal; text-align: left; }
+[data-md-color-scheme="default"] .home-board .only-dark,
+[data-md-color-scheme="slate"] .home-board .only-light { display: none; }
+
+.md-typeset .home-why dl {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+  margin: 0 0 3rem;
+}
+.md-typeset .home-why :is(dt, dd) { margin: 0; padding: 0.9rem 0; border-top: 1px solid var(--md-default-fg-color--lightest); }
+.md-typeset .home-why dt { padding-right: 1.5rem; font-weight: 700; word-break: keep-all; }
+.md-typeset .home-why dd > p { margin: 0; max-width: 38rem; }
+
+@media (max-width: 52rem) {
+  .home-hero { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; margin-top: 0.4rem; }
+  .md-typeset .home-why dl { grid-template-columns: minmax(0, 1fr); }
+  .md-typeset .home-why dd { padding-top: 0; border-top: 0; }
+  .md-typeset .home-why dt { padding-bottom: 0.2rem; }
+}
