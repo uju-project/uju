@@ -12,6 +12,8 @@ import pyarrow.parquet as pq
 import pytest
 from modelfolder import json_document, write_work_folder
 
+from uju.run import aggregate
+
 pytestmark = pytest.mark.slow
 
 
@@ -216,6 +218,56 @@ def test_a_policy_with_no_month_left_is_zero_and_does_not_fail(tmp_path) -> None
     assert by_scenario["pair(1)"].tolist() == [3.0, 6.0]
     assert by_month["owed"].tolist()[:2] == [118.0, 111.0]
     assert by_month["pair(1)"].tolist()[:2] == [4.5, 3.0]
+
+
+def test_recorded_times_keep_their_columns_in_any_order(tmp_path) -> None:
+    """시점을 순서 없이 적고 변수마다 다르게 적어도 컬럼마다 제 시점의 값이고, 계산이 끝난 뒤의 시점은 0 입니다."""
+    folder = write_work_folder(
+        tmp_path,
+        SPAN_MODEL,
+        vars={"pair": [9, 0, 4], "owed": [6, 1, 25, 0]},
+        policies={"P": {"SINCE": [0, 7, 3, 12], "TERM": [12, 8, 30, 8]}},
+        projection_months=40,
+        num_scenarios=2,
+    )
+    folder.uju("run")
+    by_policy, by_scenario = folder.output("by_policy"), folder.output("by_scenario")
+    pairs = [f"{label}({item})" for label in ("pair(9)", "pair", "pair(4)") for item in (0, 1)]
+    assert list(by_policy.columns) == list(by_scenario.columns) == [*pairs, "owed(6)", "owed(1)", "owed(25)", "owed"]
+    # `owed(t)` 는 t 부터 계산의 끝 앞까지의 합이고, 시나리오와 무관합니다.
+    assert by_policy["owed(6)"].tolist() == [51.0, 0.0, 399.0, 0.0]
+    assert by_policy["owed(1)"].tolist() == [66.0, 0.0, 429.0, 0.0]
+    assert by_policy["owed(25)"].tolist() == [0.0, 0.0, 57.0, 0.0]
+    assert by_policy["owed"].tolist() == [66.0, 7.0, 432.0, 0.0]
+    assert by_policy["pair(9)(0)"].tolist() == [10.0, 0.0, 13.0, 0.0]
+    assert by_policy["pair(4)(1)"].tolist() == [1.5, 0.0, 1.5, 0.0]
+    assert by_scenario["pair(0)"].tolist() == [13.0, 13.0]
+    assert by_scenario["pair(9)(1)"].tolist() == [2.0, 4.0]
+    assert by_scenario["owed(6)"].tolist() == [450.0, 450.0]
+
+
+def test_many_times_of_many_scenarios_are_added_in_blocks(tmp_path) -> None:
+    """저장 시점의 값이 한 번에 더하는 크기(`SNAPSHOT_BLOCK_BYTES`)보다 커서 나눠 더해도 모든 시점을 한 번씩 더합니다."""
+    times, scenarios = range(20), 20000
+    assert 8 * 2 * len(times) * scenarios > aggregate.SNAPSHOT_BLOCK_BYTES
+    folder = write_work_folder(
+        tmp_path,
+        SPAN_MODEL,
+        vars={"pair": times},
+        policies={"P": {"SINCE": [0, 2], "TERM": [30, 12]}},
+        projection_months=40,
+        num_scenarios=scenarios,
+    )
+    folder.uju("run")
+    by_policy, by_scenario = folder.output("by_policy").to_numpy(), folder.output("by_scenario").to_numpy()
+    # 둘째 계약은 시점 2 에서 시작해 12 에서 끝나므로 저장 시점 열 개의 값만 있습니다.
+    first = np.array([[t + 1.0, (scenarios + 1) / 2] for t in times])
+    second = np.array([[t + 3.0, (scenarios + 1) / 2] if t < 10 else [0.0, 0.0] for t in times])
+    np.testing.assert_allclose(by_policy, [first.ravel(), second.ravel()], rtol=1e-12)
+    numbers = np.arange(scenarios)[:, np.newaxis] + 1.0
+    computed = np.array([2.0 if t < 10 else 1.0 for t in times])
+    assert (by_scenario[:, 0::2] == first[:, 0] + second[:, 0]).all()
+    assert (by_scenario[:, 1::2] == numbers * computed).all()
 
 
 def test_inspect_reads_the_same_times_as_a_run_at_the_ends_of_the_span(tmp_path) -> None:

@@ -10,6 +10,7 @@ from __future__ import annotations
 import dataclasses
 
 from ...ir import nodes as ir
+from ...ir.valuetypes import FLOAT, UNKNOWN, ValueType
 from ...lanes import current_lanes
 from ...tables.codes import GRID_REF_WIDTH
 from ..emit.values import T, Val, c_float, leaf_type
@@ -51,7 +52,7 @@ class Inputs(Vectors):
 
     def _host_input(self, node: ir.InputRead, name: str | None = None) -> Val:
         """호스트가 읽는 값입니다. 필드의 이름을 C 가 만들면 `name` 이 그 코드입니다."""
-        found = self.inference.type_of(node).kind
+        found = self._input_type(node).kind
         kind = INFERRED_KINDS.get(found)
         if kind is None:
             raise self.fail(node, f"the value of the input read {node.method} is not a scalar ({found})")
@@ -62,6 +63,21 @@ class Inputs(Vectors):
         if name is None:
             return self.read_place(f"uju_input(ctx, st, IN_{self.name}_{position})", t)
         return self.read_place(f"uju_named_input(ctx, st, IN_{self.name}_{position}, {name})", t)
+
+    def _input_type(self, node: ir.InputRead) -> ValueType:
+        """호스트가 읽는 값의 타입입니다. 기본값이 없어 타입을 모르면, 그 값을 그대로 반환하는 정의의 주석을 따릅니다.
+
+        파일의 값이 주석과 다른 종류이면 :func:`write_scalar` 가 쓰지 않고 그 정의를 해석기가 계산합니다. 커널의
+        호스트는 그렇게 되돌리지 못하고 값을 바꾸므로, 커널로 옮기는 정의는 주석을 따르지 않습니다.
+        """
+        found = self.inference.type_of(node)
+        if found != UNKNOWN:
+            return found
+        if not any(isinstance(part, ir.Return) and part.value is node for part in ir.walk(self.definition.body)):
+            return UNKNOWN
+        declared = self.inference.returns
+        # 계약 필드와 전역 값의 수는 실수로 읽습니다(`Uju.policy_field`).
+        return FLOAT if declared.is_number else declared
 
     # ---- 표의 원소 -------------------------------------------------------------------------------
 

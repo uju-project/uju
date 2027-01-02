@@ -295,6 +295,25 @@ def test_the_scenario_that_reads_a_wrong_time_is_named(name, scenario, message, 
     assert (failure.definition, failure.scenario, failure.error_type) == (name, scenario, IndexError)
 
 
+class LaneFieldWithoutDefault(Uju):
+    """시나리오마다 계산하는 정의가 계약 필드를 기본값 없이 읽습니다."""
+
+    @property
+    def flag(self) -> bool:
+        if self.scenario_id == 0:
+            return True
+        return self.policy_field("FLAG")
+
+    def out(self, t: int) -> float:
+        return 1.0 if self.flag else 0.0
+
+
+def test_a_lane_field_without_a_default_is_refused(build_dir) -> None:
+    """주석을 믿고 옮기면, 파일의 값이 문자 `"0"` 일 때 커널은 거짓으로 읽고 Python 은 참으로 읽습니다."""
+    with pytest.raises(CompileError, match="is not a scalar"):
+        Compiled(LaneFieldWithoutDefault, build_dir, lanes=4, outputs=["out"])
+
+
 class OppositeLoops(Uju):
     """앞 시점부터 계산하는 정의와 마지막 시점부터 계산하는 정의가 서로 읽는 모델입니다."""
 

@@ -113,6 +113,12 @@ class Vectors(Texts):
         operands = [test, self._operand(a, node), self._operand(b, node)]
         return self._elementwise("f", "{} ? {} : {}".format, operands, node)
 
+    def call_builtins_len(self, node: ir.Call) -> Val:
+        (value,) = self.arguments(node, 1)
+        if value.t.kind not in ("array", "vector"):
+            raise self.fail(node, f"len() of a value of kind {value.t.kind}")
+        return self.constant(value.t.shape[0])
+
     # ---- 시나리오 축 -----------------------------------------------------------------------------
 
     def call_uju_lane_at(self, node: ir.Call) -> Val:

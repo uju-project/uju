@@ -17,10 +17,12 @@
 from __future__ import annotations
 
 import contextlib
+import functools
 from collections.abc import Collection, Iterator
 
 from ...ir import nodes as ir
 from ..emit.fills import FillRecord
+from ..emit.functions import CompiledFunction, CompiledFunctions, in_order
 from ..emit.writer import Writer
 from ..failures import CompileError
 from ..lanefacts import LaneFacts
@@ -28,7 +30,7 @@ from ..layout import Field, ValueShape, align, value_shape
 from ..plan import Plan
 from ..schedule import CONST, LANE
 from .emitter import KernelEmitter
-from .functions import CompiledFunction, CompiledFunctions, in_order
+from .functions import FunctionEmitter
 from .layout import ARGS, HostSeries, HostText, HostValue, Layout, Site, Slot
 
 _STATE = """\
@@ -130,7 +132,7 @@ class Program:
         #: 0 에서 시작하는 저장소를 채운 결과입니다. 개발 도구가 씁니다.
         self.fills: dict[str, list[FillRecord]] = {}
         #: 정의가 부르는 함수입니다.
-        self.functions = CompiledFunctions(self)
+        self.functions = CompiledFunctions(functools.partial(FunctionEmitter, self))
         self._called: dict[str, CompiledFunction] = {}
         self._functions = [self._function(name) for name in plan.kernel]
         self._runners = [self._runner(program) for program in (CONST, LANE)]

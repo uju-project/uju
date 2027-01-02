@@ -284,7 +284,7 @@ class Runtime:
             outside = time_axis < span.calc_end if self._has_calc_end else span.length <= span.origin
             return span.origin + projection < span.full_end, outside
         end = span.calc_end if self._has_calc_end else span.origin + projection
-        lost = any(span.length <= span.origin + spec.time_index < end for spec in self.selection.snapshots)
+        lost = any(span.length <= span.origin + time < end for time in self.selection.time_indices)
         return self._has_calc_end and projection < span.calc_end, lost
 
 
@@ -422,7 +422,7 @@ class Shard:
         group: int,
     ) -> None:
         """계약 하나를 계산해 더합니다. 실패하면 이유를 적고 넘어갑니다."""
-        model, position = self.runtime.model, f"{row + 1}/{len(totals.by_policy)}"
+        model, position = self.runtime.model, f"{row + 1}/{totals.policies}"
         started = time.perf_counter()
         try:
             model.policy_id = policy_id
