@@ -1,5 +1,21 @@
 # ujucluster changelog
 
+## 0.3.0
+
+The web page has a new look. Scheduling, the command line and the configuration file are unchanged.
+
+- **New look.** The page has a lighter design with the same controls everywhere, and the font is included, so it looks the same on every PC. Short notices now appear at the bottom right.
+
+The sidebar opens unfolded once after the upgrade, even if you had folded it.
+
+Upgrade the coordinator and the agents of all nodes together: a node with another version of ujucluster gets no work. Let running jobs end and drain the nodes first, as described in [Upgrading ujucluster](https://github.com/uju-project/uju/blob/ujucluster/v0.3.0/apps/ujucluster/README.md#failures-and-outages). You do not have to upgrade uju on the nodes at the same time. Then upgrade each user PC:
+
+```console
+uv tool install ujucluster==0.3.0 --with uju==<uju version of the nodes>
+```
+
+Read more in the [documentation](https://uju-project.github.io/uju/ujucluster/).
+
 ## 0.2.0
 
 The first public release of ujucluster, a job scheduler that spreads uju runs across Windows compute nodes.
