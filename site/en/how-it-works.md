@@ -114,7 +114,7 @@ The same class can be computed in two ways, and the two are tested against each 
   `Model.compute` and ujuboard use it. It is slow, it needs no build, and an exception points to the
   line in your model.
 
-Two runs of the same build on the same machine give byte-identical results; between Windows and Linux
+Two runs of the same build on the same machine give byte-identical results; between operating systems
 the last bit of some values can differ (see [Performance](performance.md)). The engine and the Python
 path use two implementations of the real power, `exp` and `log`, which can differ in the last bit. Most
 values are bit-identical and the others agree to about 1e-15 relative; a value that is a small difference

@@ -1,6 +1,6 @@
 """C 소스를 zig 의 clang(`ziglang` 패키지)으로 컴파일해 공유 라이브러리를 만듭니다.
 
-같은 소스는 Windows 의 `.dll` 과 Linux 의 `.so` 에서 같은 값을 냅니다. 커널의 실수 함수는 런타임에 들어
+같은 소스는 Windows 의 `.dll`, Linux 의 `.so`, macOS 의 `.dylib` 에서 같은 값을 냅니다. 커널의 실수 함수는 런타임에 들어
 있어(`runtime/uju_pow.h`, `runtime/uju_libm.h`) 플랫폼의 수학 라이브러리를 부르지 않습니다. 해석기와 값을 비교하는 검사
 모드(`check=True`)만 수학 라이브러리를 부릅니다.
 """
@@ -11,16 +11,16 @@ import contextlib
 import hashlib
 import importlib.metadata
 import os
+import platform
 import shutil
 import subprocess
 import sys
 import sysconfig
 from pathlib import Path
+from typing import NamedTuple
 
 #: 생성한 C 소스가 포함하는 헤더 파일의 폴더입니다.
 RUNTIME_DIR = Path(__file__).resolve().parent / "runtime"
-#: CPU 의 이름입니다. zig 는 밑줄로 적습니다. 이 값은 AVX2 가 있는 CPU 입니다.
-DEFAULT_ISA = "x86_64_v3"
 
 FLAGS = (
     "-O2",
@@ -43,28 +43,45 @@ class ToolchainError(RuntimeError):
     """C 컴파일러가 없거나 컴파일이 실패했습니다."""
 
 
+class Target(NamedTuple):
+    """엔진을 컴파일하는 대상입니다. 이름은 zig 의 것입니다."""
+
+    triple: str
+    cpu: str
+    suffix: str
+
+
+#: AVX2 가 있는 x86-64 CPU 입니다.
+_AVX2 = "x86_64_v3"
+
+#: 엔진을 빌드하는 운영체제(`sys.platform`)와 아키텍처입니다.
+_TARGETS = {
+    ("win32", "x86_64"): Target("x86_64-windows-gnu", _AVX2, ".dll"),
+    ("linux", "x86_64"): Target("x86_64-linux-gnu", _AVX2, ".so"),
+    ("darwin", "arm64"): Target("aarch64-macos", "apple_m1", ".dylib"),
+    ("darwin", "x86_64"): Target("x86_64-macos", _AVX2, ".dylib"),
+}
+
+
 def build_library(
     source: str,
     out_dir: Path,
     *,
-    isa: str = DEFAULT_ISA,
-    target: str | None = None,
     name: str = "uju_kernel",
     cache_dir: Path | None = None,
     extra_flags: tuple[str, ...] = (),
 ) -> Path:
-    """소스를 컴파일해 `out_dir/<name>-<지문>.<so|dll>` 을 만듭니다. 이미 있으면 컴파일하지 않습니다.
+    """소스를 컴파일해 `out_dir/<name>-<지문>.<so|dll|dylib>` 을 만듭니다. 이미 있으면 컴파일하지 않습니다.
 
     `cache_dir` 는 빌드 폴더들이 함께 쓰는 캐시입니다. 기록 변수를 바꿨다가 되돌리면 빌드 폴더는 새로 생기지만 C 소스는
     같으므로, 컴파일하지 않고 캐시에서 복사합니다. 캐시에 쓰지 못해도 빌드는 성공합니다. `extra_flags` 는 속도를 잴 때
     더하는 플래그입니다.
     """
-    target = target or host_target()
-    flags = [*FLAGS, *extra_flags, f"-march={isa}", "-target", target, "-shared"]
-    if "windows" not in target:
+    triple, cpu, suffix = host_target()
+    flags = [*FLAGS, *extra_flags, f"-march={cpu}", "-target", triple, "-shared"]
+    if sys.platform != "win32":
         flags.append("-fPIC")
     key = _fingerprint(source, flags)
-    suffix = _library_suffix(target)
     library = out_dir / f"{name}-{key}{suffix}"
     if library.is_file():
         return library
@@ -89,9 +106,10 @@ def platform_tag() -> str:
     컴파일할 수 없는 플랫폼에도 이름이 있습니다. 지문을 계산하다 실패하면 원인을 알리는 오류가 나지 않습니다.
     """
     try:
-        return f"{host_target()}:{DEFAULT_ISA}"
+        target = host_target()
     except ToolchainError:
-        return f"{sys.platform}:{DEFAULT_ISA}"
+        return f"{sys.platform}:{_architecture()}"
+    return f"{target.triple}:{target.cpu}"
 
 
 def zig_command() -> list[str]:
@@ -109,25 +127,25 @@ def zig_version() -> str:
     return importlib.metadata.version("ziglang")
 
 
-def host_target() -> str:
-    """이 Python 을 가리키는 zig 의 이름입니다. 엔진은 x86-64 의 Windows 와 Linux 에서만 빌드하고 실행합니다.
+def host_target() -> Target:
+    """이 Python 에서 실행할 엔진의 컴파일 대상입니다. 엔진을 빌드하지 않는 플랫폼이면 중단합니다."""
+    target = _TARGETS.get((sys.platform, _architecture()))
+    if target is None:
+        raise ToolchainError(f"Artifacts cannot be built for this Python: {sys.platform}, {_architecture()}")
+    return target
+
+
+def _architecture() -> str:
+    """이 Python 의 아키텍처입니다.
 
     엔진은 이 프로세스에 올리므로 컴퓨터의 프로세서가 아니라 Python 의 아키텍처를 봅니다. ARM 컴퓨터에서 도는 x64 Python 은
     x86-64 입니다.
     """
-    if sys.platform == "win32":
-        target = "x86_64-windows-gnu"
-    elif sys.platform.startswith("linux"):
-        target = "x86_64-linux-gnu"
-    else:
-        raise ToolchainError(f"Artifacts cannot be built on this platform: {sys.platform}")
-    if sysconfig.get_platform().rpartition("-")[2] not in ("amd64", "x86_64"):
-        raise ToolchainError(f"Artifacts cannot be built for this Python: {sysconfig.get_platform()}")
-    return target
-
-
-def _library_suffix(target: str) -> str:
-    return ".dll" if "windows" in target else ".so"
+    if sys.platform == "darwin":
+        # macOS 의 Python 은 파일 하나에 두 아키텍처를 담기도 합니다(`universal2`). 이 값은 지금 실행 중인 쪽입니다.
+        return platform.machine()
+    name = sysconfig.get_platform().rpartition("-")[2]
+    return "x86_64" if name == "amd64" else name
 
 
 def _fingerprint(source: str, flags: list[str]) -> str:

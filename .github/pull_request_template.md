@@ -2,7 +2,7 @@
 
 ## 테스트
 
-- 전체 테스트: `uv run pytest` 를 실행한 곳(Linux 또는 Windows)과 결과
+- 전체 테스트: `uv run pytest` 를 실행한 곳(Linux, Windows, macOS)과 결과
 - 값 관문: 결과, 또는 해당하지 않는 이유
 - 리뷰: `/code-review` 결과(중간·높음 등급). 중요 지적은 고친 커밋이나 오탐인 이유
 - 높음 등급: 사용자 확인, 보안 경로는 `/security-review` 결과

@@ -23,7 +23,8 @@ class Model(Uju):
 
 ## Install
 
-uju needs Python 3.12 or later, on Windows or Linux with an x86-64 processor (AVX2). The C compiler comes
+uju needs Python 3.12 or later, on Windows, Linux or macOS, with an x86-64 processor (AVX2) or, on a Mac,
+Apple silicon. The C compiler comes
 with it as a Python package.
 
 ```console

@@ -194,7 +194,7 @@ class Model(Uju):
 - **Numbers.** `int`, `float`, `min`, `max`, `abs`, and the functions of `math`: roots, exponentials, logarithms,
   trigonometric and hyperbolic functions, `erf`, `floor`, `isnan` and others. The engine has its own implementation
   for the calculation over time; a property that reads a table or a policy field uses the math library of the
-  operating system, so its last bit can differ between Windows and Linux. Outside the domain of a function the engine gives NaN or an infinity,
+  operating system, so its last bit can differ between operating systems. Outside the domain of a function the engine gives NaN or an infinity,
   where Python's `math` raises.
 - **Arrays.** Operators, comparisons, slices and about 70 NumPy functions work on whole arrays with NumPy's
   broadcasting rules, and `x.sum()` is the same as `np.sum(x)`. The shape of an array must be known when the model is

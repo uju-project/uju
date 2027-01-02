@@ -47,5 +47,5 @@ description: >-
 
 - 상한까지 했는데 기준을 넘지 못했으면 사용자가 고릅니다. 선택지는 고치고 그 수정만 확인한 뒤 출시하기, 한 회차 더 하기, 지금 출시하고 남은 것은 이슈로 두기입니다.
 - **마지막 회차의 문제를 고친 수정도 맥락을 모르는 리뷰어가 확인합니다.** 수정이 새 문제를 만든 일이 있었습니다.
-- 점검한 저장소의 `main` 에서 CI 의 Linux 와 Windows 테스트가 통과했는지 확인합니다. Windows 에서만 드러나는 경로(UNC 의 `os.replace`, `os.startfile`, 쓰기 권한, POSIX 전용 `chown`)는 클라우드의 Linux 테스트로 확인할 수 없습니다.
+- 점검한 저장소의 `main` 에서 CI 의 Linux, Windows, macOS 테스트와 `values` 작업이 통과했는지 확인합니다. Windows 에서만 드러나는 경로(UNC 의 `os.replace`, `os.startfile`, 쓰기 권한, POSIX 전용 `chown`)는 클라우드의 Linux 테스트로 확인할 수 없습니다.
 - 사용자가 승인하면 스킬 `release` 대로 버전과 다른 배포물의 하한(`uju>=X.Y.Z`)을 올리고, 점검 이슈에 모은 변화로 `CHANGELOG.md` 의 소개 글을 씁니다. wheel 은 「Release」 워크플로로 올립니다(스킬 `release`).

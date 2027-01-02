@@ -186,22 +186,15 @@ def test_a_missing_compiler_warns_but_does_not_fail(monkeypatch) -> None:
     assert report.exit_code == 0
 
 
-@pytest.mark.parametrize(
-    ("module", "name", "value", "word"),
-    [
-        ("sys", "platform", "darwin", "platform: darwin"),
-        ("sysconfig", "get_platform", lambda: "win-arm64", "Python: win-arm64"),
-    ],
-)
-def test_a_machine_that_cannot_build_the_engine_fails(monkeypatch, module, name, value, word) -> None:
-    """엔진을 빌드할 수 없는 운영체제나 Python 에서는 컴파일러가 설치돼 있어도 `[error]` 입니다."""
-    monkeypatch.setattr(getattr(toolchain, module), name, value)
+def test_a_machine_that_cannot_build_the_engine_fails(monkeypatch) -> None:
+    """엔진을 빌드할 수 없는 운영체제에서는 컴파일러가 설치돼 있어도 `[error]` 입니다."""
+    monkeypatch.setattr(toolchain.sys, "platform", "freebsd14")
 
     report = doctor.report()
     check = _by_name(report, "compiler")
     assert check.status == doctor.ERROR
-    assert word in check.message
-    assert "Windows and Linux" in check.message
+    assert "Python: freebsd14" in check.message
+    assert "Windows, Linux and macOS" in check.message
     assert report.exit_code == 1
 
 

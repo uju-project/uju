@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import os
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -100,6 +101,31 @@ def test_unreadable_memory_is_not_an_error(meminfo, tmp_path, monkeypatch):
     monkeypatch.setattr(uju_machine.sys, "platform", "linux")
     monkeypatch.setattr(uju_machine, "Path", lambda _: path)
     assert uju_machine.available_memory_bytes() is None
+
+
+_VM_STAT = """Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                3000.
+Pages active:                            400000.
+Pages inactive:                          390000.
+Pages speculative:                         7000.
+Pages wired down:                        120000.
+"Translation faults":                 123456789.
+"""
+
+
+@pytest.mark.parametrize(("output", "pages"), [(_VM_STAT, 400_000), ("", None)], ids=["pages", "no pages"])
+def test_macos_memory_is_read_from_vm_stat(output, pages, monkeypatch):
+    """빈 페이지와 최근에 쓰지 않은 페이지를 더합니다."""
+    sizes = {"SC_PAGE_SIZE": 16384, "SC_PHYS_PAGES": 1_048_576}
+    monkeypatch.setattr(uju_machine.sys, "platform", "darwin")
+    monkeypatch.setattr(uju_machine.os, "sysconf", sizes.__getitem__, raising=False)
+    monkeypatch.setattr(
+        uju_machine.subprocess, "run", lambda command, **_: subprocess.CompletedProcess(command, 0, output)
+    )
+
+    memory = uju_machine.physical_memory()
+
+    assert memory == (None if pages is None else (16 * 1024**3, pages * 16384))
 
 
 # =============================================================================

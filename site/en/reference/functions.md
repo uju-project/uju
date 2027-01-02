@@ -256,7 +256,7 @@ codes. Ordering comparisons, indexing and string methods are not accepted.
 
 The engine has its own implementation of these functions for the calculation over time. A property that reads a
 table or a policy field uses the math library of the operating system, so its last bit can differ between
-Windows and Linux. An
+operating systems. An
 argument outside the domain, or a result that is too large, gives NaN or an infinity in the engine, while
 Python's `math` raises an error, so `uju inspect` stops there. The NumPy functions below give NaN or an
 infinity in both.

@@ -67,6 +67,7 @@ dev = true
 
 클라우드 세션은 Linux 입니다. 아래를 바꿨으면 「확인하지 못함」으로 적습니다.
 
-- 경로, 자식 프로세스, 인코딩, 파일 잠금: CI 의 Windows 테스트 결과를 봅니다.
+- 경로, 자식 프로세스, 인코딩, 파일 잠금: CI 의 Windows 와 macOS 테스트 결과를 봅니다.
+- 운영체제와 프로세서에 따라 값이 같은지: CI 의 `values` 작업이 예제의 결과를 비교합니다.
 - ujucluster 에이전트의 Windows 로그온과 HPC Pack: 실제 노드에서만 확인됩니다. 앱 README 「Not yet verified on real nodes」 에 있습니다.
 - 실제 모델의 값: uju 를 쓰는 저장소가 uju 의 버전을 올릴 때 확인합니다.

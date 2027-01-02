@@ -2,10 +2,12 @@
 
     <빌드 폴더>/
       main.py                           빌드의 사실을 적은 리터럴(:class:`uju.build.layout.BuildFacts`)과 실행기 호출
-      engine/<상품>-<키>.so|.dll        커널(`uju.compiler.kernel`)
-      engine/<상품>-prep-<키>.so|.dll   준비 프로그램(`uju.compiler.prep`). 계약 상수를 계산합니다
+      engine/<상품>-<키>.so             커널(`uju.compiler.kernel`)
+      engine/<상품>-prep-<키>.so        준비 프로그램(`uju.compiler.prep`). 계약 상수를 계산합니다
       engine/<상품>.pickle              실행기가 읽는 IR, 저장 배치(`Layout`, `PrepLayout`), 실행 사실
       <package>/                        모델 패키지 사본. C 로 옮기지 못한 정의를 해석기가 여기서 읽습니다
+
+라이브러리의 확장자는 Windows 에서 `.dll`, macOS 에서 `.dylib` 입니다.
 
 실행 전 점검, 워커 메모리 추정, 재시도, 병합은 모델을 임포트하지 않고 `main.py` 의 리터럴만 읽습니다.
 
@@ -38,7 +40,7 @@ from uju.compiler.kernel.program import Program
 from uju.compiler.layout import value_shape
 from uju.compiler.plan import Plan, build_plan
 from uju.compiler.prep.program import PrepProgram, prep_closure
-from uju.compiler.toolchain import DEFAULT_ISA, build_library
+from uju.compiler.toolchain import build_library, host_target
 from uju.ir.model import ModelIR, build_model_ir
 from uju.lanes import current_lanes
 from uju.plural import counted
@@ -282,7 +284,7 @@ class _Compiler:
 
     def _build(self, source: str, name: str) -> _Library:
         started = time.perf_counter()
-        path = build_library(source, self.engine_dir, isa=DEFAULT_ISA, name=name, cache_dir=self.cache_dir)
+        path = build_library(source, self.engine_dir, name=name, cache_dir=self.cache_dir)
         return _Library(path, time.perf_counter() - started)
 
 
@@ -335,7 +337,7 @@ class _ProductPrograms:
         kernel, prep = self.kernel_library.result(), self.prep_library.result()
         compiled, interpreted = len(self.prep.layout.entries), len(self.prep.layout.interpreted)
         print(
-            f"  [{self.name}] kernel {kernel.describe()}, prep program {prep.describe()}, lanes {LANES}, {DEFAULT_ISA}"
+            f"  [{self.name}] kernel {kernel.describe()}, prep program {prep.describe()}, lanes {LANES}, {host_target().cpu}"
         )
         print(
             f"    {len(self.plan.kernel)} kernel definitions, {len(self.plan.host)} host definitions "

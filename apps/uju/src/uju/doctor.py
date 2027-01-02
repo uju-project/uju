@@ -116,7 +116,10 @@ def _check_compiler() -> Check:
         toolchain.host_target()
     except toolchain.ToolchainError as error:
         status = ERROR
-        message = f"{error}. The engine is built and run on Windows and Linux with an x86-64 processor (AVX2)."
+        message = (
+            f"{error}. The engine is built and run on Windows, Linux and macOS with an x86-64 "
+            "processor (AVX2), and on macOS with Apple silicon."
+        )
         return Check("compiler", status, message, fields=versions, facts=versions)
     if installed:
         status, message = OK, f"ziglang {versions['ziglang']}, numpy {versions['numpy']}"

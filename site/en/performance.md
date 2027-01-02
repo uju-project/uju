@@ -30,7 +30,7 @@ offset. There are no dictionaries, no caches to check, and no objects created pe
   only ever compares them for equality.
 - The storage is allocated once per run and reused for every policy and scenario.
 - The C compiler comes with uju as a Python package, so nothing else has to be installed to build the
-  engine. It compiles with `-O2` for x86-64 with AVX2, on Windows and Linux.
+  engine. It compiles with `-O2` for x86-64 with AVX2, and for Apple silicon on a Mac that has it.
 
 ## 3. Each value is computed once, at its own level
 
@@ -115,11 +115,11 @@ Optimizations that would change results are turned off on purpose.
 - No fast-math, and no fusing of multiplication and addition into one instruction, which would give
   different last bits on different processors.
 - The engine carries its own implementation of the real power, `exp` and `log` rather than calling the
-  platform's math library, so the calculation over time gives the same bits from a Windows `.dll` and a
-  Linux `.so` built from the same source.
+  platform's math library, so the calculation over time gives the same bits from the same source on
+  Windows, Linux and macOS, on Intel, AMD and Apple processors.
 - A property that reads a table or a policy field is computed by the preparation program, which calls
   the math library of the operating system, as Python does. Its real powers and logarithms can differ in
-  the last bit between Windows and Linux, and between versions of the operating system. Compare such
+  the last bit between operating systems, and between versions of one. Compare such
   runs with a tolerance: `uju compare A B --rtol 1e-9`.
 - Splitting a run by policy gives byte-identical `by_policy` results. Sums across policies are running
   sums, so they differ by rounding when the order of addition changes, and the difference grows with the

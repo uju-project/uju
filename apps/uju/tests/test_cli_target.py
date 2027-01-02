@@ -522,7 +522,7 @@ def _generated(entry: Path) -> dict[str, bytes]:
         if path.is_file()
         and "__pycache__" not in path.parts
         and path.name != buildcache.ENTRY_MARKER
-        and path.suffix not in (".so", ".dll")
+        and path.suffix not in (".so", ".dll", ".dylib")
     }
 
 
