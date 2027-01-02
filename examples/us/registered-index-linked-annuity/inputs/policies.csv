@@ -1,0 +1,16 @@
+issue_age,sex,premium,policy_count,term_years,crediting,rate,protection,participation,rate_resets,interim_method,reprice_budget,scenario,withdrawal_rate,withdrawal_month,withdrawal_amount
+60,M,100000.0,1.0,6,CAP,1.0,0.1,1.0,False,PORTFOLIO,False,RISE,0.0,0,0.0
+60,M,100000.0,1.0,6,CAP,1.0,0.1,1.0,False,PORTFOLIO,False,FALL,0.0,36,8000.0
+60,M,100000.0,1.0,6,CAP,1.0,0.1,1.0,False,PORTFOLIO,False,RISE,0.02,0,0.0
+75,F,100000.0,1.0,1,STEP,0.08,0.1,1.0,False,PORTFOLIO,False,RISE,0.02,0,0.0
+75,M,100000.0,1.0,1,EDGE,0.06,0.1,1.0,False,PORTFOLIO,False,FALL,0.02,0,0.0
+75,F,100000.0,1.0,1,FLOOR,0.12,0.1,1.0,False,PORTFOLIO,False,FALL,0.02,0,0.0
+80,M,100000.0,1.0,6,CAP,1.0,0.1,1.0,False,DISCOUNTED,False,FALL,0.02,0,0.0
+80,F,100000.0,1.0,6,CAP,1.0,0.1,1.0,False,OPTIONS,False,FALL,0.02,0,0.0
+80,M,50000.0,1.0,1,CAP,0.1,0.1,1.0,False,TIME,False,JUMP,0.0,0,0.0
+80,F,100000.0,1.0,6,CAP,1.0,0.1,1.0,False,PORTFOLIO,True,RISE,0.02,0,0.0
+80,M,100000.0,1.0,6,CAP,0.6,0.2,1.1,False,PORTFOLIO,False,RISE,0.02,0,0.0
+81,M,100000.0,1.0,6,CAP,0.0,0.1,1.0,False,PORTFOLIO,False,FALL,0.02,0,0.0
+80,F,100000.0,1.0,6,CAP,1.0,0.1,1.0,True,PORTFOLIO,False,RISE,0.02,0,0.0
+80,M,100000.0,1.0,6,CAP,1.0,0.1,1.0,False,PORTFOLIO,False,RISE,0.0,24,20000.0
+60,M,100000.0,1.0,6,CAP,1.0,0.1,1.0,False,TIME,False,DIP,0.0,0,0.0

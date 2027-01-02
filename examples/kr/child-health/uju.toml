@@ -1,0 +1,21 @@
+# Settings for this work folder. `uju config show` prints the values uju will use.
+
+[build]
+dir = 'build/default'
+
+[run]
+# The valuation date is the issue date of every policy. 1321 months reach the end of cover at age 110 from
+# before birth, the longest in data/policies, and the month after it.
+valuation_year = 2026
+valuation_month = 12
+projection_months = 1321
+
+# Where to find tables and policies, and where to write results.
+table_dirs = ['data/tables']
+policy_dir = 'data/policies'
+out_dir = 'out'
+
+# What to save. `time = 0` is the first policy month.
+[[run.vars]]
+name = "net_cash_flow"
+range = { start = 0, end = 1320, step = 1 }

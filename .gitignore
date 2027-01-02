@@ -37,11 +37,11 @@ Thumbs.db
 # Machine-specific settings, created by `uju config init`
 uju.toml
 # The settings of an example are part of the example.
-!/examples/*/uju.toml
+!/examples/**/uju.toml
 # Inputs, results and the lock file that appear when an example is run in place.
-/examples/*/data/
-/examples/*/out/
-/examples/*/uv.lock
+/examples/**/data/
+/examples/**/out/
+/examples/**/uv.lock
 ujucluster.toml
 
 # Frontend
@@ -55,6 +55,7 @@ uju-*.toml
 # Model inputs and outputs
 *.parquet
 *.csv
+!examples/**/inputs/*.csv
 
 # Screenshots taken while checking a screen
 .playwright-mcp/

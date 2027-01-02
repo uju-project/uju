@@ -1,0 +1,4 @@
+issue_age,sex,rate_class,face_amount,benefit_form,yearly_premium,premium_load,policy_count,elapsed_months,first_account,first_loan
+35,M,StdNT,100000.0,LEVEL,1800.0,0.06,1.0,0,0.0,0.0
+35,M,StdNT,100000.0,INCREASING,1800.0,0.06,1.0,0,0.0,0.0
+35,M,StdNT,100000.0,LEVEL,1800.0,0.06,1.0,120,15000.0,2000.0

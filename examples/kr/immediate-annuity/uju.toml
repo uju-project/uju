@@ -1,0 +1,25 @@
+# Settings for this work folder. `uju config show` prints the values uju will use.
+
+[build]
+dir = 'build/default'
+
+[run]
+# The valuation date is the issue date of every policy. 792 months reach the last age of the mortality table,
+# 110, from the youngest issue age in data/policies, 45.
+valuation_year = 2026
+valuation_month = 12
+projection_months = 792
+
+# Where to find tables and policies, and where to write results.
+table_dirs = ['data/tables']
+policy_dir = 'data/policies'
+out_dir = 'out'
+
+# What to save. `time = 0` is the first policy month.
+[[run.vars]]
+name = "annuity_payments"
+range = { start = 0, end = 791, step = 1 }
+
+[[run.vars]]
+name = "net_cash_flow"
+range = { start = 0, end = 791, step = 1 }

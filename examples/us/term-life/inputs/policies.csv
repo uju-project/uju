@@ -1,0 +1,3 @@
+sex,issue_age,rate_class,term,face_amount,pay_mode,policy_count,jump_mortality
+M,35,StdNT,10,100000.0,A,1.0,3.5
+M,35,StdNT,10,100000.0,A,1.0,0.0

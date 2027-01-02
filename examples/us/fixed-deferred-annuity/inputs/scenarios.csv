@@ -1,0 +1,4 @@
+scenario,reference_yield,market_rate
+BASE,0.065,0.0445
+STRESS,0.1,0.0445
+DIFFERENTIAL,0.1,0.06

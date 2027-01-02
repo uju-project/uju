@@ -1,0 +1,9 @@
+rate_class,sex,mortality_ratio,premium_ratio
+standard,M,1.000000,1.000000
+standard,F,1.000000,1.000000
+nonsmoker,M,0.827692,0.864721
+nonsmoker,F,0.955814,0.963795
+preferred,M,0.723077,0.762599
+preferred,F,0.906977,0.890137
+super_preferred,M,0.583077,0.586207
+super_preferred,F,0.855814,0.846442

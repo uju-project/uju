@@ -1,0 +1,10 @@
+row,event,at_birth,frequency,units,amount,benefit_share
+0,incubator days,0,0.06,8.0,50000.0,0.0
+1,hospital days,0,0.11,7.5,10000.0,0.0
+2,birth defect found,0,0.02,1.0,1000000.0,0.0
+3,birth defect surgery,0,0.008,1.0,1000000.0,0.0
+4,brain haemorrhage,0,0.0016,1.0,0.0,0.2
+5,low birth weight,1,0.012,1.0,0.0,0.1
+6,birth with disability,1,0.002,1.0,0.0,0.2
+7,birth with severe disability,1,0.0006,1.0,0.0,1.0
+8,preterm birth,1,0.0025,1.0,0.0,1.0
