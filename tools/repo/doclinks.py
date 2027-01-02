@@ -11,8 +11,9 @@ from repofiles import rule_documents, shown
 #: 링크를 검사할 문서. 규칙 문서(`repofiles.rule_documents`)도 함께 검사합니다.
 LINK_GLOBS = ("README.md", "CONTRIBUTING.md", "tools/README.md")
 
-#: 배포하는 wheel 에 들어가는 파일. 앱의 `src/` 와, 패키지 설명이 되는 앱 README 입니다.
+#: 배포하는 파일. 앱의 `src/` 와, PyPI 의 설명이 되는 `PYPI.md` 입니다. 앱 README 는 sdist 에 들어갑니다.
 SHIPPED_GLOBS = (
+    "apps/*/PYPI.md",
     "apps/*/README.md",
     "apps/*/src/**/*.py",
     "apps/*/src/**/*.md",

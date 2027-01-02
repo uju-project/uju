@@ -59,6 +59,7 @@ uju-*.toml
 # Screenshots taken while checking a screen
 .playwright-mcp/
 *.png
+!site/en/images/*.png
 *.zip
 
 # Local settings of coding agents, and the engine binary one skill downloads on first use

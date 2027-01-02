@@ -5,6 +5,7 @@ site_description = "A framework for writing actuarial models in Python and runni
 site_url = "https://uju-project.github.io/uju/"
 # Keeps the current page when the language is changed in the header.
 extra_javascript = ["javascripts/language.js"]
+extra_css = ["stylesheets/home.css"]
 docs_dir = "en"
 site_dir = "build"
 nav = [
@@ -38,6 +39,8 @@ nav = [
 ]
 
 [project.theme]
+logo = "images/uju.svg"
+favicon = "images/uju.svg"
 # Use the system fonts. The default loads Google Fonts, which a network without internet access cannot reach.
 font = false
 language = "en"
@@ -72,6 +75,8 @@ alternate = [
 [project.markdown_extensions]
 admonition = {}
 attr_list = {}
+def_list = {}
+md_in_html = {}
 tables = {}
 toc.permalink = true
 pymdownx.highlight.anchor_linenums = true

@@ -1,15 +1,27 @@
-# uju
+---
+title: Actuarial models in Python
+hide:
+  - navigation
+  - toc
+---
 
-**Write an actuarial model as a Python class. Run it as a compiled engine.**
+<div class="home-hero" markdown>
+<div markdown>
+
+# Write an actuarial model as a Python class. Run it as a compiled engine.
 
 uju is a framework for actuarial projection models. You describe each variable once, as a property
 or as a method of time. uju reads the source, works out which variables an output needs and in what
 order, and compiles those definitions to native code.
 
+[Get started](quickstart.md){ .md-button .md-button--primary }
+[Install](install.md){ .md-button }
+[GitHub](https://github.com/uju-project/uju){ .md-button }
+
+</div>
+<div markdown>
+
 ```python
-from uju import Uju
-
-
 class Model(Uju):
     @property
     def premium(self) -> float:
@@ -26,26 +38,58 @@ class Model(Uju):
         return self.net_cash_flow(t) + self.reserve(t + 1) * self.discount_m
 ```
 
-```console
-uv run uju run
-```
+</div>
+</div>
 
-[Get started](quickstart.md){ .md-button .md-button--primary }
-[Install](install.md){ .md-button }
+<figure class="home-board" markdown>
+<img class="only-light" src="images/ujuboard-light.png" alt="ujuboard showing the dependency graph of a term life model and the reserve by month" width="1440" height="860">
+<img class="only-dark" src="images/ujuboard-dark.png" alt="ujuboard showing the dependency graph of a term life model and the reserve by month" width="1440" height="860">
+<figcaption markdown>The same model in [ujuboard](ujuboard.md): what each variable reads, and its values over time.</figcaption>
+</figure>
 
 ## Why uju
 
-- **The model is the specification.** A definition reads like the formula it implements. There is
-  no separate calculation order to maintain: uju derives it from what each definition reads.
-- **Only what you ask for is computed.** Name the outputs, and uju follows the dependency graph
-  back from them and leaves the rest out.
-- **Compiled speed.** Definitions are compiled to a native engine for each model, so a model that
-  is easy to read is also fast to run over many policies and scenarios. [Why it is fast](performance.md)
-  explains how.
-- **Checked before it runs.** `uju check` reports duplicate definitions, missing inputs and
-  definitions that cannot be ordered, without running anything.
-- **Plain files in, plain files out.** Policies and tables are parquet files. Results are parquet
-  files you can read with pandas.
+<div class="home-why" markdown>
+
+The model is the specification
+
+:   A definition reads like the formula it implements. There is
+    no separate calculation order to maintain: uju derives it from what each definition reads.
+
+Only what you ask for is computed
+
+:   Name the outputs, and uju follows the dependency graph
+    back from them and leaves the rest out.
+
+Compiled speed
+
+:   Definitions are compiled to a native engine for each model, so a model that
+    is easy to read is also fast to run over many policies and scenarios. [Why it is fast](performance.md)
+    explains how.
+
+Checked before it runs
+
+:   `uju check` reports duplicate definitions, missing inputs and
+    definitions that cannot be ordered, without running anything.
+
+Plain files in, plain files out
+
+:   Policies and tables are parquet files. Results are parquet
+    files you can read with pandas.
+
+</div>
+
+## Run it in a minute
+
+```console
+git clone https://github.com/uju-project/uju uju
+cd uju/examples/term-life
+uv sync
+uv run python make_data.py
+uv run uju run
+```
+
+The [quickstart](quickstart.md) explains each step.
 
 ## The tools
 

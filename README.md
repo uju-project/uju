@@ -1,12 +1,38 @@
-# uju
+<h1 align="center">
+  <img src="site/en/images/uju.svg" alt="" width="72" height="72"><br>
+  uju
+</h1>
+
+<p align="center">
+  <b>Write an actuarial model as a Python class. Run it as a compiled engine.</b>
+</p>
+
+<p align="center">
+  <a href="https://pypi.org/project/uju/"><img src="https://img.shields.io/pypi/v/uju" alt="PyPI version"></a>
+  <a href="https://pypi.org/project/uju/"><img src="https://img.shields.io/pypi/pyversions/uju" alt="Python versions"></a>
+  <a href="https://github.com/uju-project/uju/actions/workflows/ci.yml"><img src="https://github.com/uju-project/uju/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/uju-project/uju" alt="License"></a>
+</p>
+
+<p align="center">
+  <a href="https://uju-project.github.io/uju/">Website</a> ·
+  <a href="https://uju-project.github.io/uju/quickstart/">Quickstart</a> ·
+  <a href="https://uju-project.github.io/uju/guide/model/">Guide</a> ·
+  <a href="https://uju-project.github.io/uju/reference/functions/">Reference</a> ·
+  <a href="https://uju-project.github.io/uju/ko/">한국어</a>
+</p>
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/en/images/ujuboard-dark.png">
+  <img src="site/en/images/ujuboard-light.png" alt="ujuboard showing the dependency graph of a term life model and the reserve by month">
+</picture>
+</p>
 
 uju is a framework for writing actuarial models in Python. A model is a class: values that do not
 depend on time are properties, and values that do are methods of `t`. uju reads the source, works
 out which variables an output needs and in what order, and compiles those definitions to a native
 engine, so a model that reads like a specification runs at the speed of compiled code.
-
-The documentation is at <https://uju-project.github.io/uju/>, in English and
-[Korean](https://uju-project.github.io/uju/ko/).
 
 This repository holds three packages.
 
