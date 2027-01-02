@@ -29,6 +29,12 @@
 #define UJU_W 1
 #endif
 
+/* macOS 의 `setjmp` 는 시그널 마스크까지 저장하느라 시스템 호출을 합니다. 밑줄로 시작하는 함수는 저장하지 않습니다. */
+#ifdef __APPLE__
+#define setjmp _setjmp
+#define longjmp _longjmp
+#endif
+
 #ifdef _WIN32
 #define UJU_EXPORT __declspec(dllexport)
 #else

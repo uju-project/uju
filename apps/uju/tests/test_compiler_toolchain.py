@@ -6,9 +6,29 @@ import os
 import shutil
 import subprocess
 
+import pytest
+
 from uju.compiler import toolchain
 
 _SOURCE = "int uju_answer(void) { return 42; }\n"
+
+
+@pytest.mark.parametrize(
+    ("system", "python", "machine", "tag"),
+    [
+        ("win32", "win-amd64", "", "x86_64-windows-gnu:x86_64_v3"),
+        ("linux", "linux-x86_64", "", "x86_64-linux-gnu:x86_64_v3"),
+        ("darwin", "macosx-11.0-universal2", "arm64", "aarch64-macos:apple_m1"),
+        ("darwin", "macosx-11.0-universal2", "x86_64", "x86_64-macos:x86_64_v3"),
+        ("linux", "linux-aarch64", "", "linux:aarch64"),
+    ],
+)
+def test_the_target_follows_this_python(system, python, machine, tag, monkeypatch) -> None:
+    """macOS 의 Python 은 두 아키텍처를 함께 담을 수 있어 실행 중인 아키텍처를 봅니다."""
+    monkeypatch.setattr(toolchain.sys, "platform", system)
+    monkeypatch.setattr(toolchain.sysconfig, "get_platform", lambda: python)
+    monkeypatch.setattr(toolchain.platform, "machine", lambda: machine)
+    assert toolchain.platform_tag() == tag
 
 
 def test_a_second_build_folder_copies_the_artifact_from_the_shared_cache(tmp_path, monkeypatch) -> None:

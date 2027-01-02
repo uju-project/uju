@@ -13,9 +13,9 @@ import sys
 
 import pytest
 
-from uju.compiler.toolchain import FLAGS, RUNTIME_DIR, zig_command
+from uju.compiler.toolchain import FLAGS, RUNTIME_DIR, host_target, zig_command
 
-pytestmark = pytest.mark.skipif(sys.platform != "linux", reason="It compares with glibc")
+pytestmark = pytest.mark.skipif(sys.platform == "win32", reason="The program is built for POSIX")
 
 #: 아래 프로그램이 부른 `uju_exp`, `uju_log`, `uju_pow` 의 결과를 모은 FNV-1a 지문입니다. 모든 결과가 glibc 2.39 와 같을
 #: 때 얻었습니다.
@@ -83,13 +83,14 @@ def test_runtime_math_is_glibc_without_fma_and_lanes_match_scalars(tmp_path) -> 
     source.write_text(_PROGRAM, encoding="utf-8")
     program = tmp_path / "math_check"
     # `-fno-builtin` 이 없으면 인자가 상수인 호출을 컴파일러가 계산해, glibc 의 값과 비교하지 못합니다.
+    target = host_target()
     build = [
         *zig_command(),
         *FLAGS,
         "-fno-builtin",
-        "-march=x86_64_v3",
+        f"-march={target.cpu}",
         "-target",
-        "x86_64-linux-gnu",
+        target.triple,
         f"-I{RUNTIME_DIR}",
     ]
     subprocess.run([*build, "-o", str(program), str(source), "-lm"], check=True, capture_output=True, text=True)
@@ -100,5 +101,5 @@ def test_runtime_math_is_glibc_without_fma_and_lanes_match_scalars(tmp_path) -> 
     bad_pow, bad_exp, bad_log, bad_lane = (int(part) for part in counts)
     assert bad_lane == 0
     assert digest == _DIGEST
-    if os.confstr("CS_GNU_LIBC_VERSION") == "glibc 2.39":
+    if sys.platform == "linux" and os.confstr("CS_GNU_LIBC_VERSION") == "glibc 2.39":
         assert (bad_pow, bad_exp, bad_log) == (0, 0, 0)

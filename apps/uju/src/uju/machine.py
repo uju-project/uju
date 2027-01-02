@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import os
+import re
+import subprocess
 import sys
 from pathlib import Path
 from typing import NamedTuple
@@ -47,12 +49,26 @@ def physical_memory() -> Memory | None:
     """이 컴퓨터의 물리 메모리입니다. 알 수 없으면 `None` 입니다."""
     if sys.platform == "win32":
         return _windows_memory()
+    if sys.platform == "darwin":
+        return _macos_memory()
     try:
         lines = Path("/proc/meminfo").read_text(encoding="ascii").splitlines()
         kilobytes = {name: int(value.split()[0]) for name, value in (line.split(":", 1) for line in lines)}
         return Memory(kilobytes["MemTotal"] * 1024, kilobytes["MemAvailable"] * 1024)
     except (OSError, KeyError):
         # Linux 가 아니거나, WSL 1 처럼 `MemAvailable` 이 없는 컴퓨터입니다.
+        return None
+
+
+def _macos_memory() -> Memory | None:
+    """macOS 의 `vm_stat` 이 출력하는 페이지 수로 계산합니다. 파일 캐시처럼 최근에 쓰지 않은 페이지도 쓸 수 있는 것으로 셉니다."""
+    try:
+        output = subprocess.run(["/usr/bin/vm_stat"], capture_output=True, text=True, check=True).stdout
+        pages = {name: int(count) for name, count in re.findall(r"^Pages ([a-z ]+): +(\d+)\.$", output, re.MULTILINE)}
+        page_size = os.sysconf("SC_PAGE_SIZE")
+        total = os.sysconf("SC_PHYS_PAGES") * page_size
+        return Memory(total, (pages["free"] + pages["speculative"] + pages["inactive"]) * page_size)
+    except (OSError, ValueError, KeyError, subprocess.CalledProcessError):
         return None
 
 

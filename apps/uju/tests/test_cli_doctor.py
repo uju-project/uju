@@ -189,8 +189,8 @@ def test_a_missing_compiler_warns_but_does_not_fail(monkeypatch) -> None:
 @pytest.mark.parametrize(
     ("module", "name", "value", "word"),
     [
-        ("sys", "platform", "darwin", "platform: darwin"),
-        ("sysconfig", "get_platform", lambda: "win-arm64", "Python: win-arm64"),
+        ("sys", "platform", "freebsd14", "Python: freebsd14"),
+        ("sysconfig", "get_platform", lambda: "win-arm64", "arm64"),
     ],
 )
 def test_a_machine_that_cannot_build_the_engine_fails(monkeypatch, module, name, value, word) -> None:
@@ -201,7 +201,7 @@ def test_a_machine_that_cannot_build_the_engine_fails(monkeypatch, module, name,
     check = _by_name(report, "compiler")
     assert check.status == doctor.ERROR
     assert word in check.message
-    assert "Windows and Linux" in check.message
+    assert "Windows, Linux and macOS" in check.message
     assert report.exit_code == 1
 
 

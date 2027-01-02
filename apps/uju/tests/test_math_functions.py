@@ -12,7 +12,7 @@ import pytest
 from irmodels import load_source
 from kernelvalues import RUN_RTOL, Compiled, assert_same_values, differences, scenarios
 
-from uju.compiler.toolchain import FLAGS, RUNTIME_DIR, zig_command
+from uju.compiler.toolchain import FLAGS, RUNTIME_DIR, host_target, zig_command
 from uju.ir.vocabulary import REAL_FUNCTIONS
 
 _ONE = [name for name, count in REAL_FUNCTIONS.items() if count == 1]
@@ -66,7 +66,7 @@ def test_every_function_matches_python(lanes: int, check: bool, tmp_path: Path, 
     compiled = Compiled(model_cls, build_dir, lanes=lanes, check=check)
     assert not compiled.excluded
     contracts = [scenarios(model_cls, 5, months=10)]
-    rtol = None if check and sys.platform == "linux" else RUN_RTOL
+    rtol = None if check and sys.platform != "win32" else RUN_RTOL
     for prepared in (False, True):
         assert_same_values(compiled, contracts, rtol=rtol, prepared=prepared)
 
@@ -100,7 +100,7 @@ def test_an_argument_outside_the_domain_fails_like_python(
     assert not lines
 
 
-#: 아래 프로그램이 부른 함수의 결과를 모은 FNV-1a 지문입니다. 어느 운영체제에서 빌드해도 같습니다.
+#: 아래 프로그램이 부른 함수의 결과를 모은 FNV-1a 지문입니다. 어느 운영체제와 CPU 에서 빌드해도 같습니다.
 _DIGEST = "d035986c28d0f2c4"
 
 _PROGRAM = r"""
@@ -184,15 +184,16 @@ int main(void)
 _APART = {"erfc": 4, "tanh": 3, "sinh": 2, "cosh": 2, "log10": 2}
 
 
-@pytest.mark.skipif(sys.platform != "linux", reason="It compares with glibc")
-def test_the_bundled_functions_stay_close_to_glibc(tmp_path: Path) -> None:
+@pytest.mark.skipif(sys.platform == "win32", reason="The program is built for POSIX")
+def test_the_bundled_functions_give_fixed_values_close_to_glibc(tmp_path: Path) -> None:
     source, program = tmp_path / "libm_check.c", tmp_path / "libm_check"
     source.write_text(_PROGRAM, encoding="utf-8")
-    options = ["-fno-builtin", "-march=x86_64_v3", "-target", "x86_64-linux-gnu", f"-I{RUNTIME_DIR}"]
+    target = host_target()
+    options = ["-fno-builtin", f"-march={target.cpu}", "-target", target.triple, f"-I{RUNTIME_DIR}"]
     build = [*zig_command(), *FLAGS, *options, "-o", str(program), str(source), "-lm"]
     subprocess.run(build, check=True, capture_output=True, text=True)
     output = subprocess.run([str(program)], check=True, capture_output=True, text=True).stdout
     found = dict(line.split() for line in output.splitlines())
     assert found.pop("digest") == _DIGEST
-    if os.confstr("CS_GNU_LIBC_VERSION") == "glibc 2.39":
+    if sys.platform == "linux" and os.confstr("CS_GNU_LIBC_VERSION") == "glibc 2.39":
         assert {name: far for name, far in found.items() if float(far) > _APART.get(name, 1)} == {}
