@@ -69,6 +69,6 @@ export function useTableGroups(query: string): TableGroup[] {
   }, [list, used, variable, query, t]);
 }
 
-// 경로는 서버의 것이라 윈도우 경로일 수 있습니다.
+// 경로는 서버의 것이라 Windows 경로일 수 있습니다.
 const parentFolder = (path: string) => path.replace(/[\\/][^\\/]*$/, "");
 const fileName = (path: string) => path.split(/[\\/]/).at(-1) || path;

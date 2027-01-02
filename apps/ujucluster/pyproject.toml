@@ -1,6 +1,6 @@
 [project]
 name = "ujucluster"
-version = "0.2.0"
+version = "0.3.0"
 description = "A job scheduler that spreads uju model runs across Windows compute nodes."
 readme = "PYPI.md"
 license = "Apache-2.0 AND MIT AND ISC AND OFL-1.1"

@@ -1,5 +1,23 @@
 # ujuboard changelog
 
+## 0.10.0
+
+A new look, a clearer dependency graph and one way to start the board.
+
+- **`ujuboard serve` is gone.** Run `ujuboard` instead; the two did the same thing. Options stay the same, so `ujuboard serve --port 8700` becomes `ujuboard --port 8700`, and a view file opens with `ujuboard FILE`. Change any script or service that still has `serve` in its command. `ujuboard export` is unchanged.
+- **Dependency graph.** Large models are easier to read: dots are smaller, lines around busy variables are lighter, and names no longer overlap. Small models show the name of every variable. The colors of the neighbors show which variables the selected one reads and which read it.
+- **New look.** The screen has a lighter design with the same controls everywhere, and the font is included, so it looks the same on every PC. Discarding an edited table or applying it to the original file now asks in the board instead of in a browser dialog.
+- **macOS.** The board runs on macOS together with uju 0.41.0 or later.
+
+On Windows and Linux the board still works with uju 0.40.0.
+
+```console
+uv lock --upgrade-package ujuboard --upgrade-package uju
+uv sync
+```
+
+Read more in the [documentation](https://uju-project.github.io/uju/ujuboard/).
+
 ## 0.9.0
 
 The first public release of ujuboard, a dashboard for exploring a uju model in the browser.

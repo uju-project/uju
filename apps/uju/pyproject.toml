@@ -1,6 +1,6 @@
 [project]
 name = "uju"
-version = "0.40.0"
+version = "0.41.0"
 description = "A framework for writing actuarial models in Python and running them as a compiled engine."
 readme = "PYPI.md"
 license = "Apache-2.0 AND MIT AND SunPro"

@@ -1,5 +1,21 @@
 # uju changelog
 
+## 0.41.0
+
+uju now runs on macOS.
+
+- **macOS, on Apple silicon and Intel.** `uju run` and `uju build` compile and run the engine on a Mac the same way as on Windows and Linux, and nothing else has to be installed. Every change to uju is now tested on both kinds of Mac.
+- **The same values.** The results of the example models are compared between macOS, Windows and Linux on every change. They are the same except for the last digits of functions that come from the math library of the operating system.
+
+Nothing changes in how you write or run a model on Windows and Linux. Engines are compiled again the first time you run a model after the upgrade.
+
+```console
+uv lock --upgrade-package uju
+uv sync
+```
+
+Read more in the [installation guide](https://uju-project.github.io/uju/install/).
+
 ## 0.40.0
 
 The first public release of uju, a framework for writing actuarial models in Python and running them as a compiled engine.
